@@ -37,7 +37,7 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-left: 25px;
+    margin-left: 20px;
 }
 
 .nav-links {
@@ -87,6 +87,6 @@ body {
 .icon-group {
     display: flex;
     gap: 20px;
-    margin-right: 15px;
+    margin-right: 20px;
     align-items: center;
 }
