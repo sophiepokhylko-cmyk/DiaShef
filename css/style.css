@@ -85,15 +85,19 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
     display: flex;
-    padding: 0 15px;
+    padding: 0 30px;
     border: 20 40px;
     align-items: flex-start;
     justify-content: space-between;
 }
+.title-element{
+    width: 100%;
+    transform: translateY(30px)  translateX(-30px);
+}
 .curled-text {
     transform: scale(1.2);
     margin-top: 210px;
-    margin-left: 150px;
+    margin-left: 290px;
 }
 .text-0 {
     font-family: 'JejuMyeongjo', serif;
@@ -125,4 +129,45 @@ body {
     height: 250px;     
     overflow: hidden;  
     width: 650px;        
+}
+.main-btn {
+    position: absolute;
+    top: 780px;
+    left: 120px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JejuMyeongjo', serif;
+    font-size: 30px;
+    padding: 14px 35px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-1 {
+    background-color: #344438;
+    color: #ffffff;
+    border: 1px solid #344438;
+}
+
+.btn-1:hover {
+    background-color: #3B2313;
+}
+
+.btn-2 {
+    background-color: transparent;
+    color: #3B2313;
+    border: 1px solid #344438;
+}
+
+.btn-2:hover {
+    background-color: rgba(169, 179, 158, 0.253);
 }
