@@ -1,5 +1,6 @@
 body {
     background-color: #f4f7f0;
+    overflow-x: hidden;
 }
 * {
     margin: 0;
@@ -77,18 +78,51 @@ body {
     align-items: center;
 }
 .title {
-    width: 100%;
+    width: 120%;
     height: 1030px;      
     background-image: url("../img/Свіжий салат у сонячній кухні 1.png") ;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     display: flex;
+    padding: 0 15px;
+    border: 20 40px;
     align-items: flex-start;
     justify-content: space-between;
 }
 .curled-text {
     transform: scale(1.2);
     margin-top: 210px;
-    margin-left: 170px;
+    margin-left: 150px;
+}
+.text-0 {
+    font-family: 'JejuMyeongjo', serif;
+    font-size: 130px;
+    font-weight: 300;
+    position: absolute;
+    top: 280px;
+    left: 120px;
+    background-image: linear-gradient(to right, #553825, #a3aa7e);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.text-1 {
+    color: #3B2313;
+    font-family: 'JejuMyeongjo', serif;
+    font-weight: 300;
+    font-size: 160px;
+    position: absolute;
+    top: 410px;
+    left: 120px;
+}
+.main {
+    color: #3B2313;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    position: absolute;
+    top: 620px;
+    left: 120px;
+    height: 250px;     
+    overflow: hidden;  
+    width: 650px;        
 }
