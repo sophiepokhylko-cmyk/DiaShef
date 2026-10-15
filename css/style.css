@@ -98,39 +98,35 @@ body {
 }
 
 .title {
-    width: 113%;
-    height: 1030px;      
-    background-image: url("../img/Свіжий салат у сонячній кухні 1.png") ;
+    width: 100%;
+    height: 730px;
+    background-image: url("../img/Свіжий салат у сонячній кухні 1.png");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     position: relative;
     display: flex;
     padding: 0 30px;
-    border: 20 40px;
     align-items: flex-start;
     justify-content: space-between;
 }
-.title-element{
-    width: 100%;
-    transform: translateY(30px)  translateX(-30px);
-}
+
 
 .curled-text {
-    transform: scale(1.2);
-    margin-top: 210px;
-    margin-left: 290px;
+    transform: scale(1.10);
     transform-origin: left center;
+    margin-top: 185px;
+    margin-left: 110px;
 }
 
 
 .text-0 {
     font-family: 'JejuMyeongjo', serif;
-    font-size: 130px;
+    font-size: 110px;
     font-weight: 300;
     position: absolute;
-    top: 280px;
-    left: 120px;
+    top: 245px;
+    left: 90px;
     background-image: linear-gradient(to right, #553825, #a3aa7e);
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -141,31 +137,31 @@ body {
     color: #3B2313;
     font-family: 'JejuMyeongjo', serif;
     font-weight: 300;
-    font-size: 160px;
+    font-size: 135px;
     position: absolute;
-    top: 410px;
-    left: 120px;
+    top: 345px;
+    left: 90px;
 }
 
 .main {
     color: #3B2313;
     font-family: 'Montserrat', sans-serif;
-    font-size: 30px;
+    font-size: 24px;
     line-height: 1.25;
     position: absolute;
-    top: 620px;
-    left: 120px;
-    width: 650px;
-    height: 250px;
-    overflow: hidden;
+    top: 495px;
+    left: 90px;
+    width: 490px;
+    height: auto;
+    overflow: visible;
 }
 
 .main-btn {
     position: absolute;
-    top: 780px;
-    left: 120px;
+    top: 610px;
+    left: 90px;
     display: flex;
-    gap: 30px;
+    gap: 24px;
     align-items: center;
 }
 
@@ -174,8 +170,8 @@ body {
     align-items: center;
     justify-content: center;
     font-family: 'JejuMyeongjo', serif;
-    font-size: 30px;
-    padding: 14px 35px;
+    font-size: 25px;
+    padding: 10px 24px;
     border-radius: 40px;
     text-decoration: none;
     transition: all 0.3s ease;
