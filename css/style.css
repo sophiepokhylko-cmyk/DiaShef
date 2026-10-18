@@ -383,18 +383,18 @@ body {
 .recipesmain {
     flex-wrap: wrap;
     width: 100%;
-    height: 1997px;
+    height: 2050px;
     background-image: url("../img/Акварельний ботанічний кулінарний шаблон 1.png");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     position: relative;
     display: flex;
-    margin-top: 21px;
     align-items: flex-start;
     justify-content: space-between;
 }
 .search-box-recipes {
+    
     display: flex;
     align-items: center;
     background-color: #ffffff;
@@ -404,7 +404,7 @@ body {
     height: 56px;          
     padding: 0 16px;       
     gap: 8px;
-    margin-top: 176px;
+    margin-top: 186px;
     margin-left: 85px;
     margin-right: 85px;
 }
@@ -479,4 +479,17 @@ body {
 
 .chevron-down{
     margin-left: 70px;
+}
+.pidvalrecipes {
+    margin-left: 0;
+    overflow: hidden;
+    position: absolute;   
+    width: 100%;        
+    margin-top: 1950px;   
+}
+
+.pidvalrecipes img {
+    width: 100%;        
+    height: auto;
+    display: block;
 }
