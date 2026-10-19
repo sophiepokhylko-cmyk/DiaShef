@@ -14,3 +14,19 @@ likeImages.forEach(img => {
         }
     });
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const flags = document.querySelectorAll(".categoriesfoodcontainer img");
+  flags.forEach(img => {
+    img.addEventListener("click", (event) => {
+      event.preventDefault(); 
+      const currentSrc = img.getAttribute("src");
+      if (currentSrc.includes("Прапорець 2.png")) {
+        img.setAttribute("src", "img/Прапорець.png");
+      } else {
+        img.setAttribute("src", "img/Прапорець 2.png");
+      }
+    });
+  });
+});
