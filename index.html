@@ -64,25 +64,33 @@
 
     <header class="categories">
       <h1 class="categoriestext">Обери свій прийом їжі</h1>
-      <div class="categories-button">
-        <a href="recipes.html" class="breakfast">
-          <img src="img/сніданок.png" alt="">
-        </a>
-        <a href="recipes.html" class="lunch">
-          <img src="img/обід.png" alt="">
-        </a>
-        <a href="recipes.html" class="dinner">
-          <img src="img/вечеря.png" alt="">
-        </a>
-        <a href="recipes.html" class="snack">
-          <img src="img/перекус.png" alt="">
-        </a>
-        <a href="recipes.html" class="dessert">
-          <img src="img/десерти.png" alt="">
-        </a>
-      </div>
+      
+      <div class="categories-container">
+        <!-- Верхній ряд: 3 картки -->
+        <div class="categories-row top-row">
+          <a href="recipes.html" class="category-card">
+            <img src="img/сніданок.png" alt="Сніданок">
+          </a>
+          <a href="recipes.html" class="category-card">
+            <img src="img/обід.png" alt="Обід">
+          </a>
+          <a href="recipes.html" class="category-card">
+            <img src="img/вечеря.png" alt="Вечеря">
+          </a>
+        </div>
 
-    </header class="low">
+        <!-- Нижній ряд: 2 картки (автоматично відцентровані) -->
+        <div class="categories-row bottom-row">
+          <a href="recipes.html" class="category-card">
+            <img src="img/перекус.png" alt="Перекус">
+          </a>
+          <a href="recipes.html" class="category-card">
+            <img src="img/десерти.png" alt="Десерти">
+          </a>
+        </div>
+      </div>
+    </header>
+
     <h1 class="lowtext">Популярні рецепти</h1>
     <header class="low">
       <div class="lowpopular">
