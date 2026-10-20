@@ -30,3 +30,54 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+
+
+
+const targetBtn = document.querySelector('.btn.btn-1');
+if (targetBtn) {
+    targetBtn.addEventListener('click', function(e) {
+        const targetElement = document.querySelector('header.categories'); 
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth', 
+                block: 'start'      
+            });
+        }
+    });
+}
+
+
+
+document.addEventListener('click', function(e) {
+    const popularBtn = e.target.closest('.popularindexhtml');
+    
+    if (popularBtn) {
+        e.preventDefault(); // Запобігає перезавантаженню чи стрибкам, якщо це кнопка форми/посилання
+
+        // Прокручуємо вікно на 300 пікселів вгору
+        window.scrollBy({
+            top: -300,  // Мінус означає рух вгору
+            left: 0,
+            behavior: 'smooth' // Плавна анімація
+        });
+    }
+});
+
+
+const targetBtn2 = document.querySelector('.categoriesbuttonmain');
+
+if (targetBtn2) {
+    targetBtn2.addEventListener('click', function(e) {
+        // e.preventDefault(); // За потреби розкоментуйте, якщо кнопка є посиланням
+        
+        const targetElement = document.querySelector('header.categories'); 
+        
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth', 
+                block: 'start'      
+            });
+        }
+    });
+}

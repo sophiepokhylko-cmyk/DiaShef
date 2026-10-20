@@ -505,6 +505,7 @@ body {
 
 
 .footer {
+    font-family: "Arimo", sans-serif;
     margin-top: -30px;
     background: linear-gradient(110deg, #60351f, #482513);
     color: #f4e8d6;
@@ -516,7 +517,18 @@ body {
     gap: 150px;
     border-radius: 4px 4px 0 0;
 }
-
+.popularindexhtml,
+.categoriesbuttonmain{
+    background: none;
+    border: none;
+    color: #d9c8b5;
+    text-decoration: none;
+    font-size: 20px;
+}
+.popularindexhtml:hover,
+.categoriesbuttonmain:hover{
+    color: #ffffff;
+}
 
 .footer-logo {
     margin-left: -120px;
