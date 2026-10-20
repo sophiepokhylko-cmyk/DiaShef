@@ -347,50 +347,56 @@ body {
     color: #3B2313;
 }
 
-.popular1 {
-    margin-left: 120px;
-}
-.popular2 {
-    margin-left: 57px;
-}
-.popular3 {
-    margin-left: 57px;
-}
-.popular4 {
-    margin-left: 57px;
-}
 
 .lowpopular {
     display: flex;
-    margin-left: -90px;
+    margin-left: 0;          
     align-items: center;
     flex-wrap: nowrap;       
-    gap: 10px;            
+    gap: 50px;           
     margin-top: 130px;
     justify-content: center;
     position: relative;
+    
+
+    width: 100%;
+    max-width: 100%;
+    padding-left: 30px;     
+    padding-right: 30px;    
+    box-sizing: border-box; 
 }
 
 .recipe-card {
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    position: relative;
-    flex-wrap: nowrap;
-    display: inline-block;
+    position: relative; 
+    flex: 1; 
+    width: 0;              
+    min-width: 0;          
+    max-width: 370px;    
 }
-.recipe-card img{
-    width: 370px;
-    height: 476px;
+
+.recipe-card img {
+    width: 100%;           
+    height: auto;          
+    max-width: 370px;      
+    max-height: 476px;
+    object-fit: cover;
 }
+
 
 .likepopular {
     position: absolute;
-    top: 350px;   
+    bottom: 20px;  
     right: 15px; 
     z-index: 10; 
+    width: 25%;     
+    max-width: 106px; 
 }
 
 .likepopular img {
-    width: 106px; 
+    width: 100%;    
     height: auto;
     display: block;
 }
