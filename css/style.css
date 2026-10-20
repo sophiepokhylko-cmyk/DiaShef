@@ -736,6 +736,35 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);           
     box-sizing: border-box;  
 }
+.photodish {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;        
+    height: 100%;       
+    object-fit: cover;  
+    display: block;
+    border-radius: 41.5px; 
+}
+.recipesmaindishes1 h1{
+    position: relative;
+    margin-left: 500px;
+    color: #5A3825;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 40px;
+}
+.recipesmaindishes1 p {
+    color: #665D4C;
+    position: relative;
+    margin-left: 500px;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 25px;
+}
+.recipesmaindishes1 button {
+    margin-top: -350px;
+}
 .recipesmaindishes2 {
     padding: 35px;
     display: flex;
@@ -750,6 +779,25 @@ body {
     background-color: #FCFAF2;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);           
     box-sizing: border-box;  
+}
+.recipesmaindishes2 h1{
+    position: relative;
+    margin-left: 500px;
+    color: #5A3825;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 40px;
+}
+.recipesmaindishes2 p {
+    color: #665D4C;
+    position: relative;
+    margin-left: 500px;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 25px;
+}
+.recipesmaindishes2 button {
+    margin-top: -350px;
 }
 .recipesmaindishes3 {
     padding: 35px;
@@ -766,6 +814,25 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);           
     box-sizing: border-box;  
 }
+.recipesmaindishes3 h1{
+    position: relative;
+    margin-left: 500px;
+    color: #5A3825;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 40px;
+}
+.recipesmaindishes3 p {
+    color: #665D4C;
+    position: relative;
+    margin-left: 500px;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 25px;
+}
+.recipesmaindishes3 button {
+    margin-top: -350px;
+}
 .recipesmaindishes4 {
     padding: 35px;
     display: flex;
@@ -780,6 +847,25 @@ body {
     background-color: #FCFAF2;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);           
     box-sizing: border-box;  
+}
+.recipesmaindishes4 h1{
+    position: relative;
+    margin-left: 500px;
+    color: #5A3825;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 40px;
+}
+.recipesmaindishes4 p {
+    color: #665D4C;
+    position: relative;
+    margin-left: 500px;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 25px;
+}
+.recipesmaindishes4 button {
+    margin-top: -350px;
 }
 .recipesmaindishes5 {
     padding: 35px;
@@ -796,6 +882,26 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);           
     box-sizing: border-box;  
 }
+.recipesmaindishes5 h1{
+    position: relative;
+    margin-left: 500px;
+    color: #5A3825;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 40px;
+}
+.recipesmaindishes5 p {
+    color: #665D4C;
+    position: relative;
+    margin-left: 500px;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 25px;
+}
+.recipesmaindishes5 button {
+    margin-top: -350px;
+}
+
 .recipesmaindishes6 {
     padding: 35px;
     display: flex;
@@ -810,6 +916,25 @@ body {
     background-color: #FCFAF2;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);           
     box-sizing: border-box;  
+}
+.recipesmaindishes6 h1{
+    position: relative;
+    margin-left: 500px;
+    color: #5A3825;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 40px;
+}
+.recipesmaindishes6 p {
+    color: #665D4C;
+    position: relative;
+    margin-left: 500px;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: 25px;
+}
+.recipesmaindishes6 button {
+    margin-top: -350px;
 }
 
 .recipesmaindishesbutton {
