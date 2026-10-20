@@ -51,15 +51,12 @@ if (targetBtn) {
 
 document.addEventListener('click', function(e) {
     const popularBtn = e.target.closest('.popularindexhtml');
-    
     if (popularBtn) {
-        e.preventDefault(); // Запобігає перезавантаженню чи стрибкам, якщо це кнопка форми/посилання
-
-        // Прокручуємо вікно на 300 пікселів вгору
+        e.preventDefault();
         window.scrollBy({
-            top: -300,  // Мінус означає рух вгору
+            top: -300, 
             left: 0,
-            behavior: 'smooth' // Плавна анімація
+            behavior: 'smooth' 
         });
     }
 });
@@ -69,10 +66,7 @@ const targetBtn2 = document.querySelector('.categoriesbuttonmain');
 
 if (targetBtn2) {
     targetBtn2.addEventListener('click', function(e) {
-        // e.preventDefault(); // За потреби розкоментуйте, якщо кнопка є посиланням
-        
         const targetElement = document.querySelector('header.categories'); 
-        
         if (targetElement) {
             targetElement.scrollIntoView({
                 behavior: 'smooth', 
