@@ -66,7 +66,7 @@ body {
     background-color: #ffffff;
     border: 1px solid #d5e0ca;
     border-radius: 21.5px; 
-    width: 700px;         
+    width: 575px;         
     height: 43px;          
     padding: 0 16px;       
     gap: 8px;
@@ -305,7 +305,7 @@ body {
     max-width: 1731px;
 }
 .breakfast {
-    margin-left: 58px;
+    margin-left: 30px;
 }
 .snack {
     margin-top: 450px;
@@ -362,10 +362,10 @@ body {
 
 .lowpopular {
     display: flex;
-    margin-left: -20px;
+    margin-left: -90px;
     align-items: center;
     flex-wrap: nowrap;       
-    gap: 30px;            
+    gap: 10px;            
     margin-top: 130px;
     justify-content: center;
     position: relative;
@@ -376,6 +376,10 @@ body {
     position: relative;
     flex-wrap: nowrap;
     display: inline-block;
+}
+.recipe-card img{
+    width: 370px;
+    height: 476px;
 }
 
 .likepopular {
