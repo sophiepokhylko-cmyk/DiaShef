@@ -346,11 +346,7 @@ body {
     font-size: 64px;
     color: #3B2313;
 }
-.lowpopular {
-    justify-content: center;
-    margin-top: 120px;
-    position: relative;
-}
+
 .popular1 {
     margin-left: 120px;
 }
@@ -365,15 +361,20 @@ body {
 }
 
 .lowpopular {
-    justify-content: center; 
+    display: flex;
+    margin-left: -20px;
     align-items: center;
     flex-wrap: nowrap;       
-    gap: 30px;               
+    gap: 30px;            
     margin-top: 130px;
+    justify-content: center;
+    position: relative;
 }
 
 .recipe-card {
+    justify-content: space-between;
     position: relative;
+    flex-wrap: nowrap;
     display: inline-block;
 }
 
