@@ -706,3 +706,10 @@ body {
 .apply-btn:active {
     transform: scale(0.98);
 }
+
+.likepopular{
+    cursor: pointer;
+    background: none;
+    outline: none;
+    border: none;
+}
