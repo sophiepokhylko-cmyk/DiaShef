@@ -988,9 +988,23 @@ body {
 .likehtml{
     width: 100%;
     min-height: 100vh;
-    background-image: url("../img/Мінімалістичний\ ботанічний\ фон\ із\ листям\ 1.png");
+    background-image: url("../img/Оригінальний\ фрагмент\ зображення.png");
     background-position: center;
     background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    padding: 35px 22px;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.recipe1html{
+    width: 100%;
+    background-image: url("../img/Оригінальний фрагмент зображення.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 3670px;
+    margin: 0;
     background-size: cover;
     position: relative;
     display: flex;
