@@ -814,7 +814,7 @@ body {
 .recipesmaindishestext {
     color: #665D4C;
     position: relative;
-    margin-left: 480px;
+    margin-left: 475px;
     font-family: "Lora", serif;
     font-weight: 300;
     font-size: 25px;
@@ -854,29 +854,37 @@ body {
 .recipe-info {
     display: flex;
     flex-direction: row;
-    gap: 40px;      
+    gap: 15px;     
     margin-left: 460px;  
     align-items: center;
     width: auto;         
     max-width: fit-content;
     margin-top: 50px;
+    padding-right: 20px;
+}
+.recipe-info p img {
+    margin-right: 10px;
+    width: 20px;  
+    height: 20px; 
+    position: relative;
+    top: 3px;
 }
 
 .recipe-info p {
     padding: 8px 8px;
     width: auto;
-    height: 60px;
+    height: 50px;
     gap: 40px;
     border-radius: 41.5px;
     background-color: #F2F0DE;
     color: #665D4C;
-    font-family: "Lora", serif;
+    font-family: "Arimo", serif;
     font-weight: 300;
-    font-size: 25px;
-    margin: 0;           
+    font-size: 21px;
+    position: relative;
+    margin-right: 10px;         
     white-space: nowrap; 
 }
-
 
 .recipesmaindishes4 {
     padding: 35px;
