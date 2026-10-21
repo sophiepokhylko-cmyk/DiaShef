@@ -1008,7 +1008,14 @@ body {
     background-size: cover;
     position: relative;
     display: flex;
-    padding: 35px 22px;
+    padding: 50px;
     align-items: flex-start;
     justify-content: space-between;
+}
+.recipe1htmldiv{
+    background-color: #F4F6E8;
+    margin-top: 150px;
+    width: 3009px;
+    height: 1140px;
+    border-radius: 41.5px;
 }
