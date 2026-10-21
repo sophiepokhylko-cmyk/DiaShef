@@ -792,6 +792,24 @@ body {
     display: block;
     border-radius: 41.5px; 
 }
+.openrecipe{
+    cursor: pointer;
+    position: absolute;
+    background: none;
+    text-decoration: none;
+    border: none;
+    margin-top: 120px;
+    margin-left: 1030px;
+}
+.likepopular2 {
+    cursor: pointer;
+    position: absolute;
+    background: none;
+    text-decoration: none;
+    border: none;
+    margin-top: -30px;
+    margin-left: 1010px;
+}
 .recipesmaindishes1 h1{
     position: relative;
     margin-left: 500px;
@@ -807,9 +825,6 @@ body {
     font-family: "Lora", serif;
     font-weight: 300;
     font-size: 25px;
-}
-.recipesmaindishes1 button {
-    margin-top: -350px;
 }
 .recipesmaindishes2 {
     padding: 35px;
@@ -842,9 +857,6 @@ body {
     font-weight: 300;
     font-size: 25px;
 }
-.recipesmaindishes2 button {
-    margin-top: -350px;
-}
 .recipesmaindishes3 {
     padding: 35px;
     display: flex;
@@ -875,9 +887,6 @@ body {
     font-family: "Lora", serif;
     font-weight: 300;
     font-size: 25px;
-}
-.recipesmaindishes3 button {
-    margin-top: -350px;
 }
 .recipesmaindishes4 {
     padding: 35px;
@@ -910,9 +919,6 @@ body {
     font-weight: 300;
     font-size: 25px;
 }
-.recipesmaindishes4 button {
-    margin-top: -350px;
-}
 .recipesmaindishes5 {
     padding: 35px;
     display: flex;
@@ -943,9 +949,6 @@ body {
     font-family: "Lora", serif;
     font-weight: 300;
     font-size: 25px;
-}
-.recipesmaindishes5 button {
-    margin-top: -350px;
 }
 
 .recipesmaindishes6 {
@@ -979,10 +982,6 @@ body {
     font-weight: 300;
     font-size: 25px;
 }
-.recipesmaindishes6 button {
-    margin-top: -350px;
-}
-
 .recipesmaindishesbutton {
     background-color: #E0F4A8;             
     margin-left: 840px;
