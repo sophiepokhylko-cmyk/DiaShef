@@ -1030,7 +1030,8 @@ body {
 .recipe1htmldivimg {
     width: 100%;
     max-width: 900px; 
-    height: 720px;
+    min-height: 800px;
+    height: auto;
     border-radius: 24px;
     object-fit: cover;
     flex-shrink: 0; 
