@@ -1006,16 +1006,136 @@ body {
     height: 3670px;
     margin: 0;
     background-size: cover;
-    position: relative;
     display: flex;
     padding: 50px;
     align-items: flex-start;
     justify-content: space-between;
 }
-.recipe1htmldiv{
-    background-color: #F4F6E8;
+.recipe1htmldiv {
+    display: flex;
+    align-items: flex-start;
+    width: calc(100% - 100px);
+    margin-left: 50px;
+    margin-right: 50px;
     margin-top: 150px;
-    width: 3009px;
-    height: 1140px;
+    background-color: #F4F6E8;
+    padding: 70px 70px 70px 50px;
+    max-width: 2000px;
+    min-height: 850px;
+    height: auto;
     border-radius: 41.5px;
+    box-sizing: border-box;
+    gap: 40px; 
+}
+.recipe1htmldivimg {
+    width: 100%;
+    max-width: 900px; 
+    height: 720px;
+    border-radius: 24px;
+    object-fit: cover;
+    flex-shrink: 0; 
+}
+.recipe1htmlcontent {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.recipe1htmldiv h1{    
+    font-size: clamp(36px, 3.5vw, 65px); 
+    font-family: "Lora", serif;
+    font-weight: 300;
+    color: #4A351B;
+    margin: 0;
+    line-height: 1.15;
+    word-break: break-word;
+}
+.recipe1htmlp {
+    width: 100%; 
+    max-width: 700px;
+    font-size: clamp(16px, 1.5vw, 25px);
+    font-family: "Lora", serif;
+    font-weight: 300;
+    color: #718265;
+    margin: 0;
+    line-height: 1.4;
+    word-break: break-word;
+}
+.recipe1htmlicons {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+    gap: 50px;     
+    align-items: center;
+    width: auto;         
+    max-width: fit-content;
+    font-family: "Arimo", serif;
+    font-weight: 400;
+    color: #718265;
+}
+.recipe1htmlicons img {
+    width: 40px;
+    height: 40px;
+}
+.recipe1htmlicons div{
+    gap: 10px;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+}
+.recipe1htmldishinfo{
+    background-color: #E2E8C0;
+    border-radius: 24px;
+    padding: 24px 30px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 600px;
+    height: 210px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 50px;
+}
+
+.recipe1htmldishinfo div:not(:first-child) {
+    border-left: 2px solid #C8D19D;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.recipe1htmldishinfo div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    position: relative;
+}
+
+.recipe1htmldishinfo img {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 8px;
+    object-fit: contain;
+}
+
+.recipe1htmldishinfop1 {
+    font-family: "Lora", serif;
+    font-weight: 600;
+    font-size: 30px;
+    color: #4A351B;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.recipe1htmldishinfop2 {
+    font-family: "Arimo", serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #718265;
+    margin: 0;
+    margin-top: 2px;
 }
