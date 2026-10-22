@@ -1003,13 +1003,14 @@ body {
     background-image: url("../img/Оригінальний фрагмент зображення.png");
     background-position: center;
     background-repeat: no-repeat;
-    height: 3670px;
+    min-height: 100vh;  
+    height: auto;       
     margin: 0;
     background-size: cover;
     display: flex;
+    flex-direction: column; 
     padding: 50px;
-    align-items: flex-start;
-    justify-content: space-between;
+    box-sizing: border-box;
 }
 .recipe1htmldiv {
     display: flex;
@@ -1030,10 +1031,9 @@ body {
 .recipe1htmldivimg {
     width: 100%;
     max-width: 900px; 
-    min-height: 800px;
+    min-height: 720px;
     height: auto;
     border-radius: 24px;
-    object-fit: cover;
     flex-shrink: 0; 
 }
 .recipe1htmlcontent {
@@ -1080,6 +1080,9 @@ body {
     height: 40px;
 }
 .recipe1htmlicons div{
+    font-family: "Arimo", serif;
+    font-weight: 400;
+    font-size: 25px;
     gap: 10px;
     align-items: center;
     display: flex;
@@ -1139,4 +1142,20 @@ body {
     color: #718265;
     margin: 0;
     margin-top: 2px;
+}
+.recipe1htmldiv2{
+    display: flex;
+    align-items: flex-start;
+    width: calc(100% - 100px);
+    margin-left: 50px;
+    margin-right: 50px;
+    margin-top: 5px;
+    background-color: #F4F6E8;
+    padding: 70px 70px 70px 50px;
+    max-width: 2000px;
+    min-height: 1700px;
+    height: auto;
+    border-radius: 41.5px;
+    box-sizing: border-box;
+    gap: 40px; 
 }
