@@ -1176,7 +1176,7 @@ body {
     font-weight: 700;
     align-items: center;
     color: #4A351B;
-    font-size: 30px;
+    font-size: 25px;
     gap: 10px;
     display: flex;
     flex-direction: row;
@@ -1216,9 +1216,6 @@ body {
     height: 550px;
     background-color: #E6EDD5;
 }
-.recipe1htmldiv2right{
-    padding-left: 30px;
-}
 .recipe1htmldiv2leftrectitle{
     margin-bottom: 30px;
     font-family: "Lora", sans-serif;
@@ -1249,4 +1246,36 @@ body {
 .recipe1htmldiv2leftrectext img{
     width: 40px;
     height: 40px;
+}
+.recipe1htmldiv2right{
+    flex: 1;               
+    padding-left: 30px;    
+    box-sizing: border-box;
+}
+.recipe1htmldiv2righttitle img{
+    height: 84px;
+    width: 84px;
+    object-fit: contain;
+}
+.recipe1htmldiv2righttitle{
+    margin-bottom: 50px;
+    font-family: "Lora", serif;
+    font-weight: 700;
+    align-items: center;
+    color: #4A351B;
+    font-size: 25px;
+    gap: 10px;
+    display: flex;
+    flex-direction: row;
+}
+.recipe1htmlnumber {
+    font-size: 40px;
+    color: white;
+    background-color: #496332;
+    width: 60px;
+    height: 60px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
