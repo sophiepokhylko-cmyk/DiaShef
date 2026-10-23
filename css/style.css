@@ -1296,7 +1296,36 @@ body {
     margin-top: 20px;
     color: #496332;
     font-family: "Arimo", serif;
-    font-size: 30px;
+    font-size: 25px;
     font-weight: 300px;
     margin-bottom: 70px;
+    width: 400px;
+}
+.recipephotoo1{
+    margin-left: 420px;
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    margin-top: 200px;
+}
+.recipephotoo2{
+    margin-left: 420px;
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    margin-top: 200px;
+}
+.recipephotoo3{
+    margin-left: 420px;
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    margin-top: 200px;
+}
+.recipephotoo4{
+    margin-left: 420px;
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    margin-top: 200px;
 }
