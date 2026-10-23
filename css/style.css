@@ -1258,7 +1258,7 @@ body {
     object-fit: contain;
 }
 .recipe1htmldiv2righttitle{
-    margin-bottom: 50px;
+    margin-bottom: 90px;
     font-family: "Lora", serif;
     font-weight: 700;
     align-items: center;
@@ -1278,4 +1278,25 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+.recipe1htmlrighttitle2 {
+    margin-left: 30px;
+    color: #496332;
+    font-size: 40px;
+    font-weight: 300px;
+    
+}
+.recipe1htmldiv2righttext2{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.recipe1htmlrighttitle2text{
+    line-height: 1.4;
+    margin-top: 20px;
+    color: #496332;
+    font-family: "Arimo", serif;
+    font-size: 30px;
+    font-weight: 300px;
+    margin-bottom: 70px;
 }
