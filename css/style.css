@@ -1314,7 +1314,6 @@ body {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
-    width: calc(100% - 100px);
     margin-top: 122px;
     background-color: #fbfcf8;
     padding: 50px;
