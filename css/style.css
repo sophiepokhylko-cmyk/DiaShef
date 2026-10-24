@@ -994,7 +994,7 @@ body {
     background-size: cover;
     position: relative;
     display: flex;
-    padding: 35px 22px;
+    padding: 60px;
     align-items: flex-start;
     justify-content: space-between;
 }
@@ -1308,4 +1308,122 @@ body {
     height: 230px;
     margin-top: 200px;
     object-fit: contain;
+}
+.likehtmldiv {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    width: calc(100% - 100px);
+    margin-top: 122px;
+    background-color: #fbfcf8;
+    padding: 50px;
+    width: 100%;
+    min-height: 754px;
+    height: auto;
+    border-radius: 50px;
+    box-sizing: border-box;
+    gap: 40px; 
+    box-shadow: 0px 0px 7px 3px rgba(0, 0, 0, 0.1);
+}
+
+.likehtmldivtitle {
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.likehtmldivtitle img{
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+
+}
+.likehtmldivtitle h1{
+    color: #46260F;
+    font-family: "Lora", sans-serif;
+    font-weight: 300;
+    font-size: 48px;
+}
+.likehtmldivtitlebuttons {
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.likehtmldivtitlebutton1{
+    width: 178px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    background-color: #8DA278;
+    border-radius: 45px;
+    font-family: "Arimo", sans-serif;
+    color: #FFFFFF;
+}
+.likehtmldivtitlebutton2{
+    width: 178px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid #B6C5AA;
+    border-radius: 45px;
+    font-family: "Arimo", sans-serif;
+    color: #607448;
+}
+.likehtmldivtitlebutton3{
+    width: 178px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid #B6C5AA;
+    border-radius: 45px;
+    font-family: "Arimo", sans-serif;
+    color: #607448;
+}
+.likehtmldivtitlebutton4{
+    width: 178px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid #B6C5AA;
+    border-radius: 45px;
+    font-family: "Arimo", sans-serif;
+    color: #607448;
+}
+.likehtmldivtitlebutton5{
+    justify-content: space-between;
+    padding: 20px;
+    margin-left: 400px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 310px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid #B6C5AA;
+    border-radius: 45px;
+    font-family: "Arimo", sans-serif;
+    color: #607448;
+}
+.likehtmldivdishes{
+    gap: 40px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.likehtmldivdish1,
+.likehtmldivdish2,
+.likehtmldivdish3,
+.likehtmldivdish4{
+    box-shadow: 0px 0px 7px 3px rgba(0, 0, 0, 0.1);
+    margin-left: -10px;
+    border-radius: 45px;
+    background-color: #E8FAE2;
+    width: 358px;
+    height: 484px;
 }
