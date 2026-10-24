@@ -1,0 +1,38 @@
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    background-color: #f4f7f0;
+    overflow-x: hidden;
+    font-size: 1rem;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.SignLog {
+    width: 100%;
+    background-image: url("../img/Ніжний ботанічний фон із листям 1.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;  
+    height: auto;     
+    margin: 0;
+    background-size: cover;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;     
+    padding: 50px;
+    box-sizing: border-box;
+}
+.SignLogdiv {
+    width: 645px;
+    height: 604px;
+    background-color: white;
+    border-radius: 100px;
+    box-shadow: 0px 0px 7px 3px rgba(75, 87, 72, 0.1);
+}

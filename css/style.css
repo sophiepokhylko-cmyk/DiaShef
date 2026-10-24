@@ -1528,3 +1528,56 @@ body {
     margin-left: 250px;
     z-index: 10;
 }
+.SignLog {
+    width: 100%;
+    background-image: url("../img/Ніжний\ ботанічний\ фон\ із\ листям\ 1.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;  
+    height: auto;     
+    margin: 0;
+    background-size: cover;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;     
+    padding: 50px;
+    box-sizing: border-box;
+}
+
+.signlogbutton {
+    display: flex; 
+    flex-direction: row; 
+    gap: 50px; 
+    align-items: center;
+}
+.signlogbutton1 {
+    text-decoration: none;
+    font-family: "Lora", sans-serif;
+    font-weight: 600;
+    color: #FFF;
+    font-size: 30px;
+    border-radius: 50px;
+    background-color: #86946d;
+    width: 300px;
+    height: 100px;
+    display: flex;
+    box-shadow: 0px 0px 7px 3px rgba(211, 214, 210, 0.1);
+    justify-content: center;
+    align-items: center;
+}
+.signlogbutton2 {
+    text-decoration: none;
+    font-family: "Lora", sans-serif;
+    font-weight: 600;
+    color: #86946d;
+    font-size: 30px;
+    border-radius: 50px;
+    box-shadow: 0px 0px 7px 3px rgba(75, 87, 72, 0.1);
+    background-color: #fdfbf6;
+    width: 300px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
