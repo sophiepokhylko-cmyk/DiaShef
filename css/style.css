@@ -1427,3 +1427,83 @@ body {
     width: 358px;
     height: 484px;
 }
+.likehtmldivdishimg1,
+.likehtmldivdishimg2,
+.likehtmldivdishimg3,
+.likehtmldivdishimg4 {
+    width: 360px;
+    padding: 30px;
+    height: 310px;
+    object-fit: cover;
+    
+}
+.likehtmldivdishinfo{
+    margin-left: 30px;
+    font-family: "Arimo", sans-serif;
+    font-weight: 300;
+    color: #505343;
+    font-size: 19px;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+.likehtmldivdishinfo img{
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+.likehtmldivdishinfo div{
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.likehtmldivdishinfo2 {
+    margin-left: 25px;
+    font-family: "Arimo", sans-serif;
+    font-weight: 300;
+    color: #505343;
+    font-size: 19px;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    margin-top: -30px;
+}
+.likehtmldivdishinfo2 img{
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+.likehtmldivdishinfo2 div{
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.likehtmldivdish1text{
+    margin-left: 15px;
+    font-size: 28px;
+    margin-top: -10px;
+    color: #46260F;
+}
+.likehtml hr{
+    border: none;
+    height: 2px; 
+    margin-top: -10px;
+    margin-bottom: 30px;
+    background-color: #D4DCC9;
+}
+
+.likehtmldivdishinfo > div:first-child {
+    border-right: 2px solid #D4DCC9;
+    padding-right: 45px;
+}
+.likehtmldivdishinfo2 > div:first-child {
+    border-right: 2px solid #D4DCC9;
+    padding-right: 15px;
+}
