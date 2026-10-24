@@ -1581,3 +1581,10 @@ body {
     justify-content: center;
     align-items: center;
 }
+.SignLogdiv {
+    width: 645px;
+    height: 604px;
+    background-color: white;
+    border-radius: 100px;
+    box-shadow: 0px 0px 7px 3px rgba(75, 87, 72, 0.1);
+}
