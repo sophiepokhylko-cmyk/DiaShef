@@ -1507,3 +1507,13 @@ body {
     border-right: 2px solid #D4DCC9;
     padding-right: 15px;
 }
+.likepopular3{
+    cursor: pointer;
+    position: absolute;
+    background: none;
+    text-decoration: none;
+    border: none;
+    margin-top: -490px;
+    margin-left: 250px;
+    z-index: 10;
+}
