@@ -809,6 +809,7 @@ body {
     border: none;
     margin-top: -30px;
     margin-left: 1010px;
+    z-index: 10;
 }
 
 .recipesmaindishestext {
