@@ -31,7 +31,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-
+const rememberBtn = document.getElementById('remember-btn');
+const checkboxImg = document.getElementById('checkbox-img');
+rememberBtn.addEventListener('click', function () {
+    if (checkboxImg.src.includes('Прапорець 2.png')) {
+        checkboxImg.src = '../img/Прапорець.png';
+    } else {
+        checkboxImg.src = '../img/Прапорець 2.png';
+    }
+});
 
 
 const targetBtn = document.querySelector('.btn.btn-1');

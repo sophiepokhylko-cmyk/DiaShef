@@ -1614,6 +1614,7 @@ body {
 
 .password,
 .password2,
+.password3,
 .gmail {
     margin-top: 15px;
     display: flex;
@@ -1632,7 +1633,8 @@ body {
 
 .password input,
 .password2 input,
-.gmail input {
+.gmail input,
+.password3 input {
     border: none;
     outline: none;
     background: transparent;
@@ -1640,11 +1642,13 @@ body {
     width: 100%;          
 }
 .signlpgdivaccept{
-    margin-top: 45px;
+    margin-top: 30px;
     gap: 10px;
     display: flex;
     margin-left: -190px;
-    align-items: row;
+    
+    justify-content: center; 
+    align-items: center;    
 }
 .signlpgdivaccept button{
     cursor: pointer;
@@ -1714,4 +1718,57 @@ body {
     border: none;
     background: none;
     cursor: pointer;
+}
+.signlogdivp2 {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    line-height: 20px;
+    text-align: center;  
+    color: #748061;
+    font-size: 24px;
+    font-weight: 300;
+    font-family: "Arsenal SC", sans-serif;
+    width: 466px;
+}
+.password3{
+    margin-top: 29px;
+}
+.signlpgdivaccept2{
+    margin-top: 30px;
+    gap: 10px;
+    display: flex;
+    
+    
+    justify-content: center; 
+    align-items: center;    
+}
+.signlpgdivaccept2 button{
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+.signlpgdivaccept2 p{
+    color: #748061;
+    font-family: "Arimo", sans-serif;
+    font-size: 12px;
+    width: 277px;
+}
+.signlpgdivaccept2 a{
+    color: #4E7043;
+    font-style: "Arimo", sans-serif;
+    font-size: 15px;
+    margin-left: 50px;
+}
+.login{
+    cursor: pointer;
+    margin-top: 23px;
+    width: 502px;
+    height: 46px;
+    background-color: #69774F;
+    color: #F2F2E6;
+    font-family: "Arimo", sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
 }
