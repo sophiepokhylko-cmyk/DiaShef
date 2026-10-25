@@ -41,35 +41,6 @@ rememberBtn.addEventListener('click', function () {
     }
 });
 
-
-const targetBtn = document.querySelector('.btn.btn-1');
-if (targetBtn) {
-    targetBtn.addEventListener('click', function(e) {
-        const targetElement = document.querySelector('header.categories'); 
-        if (targetElement) {
-            targetElement.scrollIntoView({
-                behavior: 'smooth', 
-                block: 'start'      
-            });
-        }
-    });
-}
-
-
-
-document.addEventListener('click', function(e) {
-    const popularBtn = e.target.closest('.popularindexhtml');
-    if (popularBtn) {
-        e.preventDefault();
-        window.scrollBy({
-            top: -300, 
-            left: 0,
-            behavior: 'smooth' 
-        });
-    }
-});
-
-
 const targetBtn2 = document.querySelector('.categoriesbuttonmain');
 
 if (targetBtn2) {
@@ -85,12 +56,3 @@ if (targetBtn2) {
 }
 
 
-
-window.addEventListener('scroll', function() {
-    const header = document.querySelector('.top');
-    if (window.scrollY > 100) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-});

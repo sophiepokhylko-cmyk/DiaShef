@@ -165,7 +165,41 @@
     © 2026 DiaShef. Усі права захищені.
   </div>
 </footer>
-    
+
+<script>
+  window.addEventListener('scroll', function() {
+    const header = document.querySelector('.top');
+    if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+const targetBtn = document.querySelector('.btn.btn-1');
+if (targetBtn) {
+    targetBtn.addEventListener('click', function(e) {
+        const targetElement = document.querySelector('header.categories'); 
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth', 
+                block: 'start'      
+            });
+        }
+    });
+}
+document.addEventListener('click', function(e) {
+    const popularBtn = e.target.closest('.popularindexhtml');
+    if (popularBtn) {
+        e.preventDefault();
+        window.scrollBy({
+            top: -300, 
+            left: 0,
+            behavior: 'smooth' 
+        });
+    }
+});
+
+</script>
 
 <script src="js/script.js"></script>
 </body>
