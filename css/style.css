@@ -1602,6 +1602,8 @@ body {
 }
 
 .signlogdivp {
+    margin-top: 25px;
+    margin-bottom: 31px;
     font-family: "Arimo", sans-serif;
     font-weight: 300;
     font-size: 13px;
@@ -1641,15 +1643,75 @@ body {
     margin-top: 45px;
     gap: 10px;
     display: flex;
+    margin-left: -190px;
     align-items: row;
 }
 .signlpgdivaccept button{
     cursor: pointer;
     border: none;
+    background: none;
 }
 .signlpgdivaccept p{
     color: #748061;
     font-family: "Arimo", sans-serif;
     font-size: 12px;
     width: 277px;
+}
+.register{
+    cursor: pointer;
+    margin-top: 23px;
+    width: 502px;
+    height: 46px;
+    background-color: #69774F;
+    color: #F2F2E6;
+    font-family: "Arimo", sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+}
+.signlogdivOR {
+    margin-top: 18px;
+    gap: 12px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.signlogdivOR hr {
+    border: none;
+    height: 1px; 
+    background-color: #D5DBC4;
+    width: 250px;
+}
+.signlogdivOR p {
+    color: #748061;
+    font-size: 12px;
+    font-family: "Arimo", sans-serif;
+    
+
+}
+.google{
+    cursor: pointer;
+    margin-top: 15px;
+    align-items: center;
+    display: flex;
+    gap: 17px;
+    flex-direction: row;
+    justify-content: center;
+    width: 502px;
+    height: 46px;
+    background-color: #FFF;
+    color: #34452C;
+    font-family: "Arimo", sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    border: 1px solid #CFD5B7;
+    border-radius: 50px;
+}
+.passwordeye {
+    margin-top: 10px;
+    border: none;
+    background: none;
+    cursor: pointer;
 }
