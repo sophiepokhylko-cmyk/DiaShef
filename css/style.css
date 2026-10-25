@@ -1587,4 +1587,69 @@ body {
     background-color: white;
     border-radius: 100px;
     box-shadow: 0px 0px 7px 3px rgba(75, 87, 72, 0.1);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.SignLogdiv h1 {
+    font-family: "Lora", sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: #523B20;
+}
+
+.signlogdivp {
+    font-family: "Arimo", sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    width: 442px;
+    text-align: center;    
+    color: #527A4B;
+}
+
+.password,
+.password2,
+.gmail {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #d5e0ca;
+    border-radius: 21.5px; 
+    width: 100%;
+    width: 575px; 
+    min-width: 120px; 
+    height: 43px;          
+    padding: 0 16px;       
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+.password input,
+.password2 input,
+.gmail input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    width: 100%;          
+}
+.signlpgdivaccept{
+    margin-top: 45px;
+    gap: 10px;
+    display: flex;
+    align-items: row;
+}
+.signlpgdivaccept button{
+    cursor: pointer;
+    border: none;
+}
+.signlpgdivaccept p{
+    color: #748061;
+    font-family: "Arimo", sans-serif;
+    font-size: 12px;
+    width: 277px;
 }
