@@ -2037,5 +2037,9 @@ body {
     font-family: "Lato", sans-serif;
     position: absolute;
     margin-top: 1076px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.logoutadmin:hover{
+    background: #4976501e;
 }
     
