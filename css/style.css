@@ -1772,3 +1772,40 @@ body {
     border: none;
     border-radius: 50px;
 }
+.SignLog1 {
+    width: 100%;
+    background-image: url("../img/Ніжний\ ботанічний\ фон\ із\ листям\ 1.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;  
+    height: auto;     
+    margin: 0;
+    background-size: cover;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;     
+    padding: 50px;
+    box-sizing: border-box;
+}
+.SignLog1 h1{
+    color: #303624;
+    margin-bottom: 30px;
+    font-family: "Lora", sans-serif;
+    font-weight: 300;
+    font-size: 40px;
+}
+.SignLog1 p{
+    color: #444B36;
+    width: 1000px;
+    text-align: center;
+    line-height: 30px;
+    font-family: "Arimo", sans-serif;
+    font-size: 25px;
+}
+.SignLog1 a{
+    margin-top: 30px;
+    color: #303624;
+    font-family: "Lora", sans-serif;
+    font-size: 30px;
+}
