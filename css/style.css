@@ -2250,3 +2250,28 @@ body {
 .adminmainrecipegroup{
     gap: 40px;
 }
+.adminmainrecipecontainer{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.adminmainrecipegroup button{
+    margin-left: 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+.addingridient{
+    width: 187px;
+    cursor: pointer;
+    height: 39px;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border: 1.4px solid #57836A;
+    border-radius: 14px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+}
