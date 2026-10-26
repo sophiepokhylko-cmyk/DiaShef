@@ -2091,10 +2091,97 @@ body {
     padding: 10px;
 }
 .adminmainrecipe{
+    align-items: flex-start;
+    box-sizing: border-box;
     width: 1420px;
-    
+    position: relative;
+    display: flex;
     margin-left: 10px;
     height: 1082px;
     background-color: #FAFBF7;
     border-radius: 18px;
+}
+.adminmainrecipetitle img{
+    padding: 10px;
+    border-radius: 100px;
+    background-color: #DFE8D7;
+    width: 43px;
+    height: 43px;
+}
+.adminmainrecipetitle{
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    margin-left: 42px;
+    display: flex;
+    flex-direction: row;
+    font-family: 'Tinos', bold;
+    font-weight: 700;
+    color: #305C50;
+    font-size: 32px;
+}
+.adminmainrecipeinfo1{
+    padding: 25px;
+    width: 749px;
+    height: 368px;
+    background-color: #FFF;
+    border: 1px solid #E8EEEA;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);   
+    border-radius: 14px;
+    position: absolute;
+    margin-top: 82px;
+    margin-left: 19px;
+    color: #305C50;
+    font-family: 'Tinos', bold;
+    font-weight: 700;
+    font-size: 20px;
+}
+.adminmainrecipeinfo1-1,
+.adminmainrecipeinfo1-2{
+    gap: 15px;
+    display: flex;
+    flex-direction: row;
+}
+.enter{
+    width: 670px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.2px solid #CBDCD9;
+    border-radius: 9px;
+    margin-left: 20px;
+    margin-top: 8px;
+    padding: 20px;
+}
+.enter input,
+.enter2 input{
+    font-family: "Lato", serif;
+    font-weight: 400;
+    color: #8B9FA7;
+    font-size: 14px;
+}
+.adminmainrecipeinfo1-2{
+    margin-top: 20px;
+}
+.enter2{
+    width: 670px;
+    height: 107px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.2px solid #CBDCD9;
+    border-radius: 9px;
+    margin-left: 20px;
+    margin-top: 8px;
+    padding: 20px;
+}
+
+.entercategoryimgbtn{
+    margin-top: -30px;
+    margin-left: 660px;
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
 }
