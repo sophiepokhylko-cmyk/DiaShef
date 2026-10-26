@@ -15,22 +15,6 @@ likeImages.forEach(img => {
     });
 });
 
-
-document.addEventListener("DOMContentLoaded", () => {
-  const flags = document.querySelectorAll(".categoriesfoodcontainer img");
-  flags.forEach(img => {
-    img.addEventListener("click", (event) => {
-      event.preventDefault(); 
-      const currentSrc = img.getAttribute("src");
-      if (currentSrc.includes("Прапорець 2.png")) {
-        img.setAttribute("src", "img/Прапорець.png");
-      } else {
-        img.setAttribute("src", "img/Прапорець 2.png");
-      }
-    });
-  });
-});
-
 const rememberBtn = document.getElementById('remember-btn');
 const checkboxImg = document.getElementById('checkbox-img');
 rememberBtn.addEventListener('click', function () {
@@ -41,19 +25,6 @@ rememberBtn.addEventListener('click', function () {
     }
 });
 
-const targetBtn2 = document.querySelector('.categoriesbuttonmain');
-
-if (targetBtn2) {
-    targetBtn2.addEventListener('click', function(e) {
-        const targetElement = document.querySelector('header.categories'); 
-        if (targetElement) {
-            targetElement.scrollIntoView({
-                behavior: 'smooth', 
-                block: 'start'      
-            });
-        }
-    });
-}
 
 function setupPasswordToggle(toggleBtnId, inputId) {
   const toggleBtn = document.getElementById(toggleBtnId);

@@ -198,7 +198,19 @@ document.addEventListener('click', function(e) {
         });
     }
 });
+const targetBtn2 = document.querySelector('.categoriesbuttonmain');
 
+if (targetBtn2) {
+    targetBtn2.addEventListener('click', function(e) {
+        const targetElement = document.querySelector('header.categories'); 
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth', 
+                block: 'start'      
+            });
+        }
+    });
+}
 </script>
 
 <script src="js/script.js"></script>
