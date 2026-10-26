@@ -55,3 +55,21 @@ if (targetBtn2) {
     });
 }
 
+function setupPasswordToggle(toggleBtnId, inputId) {
+  const toggleBtn = document.getElementById(toggleBtnId);
+  const passwordInput = document.getElementById(inputId);
+  if (toggleBtn && passwordInput) {
+    toggleBtn.addEventListener('click', function() {
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleBtn.style.opacity = '1'; 
+      } else {
+        passwordInput.type = 'password';
+        toggleBtn.style.opacity = '0.6';
+      }
+    });
+  }
+}
+setupPasswordToggle('toggleBtn1', 'passwordInput');
+setupPasswordToggle('toggleBtn2', 'confirmPasswordInput');
+setupPasswordToggle('toggleBtn3', 'passwordInput3');

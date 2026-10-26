@@ -2111,7 +2111,7 @@ body {
 .adminmainrecipetitle{
     align-items: center;
     gap: 10px;
-    margin-top: 30px;
+    margin-top: 19px;
     margin-left: 42px;
     display: flex;
     flex-direction: row;
@@ -2129,7 +2129,7 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);   
     border-radius: 14px;
     position: absolute;
-    margin-top: 82px;
+    margin-top: 72px;
     margin-left: 19px;
     color: #305C50;
     font-family: 'Tinos', bold;
@@ -2184,4 +2184,69 @@ body {
     background: transparent;
     border: none;
     cursor: pointer;
+}
+.adminmainrecipeinfo2{
+    padding: 25px;
+    width: 749px;
+    height: 311px;
+    background-color: #FFF;
+    border: 1px solid #E8EEEA;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);   
+    border-radius: 14px;
+    position: absolute;
+    margin-top: 448px;
+    margin-left: 19px;
+    color: #305C50;
+    font-family: 'Tinos', bold;
+    font-weight: 700;
+    font-size: 20px;
+}
+.adminmainrecipeinfotitle{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+.adminmainrecipename{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 115px;
+}
+.adminmainrecipename1{
+    margin-right: 101px;
+    margin-top: 21px;
+    margin-bottom: 14px;
+}
+.adminmainrecipegroupingridient{
+    padding: 20px;
+    width: 272px;
+    height: 38px; 
+    border: 1.2px solid #CBDCD9;
+    border-radius: 9px;
+}
+.adminmainrecipegroupingridient input,
+.adminmainrecipegroupnumber input,
+.adminmainrecipegroupunit input{
+    color: #667F89;
+    font-family: 'Lato', serif;
+    font-weight: 400;
+    font-size: 14px;
+}
+.adminmainrecipegroupnumber{
+    padding: 20px;
+    width: 161px;
+    height: 38px; 
+    border: 1.2px solid #CBDCD9;
+    border-radius: 9px;
+}
+.adminmainrecipegroupunit{
+    padding: 20px;
+    width: 179px;
+    height: 38px; 
+    border: 1.2px solid #CBDCD9;
+    border-radius: 9px;
+}
+.adminmainrecipegroup{
+    gap: 40px;
 }
