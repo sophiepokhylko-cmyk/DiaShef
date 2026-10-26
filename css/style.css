@@ -1028,7 +1028,7 @@ body {
     width: 100%;
     max-width: 900px; 
     object-fit: cover;
-    min-height: 800px;
+    min-height: 100px;
     height: auto;
     border-radius: 24px;
     flex-shrink: 0; 
@@ -1092,7 +1092,7 @@ body {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    max-width: 600px;
+    max-width: 650px;
     height: 210px;
     width: 100%;
     box-sizing: border-box;
