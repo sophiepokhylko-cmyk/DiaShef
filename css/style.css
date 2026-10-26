@@ -73,6 +73,7 @@ body {
     min-width: 0;  
 }
 
+
 .search-box {
     display: flex;
     align-items: center;
@@ -537,7 +538,6 @@ body {
     margin-left: 70px;
 }
 
-
 .footer {
     font-family: "Arimo", sans-serif;
     margin-top: -30px;
@@ -570,7 +570,6 @@ body {
     min-width: 250px;
     color: #f4e8d6;
 }
-
 
 .footer-nav {
     display: flex;
@@ -618,7 +617,6 @@ body {
     font-style: italic;
 }
 
-
 .footer {
     border-radius: 45% 45% 0 0 / 5% 5% 0 0;
 }
@@ -631,7 +629,6 @@ body {
     display: flex;
     flex-direction: column;
 }
-
 
 .categoriesfoodcontainer {
     display: flex;
@@ -903,7 +900,6 @@ body {
     box-sizing: border-box;  
 }
 
-
 .recipesmaindishes5 {
     padding: 35px;
     display: flex;
@@ -919,7 +915,6 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);           
     box-sizing: border-box;  
 }
-
 
 .recipesmaindishes6 {
     padding: 35px;
@@ -1581,6 +1576,15 @@ body {
     justify-content: center;
     align-items: center;
 }
+#remember-btn {
+    position: relative;
+    left: -0px; 
+    top: -0px;  
+}
+
+
+
+
 .SignLogdiv {
     width: 645px;
     height: 604px;
@@ -1755,14 +1759,16 @@ body {
 .signlpgdivaccept2 p{
     color: #748061;
     font-family: "Arimo", sans-serif;
-    font-size: 12px;
+    font-size: 16px;
     width: 277px;
+    
 }
+
 .signlpgdivaccept2 a{
     color: #4E7043;
     font-style: "Arimo", sans-serif;
     font-size: 15px;
-    margin-left: 50px;
+    margin-left: 100px;
 }
 .login3{
     cursor: pointer;
