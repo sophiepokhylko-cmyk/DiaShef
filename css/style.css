@@ -2340,3 +2340,77 @@ body {
   border-color: #ffffff; 
   transform: rotate(45deg) scale(1);
 }
+.adminmainrecipeinfo3{
+    padding: 25px;
+    width: 749px;
+    height: 301px;
+    background-color: #FFF;
+    border: 1px solid #E8EEEA;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);   
+    border-radius: 14px;
+    position: absolute;
+    margin-top: 767px;
+    margin-left: 19px;
+    color: #305C50;
+    font-family: 'Tinos', bold;
+    font-weight: 700;
+    font-size: 20px;
+}
+.adminmainrecipeinfo3title{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+.adminrecipestep{
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.adminrecipestep input{
+    padding: 20px;
+    margin-top: 10px;
+    color: #667F89;
+    font-family: 'Lato', serif;
+    font-weight: 400;
+    font-size: 14px;
+    width: 600px;
+    height: 50px;
+    border: 1px solid #CBDCD9;
+    border-radius: 9px;
+}
+.adminrecipestep img{
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+.adminrecipestep button{
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+.adminrecipestep p{
+    font-size: 19px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #E6EDDF;
+    border-radius: 100px;
+}
+.addstep{
+    width: 187px;
+    cursor: pointer;
+    height: 39px;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border: 1.4px solid #57836A;
+    border-radius: 14px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+}
