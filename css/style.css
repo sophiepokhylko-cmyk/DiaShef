@@ -2467,13 +2467,10 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    padding: 5px;
-    object-fit: contain;
 }
 
 .upload-box img,
 .change-photo-btn img {
-
     display: block;
     max-width: 100%;
     height: auto;
@@ -2490,7 +2487,7 @@ body {
 .preview-container img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 14px;
 }
 
