@@ -26,21 +26,36 @@ rememberBtn.addEventListener('click', function () {
 });
 
 
-function setupPasswordToggle(toggleBtnId, inputId) {
-  const toggleBtn = document.getElementById(toggleBtnId);
-  const passwordInput = document.getElementById(inputId);
-  if (toggleBtn && passwordInput) {
-    toggleBtn.addEventListener('click', function() {
-      if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        toggleBtn.style.opacity = '1'; 
-      } else {
-        passwordInput.type = 'password';
-        toggleBtn.style.opacity = '0.6';
-      }
+document.addEventListener('DOMContentLoaded', function () {
+    const inputs = document.querySelectorAll('.photo-input');
+    const uploadBox = document.getElementById('upload-box');
+    const changeBox = document.getElementById('change-box');
+    const previewContainer = document.getElementById('preview-container');
+    const photoPreview = document.getElementById('photo-preview');
+    const removeBtn = document.getElementById('remove-photo');
+
+    inputs.forEach(input => {
+        input.addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const imageUrl = URL.createObjectURL(file);
+                photoPreview.src = imageUrl;
+
+                previewContainer.style.display = 'block';
+
+                uploadBox.style.display = 'none';
+                changeBox.style.display = 'inline-block';
+            }
+        });
     });
-  }
-}
-setupPasswordToggle('toggleBtn1', 'passwordInput');
-setupPasswordToggle('toggleBtn2', 'confirmPasswordInput');
-setupPasswordToggle('toggleBtn3', 'passwordInput3');
+
+
+    removeBtn.addEventListener('click', function () {
+        inputs.forEach(input => input.value = '');
+        photoPreview.src = '';
+
+        previewContainer.style.display = 'none';
+        uploadBox.style.display = 'inline-block';
+        changeBox.style.display = 'none';
+    });
+});

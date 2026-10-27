@@ -115,27 +115,83 @@
                         <button><img src="img/trash.png" alt=""></button>
                     </div>
                     <div class="adminrecipestep">
-                        <p>1</p>
+                        <p>2</p>
                         <input class="adminrecipestepinput" type="text" placeholder="Опишіть крок приготування">
                         <button><img src="img/trash.png" alt=""></button>
                     </div>
                     <div class="adminrecipestep">
-                        <p>1</p>
+                        <p>3</p>
                         <input class="adminrecipestepinput" type="text" placeholder="Опишіть крок приготування">
                         <button><img src="img/trash.png" alt=""></button>
                     </div>
                     <button class="addstep"><img src="img/plus.png" alt=""><p>Додати крок</p></button>
                 </div>
-            </div>
+                <div class="adminmainrecipeinfo4">
+                    <div class="adminmainrecipeinfotitle">
+                        <img src="img/Перець.png" alt="Перець">
+                        <p>Фото страви</p>
+                    </div>
+                    <div class="upload-section">
+                        <div class="upload-controls">
+                            <label id="upload-box" class="upload-box">
+                                <input type="file" class="photo-input" accept="image/jpeg, image/png" style="display: none;">
+                                <img src="img/Завантаження фото.png" alt="Додайте фото">
+                            </label>
 
+                            <label id="change-box" class="change-photo-btn" style="display: none;">
+                                <input type="file" class="photo-input" accept="image/jpeg, image/png" style="display: none;">
+                                <img class="changephotoadmin" src="img/image.png" alt="Змінити фото">
+                            </label>
+                        </div>
+                        <div id="preview-container" class="preview-container" style="display: none;">
+                            <img id="photo-preview" src="" alt="Uploaded Photo">
+                            <button type="button" id="remove-photo" class="remove-btn">✕</button>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
         </div>
-        
     </header>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const inputs = document.querySelectorAll('.photo-input');
+    const uploadBox = document.getElementById('upload-box');
+    const changeBox = document.getElementById('change-box');
+    const previewContainer = document.getElementById('preview-container');
+    const photoPreview = document.getElementById('photo-preview');
+    const removeBtn = document.getElementById('remove-photo');
+
+    inputs.forEach(input => {
+        input.addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const imageUrl = URL.createObjectURL(file);
+                photoPreview.src = imageUrl;
+
+                previewContainer.style.display = 'block';
+
+                uploadBox.style.display = 'none';
+                changeBox.style.display = 'inline-block';
+            }
+        });
+    });
+
+
+    removeBtn.addEventListener('click', function () {
+        inputs.forEach(input => input.value = '');
+        photoPreview.src = '';
+
+        previewContainer.style.display = 'none';
+        uploadBox.style.display = 'inline-block';
+        changeBox.style.display = 'none';
+    });
+});
+</script>
 
 
 
-
-<script src="js/script.js"></script>
+<script src="../DiaShef/js/script.js"></script>
 </body>
 </html>
