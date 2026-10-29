@@ -2357,6 +2357,7 @@ body {
 }
 .adminmainrecipeinfo3title{
     display: flex;
+    align-items: center;
     flex-direction: row;
     gap: 20px;
 }
@@ -2564,6 +2565,9 @@ body {
     box-sizing: border-box;
 }
 .adminmainrecipeinfo8{
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
     padding: 25px;
     width: 635px;
     height: 96px;
@@ -2579,4 +2583,131 @@ body {
     font-weight: 700;
     font-size: 20px;
     box-sizing: border-box;
+}
+.adminmainrecipeinfo3title img{
+    width: 17px;
+    height: 17px;
+}
+.admin5input{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.admin5inputleft,
+.admin5inputright{
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.admin5inputleft input,
+.admin5inputright input,
+.adminrecipeinfo6content input{
+    padding: 20px;
+    margin-top: 10px;
+    color: #667F89;
+    font-family: 'Lato', serif;
+    font-weight: 400;
+    font-size: 14px;
+    width: 281px;
+    height: 47px;
+    border: 1px solid #CBDCD9;
+    border-radius: 9px;
+}
+.input-suffix,
+.input-suffix2,
+.input-suffix3,
+.input-suffix4 {
+    -moz-user-select: none;    
+    -ms-user-select: none;    
+    user-select: none;
+    white-space: nowrap;
+    color: #667F89;
+    font-size: 14px;
+    font-weight: 400;
+    margin-left: 8px;
+    position: absolute;
+    margin-top: 25px;
+    margin-left: 240px;
+}
+.input-suffix4,
+.input-suffix2{
+    margin-top: 90px;
+}
+.input-suffix{
+    margin-left: 220px;
+}
+.adminrecipeinfo6content{
+    display: flex;
+    flex-direction: row;
+    margin-top: 5px;
+    font-size: 16px;
+    font-weight: 500;
+}
+.adminrecipeinfo6content img{
+    position: absolute;
+    margin-top: 25px;
+    margin-left: -270px;
+}
+.adminrecipeinfo6content input{
+    padding-left: 35px;
+}
+.adminmainrecipeinfo7 input{
+    padding: 20px;
+    margin-top: 10px;
+    color: #667F89;
+    font-family: 'Lato', serif;
+    font-weight: 400;
+    font-size: 14px;
+    width: 543px;
+    height: 18px;
+    border: 1px solid #CBDCD9;
+    border-radius: 9px;
+}
+.adminmainrecipeinfotag{
+    margin-top: 10px;
+    font-family: 'Lato', bold;
+    font-weight: 600;
+    font-size: 14px;
+    color: #305C50;
+    background-color: #E7EDE2;
+    border-radius: 25px;
+    width: 73px;
+    justify-content: center;
+    align-items: center;
+    height: 33px;
+    display: flex;
+    flex-direction: row;
+}
+.adminmainrecipeinfotag button{
+    margin-left: 10px;
+    cursor: pointer;
+    background: transparent;
+    border:none;
+}
+.adminmainrecipeinfo7tags{
+    gap: 10px;
+    display: flex;
+    flex-direction: row;
+}
+.savedishinfo8{
+    cursor: pointer;
+    width: 319px;
+    height: 50px;
+    background-color: #285D48;
+    border-radius: 20px;
+    color: #FFF;
+    padding: 15px;
+    border: none;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+.cancelinfo8{
+    cursor: pointer;
+    border: 1.4px solid #638E70;
+    background: transparent;
+    border-radius: 20px;
+    width: 258px;
+    height: 50px;
 }
