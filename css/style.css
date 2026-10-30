@@ -2054,7 +2054,7 @@ body {
 .topadmin{
     white-space: nowrap;
     overflow: hidden;
-    margin-top: 26px;
+    margin-top: 14px;
     margin-left: 13px;
     color: #3C6A51;
     font-family: "Lato", sans-serif;
@@ -2119,6 +2119,27 @@ body {
     font-weight: 700;
     color: #305C50;
     font-size: 32px;
+}
+.adminmainrecipetitle1{
+    align-items: center;
+    gap: 10px;
+    margin-top: 19px;
+    margin-left: 42px;
+    display: flex;
+    flex-direction: row;
+    font-family: 'Tinos', bold;
+    font-weight: 700;
+    color: #305C50;
+    font-size: 32px;
+}
+.adminmainrecipetitle1 img{
+    padding: 20px;
+    display: flex;
+    object-fit: contain;
+    border-radius: 100px;
+    background-color: #DFE8D7;
+    width: 79px;
+    height: 79px;
 }
 .adminmainrecipeinfo1{
     padding: 25px;
@@ -2710,4 +2731,212 @@ body {
     border-radius: 20px;
     width: 258px;
     height: 50px;
+}
+.twopersongreen{
+    background-color: #E3EBDD;   
+    width: 79px;
+    height: 79px;
+}
+.twopersongreentext{
+    display: flex;
+    flex-direction: column;
+}
+.adminmainrecipedesc{
+    font-weight: 400;
+    font-family: 'Lato', sans-serif;
+    font-size: 17px;
+    margin-top: 5px;
+    color: #7D9299;
+}
+.adminpannelinfo1{
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
+    padding: 25px;
+    width: 347px;
+    height: 137px;
+    background-color: #FFF;
+    border: 1px solid #E8EEEA;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);   
+    border-radius: 14px;
+    position: absolute;
+    color: #305C50;
+    font-family: 'Tinos', serif;
+    font-weight: 700;
+    margin-top: 111px;
+    margin-left: 29px;
+    font-size: 20px;
+    box-sizing: border-box;  
+}
+.adminpannelinfo2{
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
+    padding: 25px;
+    width: 313px;
+    height: 137px;
+    background-color: #FFF;
+    border: 1px solid #E8EEEA;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);   
+    border-radius: 14px;
+    position: absolute;
+    color: #305C50;
+    font-family: 'Tinos', serif;
+    font-weight: 700;
+    margin-top: 111px;
+    margin-left: 409px;
+    font-size: 20px;
+    box-sizing: border-box;  
+}
+.adminpannelinfo1img{
+    width: 63px;
+    height: 63px;
+    background-color: #E7EFE2;
+    border-radius: 100px;
+    padding: 15px;
+    object-fit: contain;
+}
+.adminpannelinfo1 div,
+.adminpannelinfo2 div{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.adminpannelinfo1 div div,
+.adminpannelinfo2 div div{
+    display: flex;
+    flex-direction: row;
+}
+.personcheckmarktext{
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: #28594F;
+}
+.personcheckmarknumber{
+    font-family: 'Lato', bold;
+    font-weight: 700;
+    font-size: 30px;
+    color: #28594F;
+}
+.vectortext{
+    color: #619A70;
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-size: 15px;
+}
+.adminpannelsearchID{
+    background-color: #ffffff;
+    border: 1px solid #d5e0ca;
+    border-radius: 10px; 
+    width: 624px;
+    height: 53px;         
+    padding: 20px; 
+    padding-left: 45px;
+    position: absolute;
+    margin-top: 150px;
+    margin-left: -400px;
+}
+.adminpannelbuttonID{
+    background-color: #ffffff;
+    border: 1px solid #d5e0ca;
+    border-radius: 10px; 
+    width: 201px;
+    height: 53px;          
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    gap: 10px;
+    cursor: pointer;
+    position: absolute;
+    margin-top: 150px;
+    margin-left: 245px;
+
+}
+.lupaadmin{
+    margin-top: 170px;
+    margin-left: -380px;
+    width: 17px;
+    height: 17px;
+    position: absolute;
+}
+.usersadmin{
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
+    width: 1386px;
+    height: 710px;
+    background-color: #FFF;
+    border: 1px solid #E8EEEA;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);   
+    border-radius: 14px;
+    position: absolute;
+    color: #305C50;
+    font-family: 'Tinos', serif;
+    font-weight: 700;
+    margin-top: 214px;
+    margin-left: -420px;
+    font-size: 20px;
+    box-sizing: border-box;  
+}
+.usertoppannel{
+    padding: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-radius: 14px 14px 0 0;
+    box-sizing: border-box; 
+    justify-content: space-between;
+    width: 1386px;
+    height: 47px;
+    background-color: #EEF3E9;
+}
+
+.sidepannelbutton3{
+    width: 246px;
+    height: 58px;
+    background-color: transparent;
+    text-decoration: none;
+    border-radius: 11px;
+    margin-top: 20px;
+    cursor: pointer;
+    padding: 20px;
+    gap: 20px;
+    justify-content: left;
+    display: flex;
+    color: #28594F;
+    align-items: center;
+    font-weight: 700;
+    font-size: 17px;
+    font-family: "Lato", sans-serif;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.sidepannelbutton3:hover{
+    background: #4976501e;
+}
+.sidepannelbutton3 img{
+    width: 25px;
+    height: 25px;
+}
+.sidepannelbutton4{
+    width: 246px;
+    height: 58px;
+    background-color: #497650;
+    text-decoration: none;
+    border-radius: 11px;
+    margin-top: 20px;
+    cursor: pointer;
+    padding: 20px;
+    gap: 20px;
+    
+    justify-content: left;
+    display: flex;
+    color: #F1F5EA;
+    align-items: center;
+    font-weight: 700;
+    font-size: 17px;
+    font-family: "Lato", sans-serif;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.sidepannelbutton4:hover{
+    background: #325337;
 }
