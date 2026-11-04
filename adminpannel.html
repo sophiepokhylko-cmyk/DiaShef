@@ -221,6 +221,43 @@
     </header>
 
 <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const stepsContainer = document.querySelector('.adminrecipestep').parentElement; 
+    const addStepBtn = document.querySelector('.addstep');
+
+    function reindexSteps() {
+        const steps = document.querySelectorAll('.adminrecipestep');
+        steps.forEach((step, index) => {
+            const stepNumber = step.querySelector('p');
+            if (stepNumber) {
+                stepNumber.textContent = index + 1;
+            }
+        });
+    }
+    addStepBtn.addEventListener('click', (e) => {
+        e.preventDefault(); 
+        const newStep = document.createElement('div');
+        newStep.classList.add('adminrecipestep');
+        newStep.innerHTML = `
+            <p></p>
+            <input class="adminrecipestepinput" type="text" placeholder="Опишіть крок приготування">
+            <button class="delete-step-btn"><img src="img/trash.png" alt="Видалити"></button>
+        `;
+        addStepBtn.parentNode.insertBefore(newStep, addStepBtn);
+        reindexSteps();
+    });
+    stepsContainer.addEventListener('click', (e) => {
+        const deleteBtn = e.target.closest('button');
+        if (deleteBtn && deleteBtn.closest('.adminrecipestep')) {
+            e.preventDefault();
+            const stepToRemove = deleteBtn.closest('.adminrecipestep');
+            stepToRemove.remove();
+            reindexSteps();
+        }
+    });
+    reindexSteps();
+});
+
 const container = document.querySelector('.adminmainrecipecontainer');
 const addBtn = document.querySelector('.addingridient');
 addBtn.addEventListener('click', () => {

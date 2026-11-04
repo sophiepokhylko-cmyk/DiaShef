@@ -2220,6 +2220,7 @@ body {
 }
 .adminmainrecipeinfo2{
     padding: 5px;
+    overflow-y: auto !important; 
     display: flex;
     flex-direction: column;
     min-height: auto;
@@ -2260,7 +2261,6 @@ body {
     gap: 10px;
     width: 100%;
     max-height: 280px;    
-    overflow-y: auto !important; 
     overflow-x: hidden;
     box-sizing: border-box;
     padding-right: 8px;     
@@ -2401,7 +2401,8 @@ body {
   transform: rotate(45deg) scale(1);
 }
 .adminmainrecipeinfo3{
-    padding: 25px;
+    overflow-y: auto !important;
+    padding: 20px;
     width: 749px;
     height: 301px;
     background-color: #FFF;
