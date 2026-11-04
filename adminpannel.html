@@ -83,26 +83,29 @@
                         <p>Одиниця</p>
                     </div>
                     <div class="adminmainrecipecontainer">
-                        <div class="adminmainrecipegroup">
-                            <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
-                            <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
-                            <input class="adminmainrecipegroupunit" type="text" placeholder="г">
-                            <button><img src="img/trash.png" alt=""></button>
-                        </div>
-                        <div class="adminmainrecipegroup">
-                            <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
-                            <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
-                            <input class="adminmainrecipegroupunit" type="text" placeholder="г">
-                            <button><img src="img/trash.png" alt=""></button>
-                        </div>
-                        <div class="adminmainrecipegroup">
-                            <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
-                            <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
-                            <input class="adminmainrecipegroupunit" type="text" placeholder="г">
-                            <button><img src="img/trash.png" alt=""></button>
-                        </div>
+                    <div class="adminmainrecipegroup">
+                        <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
+                        <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
+                        <input class="adminmainrecipegroupunit" type="text" placeholder="г">
+                        <button class="deleterecipebtn" type="button"><img src="img/trash.png" alt="Видалити"></button>
                     </div>
-                    <button class="addingridient"><img src="img/plus.png" alt=""><p>Додати інгрідієнт</p></button>
+                    <div class="adminmainrecipegroup">
+                        <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
+                        <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
+                        <input class="adminmainrecipegroupunit" type="text" placeholder="г">
+                        <button class="deleterecipebtn" type="button"><img src="img/trash.png" alt="Видалити"></button>
+                    </div>
+                    <div class="adminmainrecipegroup">
+                        <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
+                        <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
+                        <input class="adminmainrecipegroupunit" type="text" placeholder="г">
+                        <button class="deleterecipebtn" type="button"><img src="img/trash.png" alt="Видалити"></button>
+                    </div>
+                </div>
+                <button class="addingridient" type="button">
+                    <img src="img/plus.png" alt="">
+                    <p>Додати інгрідієнт</p>
+                </button>
                 </div>
                 <div class="adminmainrecipeinfo3">
                     <div class="adminmainrecipeinfo3title">
@@ -218,15 +221,34 @@
     </header>
 
 <script>
+const container = document.querySelector('.adminmainrecipecontainer');
+const addBtn = document.querySelector('.addingridient');
+addBtn.addEventListener('click', () => {
+    const newGroup = document.createElement('div');
+    newGroup.classList.add('adminmainrecipegroup');
+    newGroup.innerHTML = `
+        <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
+        <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
+        <input class="adminmainrecipegroupunit" type="text" placeholder="г">
+        <button class="deleterecipebtn" type="button"><img src="img/trash.png" alt="Видалити"></button>
+    `;
+    container.appendChild(newGroup);
+});
+container.addEventListener('click', (event) => {
+    const deleteButton = event.target.closest('.deleterecipebtn');
+    
+    if (deleteButton) {
+        const group = deleteButton.closest('.adminmainrecipegroup');
+        group.remove();
+    }
+});
 document.addEventListener("DOMContentLoaded", () => {
     const input = document.getElementById('tagInput'); 
     const container = document.querySelector('.adminmainrecipeinfo7tags'); 
-
     if (input && container) {
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault(); 
-                
                 const tagText = input.value.trim();
                 if (tagText === '') return; 
 

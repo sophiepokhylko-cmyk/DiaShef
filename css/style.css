@@ -2102,6 +2102,10 @@ body {
     background-color: #FAFBF7;
     border-radius: 18px;
 }
+.adminmainrecipegroup input {
+    padding: 8px 10px;
+    box-sizing: border-box;
+}
 .adminmainrecipetitle img{
     padding: 10px;
     border-radius: 100px;
@@ -2207,8 +2211,19 @@ body {
     border: none;
     cursor: pointer;
 }
+.adminmainrecipeinfo2 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: auto;
+    box-sizing: border-box;
+}
 .adminmainrecipeinfo2{
-    padding: 25px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    box-sizing: border-box;
     width: 749px;
     height: 311px;
     background-color: #FFF;
@@ -2239,51 +2254,74 @@ body {
     margin-right: 101px;
     margin-bottom: 14px;
 }
-.adminmainrecipegroupingridient{
-    padding: 20px;
-    width: 272px;
-    height: 38px; 
-    border: 1.2px solid #CBDCD9;
-    border-radius: 9px;
+.adminmainrecipecontainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-height: 280px;    
+    overflow-y: auto !important; 
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding-right: 8px;     
 }
-.adminmainrecipegroupingridient input,
-.adminmainrecipegroupnumber input,
-.adminmainrecipegroupunit input{
+.adminmainrecipegroup {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.adminmainrecipegroupingridient,
+.adminmainrecipegroupnumber,
+.adminmainrecipegroupunit {
     color: #667F89;
     font-family: 'Lato', serif;
     font-weight: 400;
     font-size: 14px;
-}
-.adminmainrecipegroupnumber{
-    padding: 20px;
-    width: 161px;
-    height: 38px; 
+    height: 38px;
+    padding: 0 12px;
     border: 1.2px solid #CBDCD9;
     border-radius: 9px;
+    box-sizing: border-box;
+    outline: none;
+    min-width: 0; 
 }
-.adminmainrecipegroupunit{
-    padding: 20px;
-    width: 179px;
-    height: 38px; 
-    border: 1.2px solid #CBDCD9;
-    border-radius: 9px;
+
+.adminmainrecipegroupingridient {
+    flex: 2; 
 }
-.adminmainrecipegroup{
-    gap: 40px;
+
+.adminmainrecipegroupnumber {
+    flex: 1; 
 }
-.adminmainrecipecontainer{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+
+.adminmainrecipegroupunit {
+    flex: 1; 
 }
-.adminmainrecipegroup button{
-    margin-left: 10px;
+
+.adminmainrecipegroup button {
     background: transparent;
     border: none;
     cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; 
 }
-.addingridient{
+
+.adminmainrecipegroup button img {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.addingridient {
     width: 187px;
+    max-width: 100%;
     cursor: pointer;
     height: 39px;
     gap: 10px;
@@ -2295,6 +2333,7 @@ body {
     margin-top: 10px;
     display: flex;
     flex-direction: row;
+    box-sizing: border-box;
 }
 .native-checkbox {
   position: absolute;
