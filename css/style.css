@@ -2879,16 +2879,18 @@ body {
     font-size: 20px;
     box-sizing: border-box;  
 }
-.usertoppannel{
-    padding: 10px;
-    padding-left: 20px;
-    padding-right: 20px;
+.usertoppannel {
+    padding: 10px 30px;
     border-radius: 14px 14px 0 0;
     box-sizing: border-box; 
-    justify-content: space-between;
+    display: flex;
+    flex-direction: row;
+    align-items: center; 
     width: 1386px;
     height: 47px;
     background-color: #EEF3E9;
+    font-weight: 400;
+    gap: 120px !important;
 }
 
 .sidepannelbutton3{
@@ -2927,7 +2929,6 @@ body {
     cursor: pointer;
     padding: 20px;
     gap: 20px;
-    
     justify-content: left;
     display: flex;
     color: #F1F5EA;
@@ -2939,4 +2940,48 @@ body {
 }
 .sidepannelbutton4:hover{
     background: #325337;
+}
+.usertoppannelUSER{
+    background-color: black;
+    width: 1386px;
+    height: 74px;
+
+}
+.usertoppannelUSER{
+    box-sizing: border-box; 
+    display: flex;
+    flex-direction: row;
+    align-items: center; 
+    font-width: 100px;
+    padding: 20px;
+    color: #28594F;
+    font-family: 'Lato', serif;
+    font-weight: 400;
+    font-size: 16px;
+}
+.userandnickname{
+    display: flex;
+    flex-direction: column !important;
+}
+.usergrey{
+    color: #7D9299;
+    font-size: 15px;
+}
+.gmailuserpannel{
+    margin-left: 90px;
+}
+
+.userandnickname{
+    margin-left: 110px;
+}
+.USERUSER{
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 50px;
+    width: 102px;
+    height: 21px;
+    background: #E8F0E3;
+    border-radius: 24px;
 }
