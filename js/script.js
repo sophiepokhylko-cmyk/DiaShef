@@ -59,3 +59,14 @@ document.addEventListener('DOMContentLoaded', function () {
         changeBox.style.display = 'none';
     });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll('.bottomusernumber');
+    buttons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();   
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        });
+    });
+});
