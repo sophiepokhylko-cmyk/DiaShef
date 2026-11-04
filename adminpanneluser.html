@@ -32,7 +32,7 @@
             </a>
             <hr>
             <img class="admindecor" src="img/Рослинний декор.png" alt="">
-            <a href="#" class="logoutadmin">
+            <a href="index.html" class="logoutadmin">
                 <img src="img/log-out.png" alt="">
                 <p>Вийти</p>
             </a>
@@ -172,6 +172,18 @@
                         </div>
                     </div>
                 </div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll('.bottomusernumber');
+    buttons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();   
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        });
+    });
+});
+</script>
 <script src="../DiaShef/js/script.js"></script>
 </body>
 </html>

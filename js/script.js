@@ -25,7 +25,6 @@ rememberBtn.addEventListener('click', function () {
     }
 });
 
-
 document.addEventListener('DOMContentLoaded', function () {
     const inputs = document.querySelectorAll('.photo-input');
     const uploadBox = document.getElementById('upload-box');
@@ -49,24 +48,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-
-    removeBtn.addEventListener('click', function () {
+removeBtn.addEventListener('click', function () {
         inputs.forEach(input => input.value = '');
         photoPreview.src = '';
 
         previewContainer.style.display = 'none';
         uploadBox.style.display = 'inline-block';
         changeBox.style.display = 'none';
-    });
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-    const buttons = document.querySelectorAll('.bottomusernumber');
-    buttons.forEach(button => {
-        button.addEventListener('click', (e) => {
-            e.preventDefault();   
-            buttons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-        });
     });
 });
