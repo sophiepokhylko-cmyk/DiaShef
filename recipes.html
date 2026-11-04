@@ -451,6 +451,16 @@
 </footer>
 
 <script>
+  const clearButton = document.querySelector('.filtersclear');
+
+if (clearButton) {
+    clearButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        const checkboxes = document.querySelectorAll('.native-checkbox');
+        checkboxes.push ? checkboxes.forEach(checkbox => checkbox.checked = false) : 
+        Array.from(checkboxes).forEach(checkbox => checkbox.checked = false);
+    });
+}
   window.addEventListener('scroll', function() {
     const header = document.querySelector('.top');
     if (window.scrollY > 100) {
