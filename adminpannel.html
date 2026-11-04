@@ -192,7 +192,7 @@
                         <img src="img/tag.png" alt="">
                         <p>Теги</p>
                     </div>
-                    <input type="text" placeholder="Додайте теги (наприклад: низьковуглеводні, обід, пп)">
+                    <input type="text" id="tagInput" placeholder="Додайте теги (наприклад: низьковуглеводні, обід, пп)">
                     <div class="adminmainrecipeinfo7tags">
                         <div class="adminmainrecipeinfotag">
                             <p>Тег</p>
@@ -218,6 +218,53 @@
     </header>
 
 <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById('tagInput'); 
+    const container = document.querySelector('.adminmainrecipeinfo7tags'); 
+
+    if (input && container) {
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault(); 
+                
+                const tagText = input.value.trim();
+                if (tagText === '') return; 
+
+                const tagDiv = document.createElement('div');
+                tagDiv.className = 'adminmainrecipeinfotag';
+
+                tagDiv.innerHTML = `
+                    <p>${escapeHtml(tagText)}</p>
+                    <button type="button">✕</button>
+                `;
+                container.appendChild(tagDiv);
+                input.value = '';
+            }
+        });
+    }
+
+    if (container) {
+        container.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON' && e.target.textContent.trim() === '✕') {
+                const tagDiv = e.target.closest('.adminmainrecipeinfotag');
+                if (tagDiv) {
+                    tagDiv.remove(); 
+                }
+            }
+        });
+    }
+    function escapeHtml(text) {
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text.replace(/[&<>"']/g, (m) => map[m]);
+    }
+});
+
     document.addEventListener('DOMContentLoaded', function () {
     const inputs = document.querySelectorAll('.photo-input');
     const uploadBox = document.getElementById('upload-box');
