@@ -3218,3 +3218,8 @@ body {
 .save-password-btn:hover {
   background-color: #3a5f40;
 }
+.error-message {
+  font-family: 'Lato', serif;
+  font-weight: 400;
+  color: red;
+}

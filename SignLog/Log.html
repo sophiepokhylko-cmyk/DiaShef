@@ -44,6 +44,80 @@
           <button class="google"><img src="../img/Google.png" alt="">Продовжити з Google</button>
         </div>
     </header>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+  const loginButton = document.querySelector('.login3');
+  const emailInput = document.querySelector('.gmail input');
+  const passwordInput = document.getElementById('passwordInput3');
+  const rememberBtn = document.getElementById('remember-btn');
+  const checkboxImg = document.getElementById('checkbox-img');
+  let isRememberChecked = false;
+  if (rememberBtn) {
+    rememberBtn.addEventListener('click', () => {
+      isRememberChecked = !isRememberChecked;
+      checkboxImg.style.opacity = isRememberChecked ? '1' : '0.4'; 
+    });
+  }
+
+  if (loginButton) {
+    loginButton.addEventListener('click', (e) => {
+      removeErrors();
+
+      let isValid = true;
+      let errorMessage = '';
+      if (!emailInput || emailInput.value.trim() === '') {
+        isValid = false;
+        showError(emailInput, 'Будь ласка, заповніть електронну пошту');
+      }
+      if (!passwordInput || passwordInput.value.trim() === '') {
+        isValid = false;
+        showError(passwordInput, 'Будь ласка, заповніть пароль');
+      }
+      if (!isRememberChecked) {
+        isValid = false;
+        showError(rememberBtn, "Будь ласка, натисніть 'Запам'ятати мене'");
+      }
+      if (!isValid) {
+        e.preventDefault();
+      }
+    });
+  }
+  function showError(element, message) {
+    if (!element) return;
+
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'error-message';
+    errorDiv.style.color = '#ff4d4d';
+    errorDiv.style.fontSize = '12px';
+    errorDiv.style.marginTop = '4px';
+    errorDiv.textContent = message;
+    const parentContainer = element.closest('.gmail, .password3, .signlpgdivaccept2');
+    if (parentContainer) {
+      parentContainer.style.marginBottom = '4px';
+      parentContainer.insertAdjacentElement('afterend', errorDiv);
+    }
+  }
+  function removeErrors() {
+    const errors = document.querySelectorAll('.error-message');
+    errors.forEach(err => err.remove());
+  }
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const passwordInput = document.getElementById('passwordInput3');
+  const toggleBtn = document.getElementById('toggleBtn3');
+
+  if (toggleBtn && passwordInput) {
+    toggleBtn.addEventListener('click', () => {
+
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+      } else {
+        passwordInput.type = 'password';
+      }
+    });
+  }
+});
+    </script>
     <script src="../js/script.js"></script>
 
   </body>
