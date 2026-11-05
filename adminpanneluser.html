@@ -76,9 +76,21 @@
                             <p class="vectortext">0,2%</p>
                         </div>
                 </div>
-                <input class="adminpannelsearchID" type="text" placeholder="Пошук за ім’ям, email або ID...">
-                <img class="lupaadmin" src="img/лупа.png" alt="">
-                <button class="adminpannelbuttonID">Усі ролі <img src="img/chevron-down.png" alt=""></button>
+                <div class="adminpannelsearch-wrapper" style="position: relative; display: inline-block;">
+                    <input class="adminpannelsearchID" type="text" placeholder="Пошук за ім’ям, email або ID...">
+                    <img class="lupaadmin" src="img/лупа.png" alt="">
+                    <div class="role-dropdown-container" style="position: relative; display: inline-block;">
+                        <button class="adminpannelbuttonID" type="button">
+                            Усі ролі <img src="img/chevron-down.png" alt="">
+                        </button>
+
+                        <div id="rolesList" class="roles-dropdown hidden1">
+                            <button type="button" class="role-item">Адміністратор</button>
+                            <button type="button" class="role-item">Власник</button>
+                            <button type="button" class="role-item">Користувач</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="usersadmin">
                     <div class="usertoppannel">
                         <p>ID</p>
@@ -173,15 +185,30 @@
                     </div>
                 </div>
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-    const buttons = document.querySelectorAll('.bottomusernumber');
-    buttons.forEach(button => {
-        button.addEventListener('click', (e) => {
-            e.preventDefault();   
-            buttons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-        });
+document.addEventListener('DOMContentLoaded', () => {
+  const roleButton = document.querySelector('.adminpannelbuttonID');
+  const rolesList = document.getElementById('rolesList');
+  const roleItems = document.querySelectorAll('.role-item');
+  function toggleRolesDropdown(e) {
+    e.stopPropagation();
+    rolesList.classList.toggle('hidden1'); 
+  }
+
+  if (roleButton) {
+    roleButton.addEventListener('click', toggleRolesDropdown);
+  }
+  roleItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      const selectedRole = e.target.textContent.trim();
+      roleButton.innerHTML = `${selectedRole} <img src="img/chevron-down.png" alt="">`;
+      rolesList.classList.add('hidden1');
     });
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.role-dropdown-container')) {
+      rolesList.classList.add('hidden1'); 
+    }
+  });
 });
 </script>
 <script src="../DiaShef/js/script.js"></script>
