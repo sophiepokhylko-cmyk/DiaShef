@@ -3269,3 +3269,15 @@ body {
     color: #FFFFFF !important;
     border: none !important;
 }
+.edit-input-pass,
+.edit-input-mail {
+    background: transparent;
+    border: none !important;
+    outline: none ;
+    width: 100%;
+    padding: 0;
+    color: #302B21;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) ;
+}
