@@ -1880,6 +1880,8 @@ body {
 }
 .changepasswordbutton,
 .logoutdivbutton {
+    display: flex;
+    flex-wrap: nowrap;
     cursor: pointer;
     margin-top: 32px;
     color: #756F63;
@@ -1934,6 +1936,9 @@ body {
     color: #302B21;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 17px;
+    margin-left: 90px;
+}
+.gmaildata{
     margin-left: 200px;
 }
 
@@ -3153,4 +3158,63 @@ body {
 }
 .hidden1 {
     display: none !important;
+}
+.eye-icon{
+    margin-top: 5px;
+    margin-left: 280px;
+}
+.passworddata input, 
+.gmaildata input {
+    padding: 4px 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 200px;
+}
+
+.toggle-password-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+}
+
+.toggle-password-btn img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.save-password-btn {
+    margin-left: 100px;
+    margin-top: 30px;
+    background-color: #4a7952;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap; 
+    transition: background-color 0.2s ease;
+}
+
+.changepassword {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap; 
+}
+.changepasswordbutton {
+  white-space: nowrap; 
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.save-password-btn:hover {
+  background-color: #3a5f40;
 }

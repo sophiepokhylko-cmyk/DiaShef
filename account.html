@@ -71,7 +71,12 @@
           <div class="passworddiv1">
             <img src="img/person.png" alt="">
             <p>Пароль</p>
-            <p class="passworddata">*************</p>
+            <div class="password-container" style="position: relative; display: flex; align-items: center;">
+              <p class="passworddata">*************</p>
+              <button type="button" class="toggle-password-btn" style="background: none; border: none; cursor: pointer; margin-left: 8px;">
+                <img src="img/Піктограмаeye.png" alt="Показати пароль" class="eye-icon">
+              </button>
+            </div>
           </div>
           <div class="gmaildiv1">
             <img src="img/mail.png" alt="">
@@ -81,6 +86,92 @@
         </div>
         </div>
     </header>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const editButton = document.querySelector('.changeinfobutton');
+  const passwordDataEl = document.querySelector('.passworddata');
+  const gmailDataEl = document.querySelector('.gmaildata');
+  const changePasswordButton = document.querySelector('.changepasswordbutton');
+  const logoutButton = document.querySelector('.logoutdivbutton');
+
+  let isEditing = false;
+  let realPassword = "my_secure_password"; 
+  if (editButton) {
+    editButton.addEventListener('click', () => {
+      isEditing = !isEditing;
+
+      if (isEditing) {
+        const currentGmail = gmailDataEl.textContent.trim();
+        passwordDataEl.innerHTML = `<input type="password" class="edit-input-pass" value="${realPassword}">`;
+        gmailDataEl.innerHTML = `<input type="email" class="edit-input-mail" value="${currentGmail}">`;
+        editButton.innerHTML = `<p>Зберегти</p>`;
+      } else {
+        const passInput = document.querySelector('.edit-input-pass');
+        const newGmail = document.querySelector('.edit-input-mail').value;
+
+        if (passInput) {
+          realPassword = passInput.value;
+        }
+
+        passwordDataEl.textContent = "*************";
+        gmailDataEl.textContent = newGmail;
+
+        editButton.innerHTML = `
+          <img src="img/pencil.png" alt="">
+          <p>Редагувати</p>
+        `;
+      }
+    });
+  }
+  if (changePasswordButton) {
+    changePasswordButton.addEventListener('click', () => {
+      if (passwordDataEl) {
+        passwordDataEl.innerHTML = `<input type="password" class="edit-input-pass" placeholder="Введіть новий пароль" value="${realPassword}">`;
+        const passInput = passwordDataEl.querySelector('input');
+        if (passInput) passInput.focus();
+        const changePasswordContainer = changePasswordButton.closest('.changepassword');
+        let savePasswordBtn = changePasswordContainer.querySelector('.save-password-btn');
+
+        if (!savePasswordBtn) {
+          savePasswordBtn = document.createElement('button');
+          savePasswordBtn.className = 'save-password-btn';
+          savePasswordBtn.textContent = 'Зберегти зміни';
+          changePasswordButton.insertAdjacentElement('afterend', savePasswordBtn);
+          savePasswordBtn.addEventListener('click', () => {
+            const passInputActive = passwordDataEl.querySelector('.edit-input-pass');
+            if (passInputActive) {
+              realPassword = passInputActive.value; 
+            }
+            passwordDataEl.textContent = "*************";
+            savePasswordBtn.remove();
+          });
+        }
+      }
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const eyeBtn = e.target.closest('.toggle-password-btn');
+    if (eyeBtn) {
+      const passInput = passwordDataEl.querySelector('input');
+
+      if (passInput) {
+        passInput.type = passInput.type === 'password' ? 'text' : 'password';
+      } else {
+        if (passwordDataEl.textContent === "*************") {
+          passwordDataEl.textContent = realPassword;
+        } else {
+          passwordDataEl.textContent = "*************";
+        }
+      }
+    }
+  });
+  if (logoutButton) {
+    logoutButton.addEventListener('click', () => {
+      window.location.href = 'SignLog.html';
+    });
+  }
+});
+</script>
 <script src="js/script.js"></script>
 </body>
 </html>
