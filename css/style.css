@@ -265,11 +265,11 @@ body {
     background-color: #344438;
     color: #ffffff;
     border: 1px solid #344438;
-    width: 248px;
+    min-width: 248px;
     height: 60px;
     font-size: 20px;
-        font-size: 22px;
-        margin-top: 20px;
+    font-size: 22px;
+    margin-top: 20px;
 }
 
 .btn-1:hover {
