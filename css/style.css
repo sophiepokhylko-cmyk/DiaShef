@@ -3161,7 +3161,7 @@ body {
 }
 .eye-icon{
     margin-top: 5px;
-    margin-left: 280px;
+    margin-left: 1370px;
 }
 .passworddata input, 
 .gmaildata input {
@@ -3181,8 +3181,8 @@ body {
 }
 
 .toggle-password-btn img {
-    width: 20px;
-    height: 20px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
 }
 

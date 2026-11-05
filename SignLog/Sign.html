@@ -47,6 +47,88 @@
           <button class="google"><img src="../img/Google.png" alt="">Продовжити з Google</button>
         </div>
     </header>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+  const registerButton = document.querySelector('.register');
+  const emailInput = document.querySelector('.gmail input');
+  const passwordInput = document.getElementById('passwordInput');
+  const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+  
+  const toggleBtn1 = document.getElementById('toggleBtn1');
+  const toggleBtn2 = document.getElementById('toggleBtn2');
+  
+  const rememberBtn = document.getElementById('remember-btn');
+  const checkboxImg = document.getElementById('checkbox-img');
+
+  let isAccepted = false; 
+
+  if (rememberBtn) {
+    rememberBtn.addEventListener('click', () => {
+      isAccepted = !isAccepted;
+      if (checkboxImg) {
+        checkboxImg.style.opacity = isAccepted ? '1' : '0.4';
+      }
+    });
+  }
+  if (toggleBtn1 && passwordInput) {
+    toggleBtn1.addEventListener('click', () => {
+      passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+    });
+  }
+  if (toggleBtn2 && confirmPasswordInput) {
+    toggleBtn2.addEventListener('click', () => {
+      confirmPasswordInput.type = confirmPasswordInput.type === 'password' ? 'text' : 'password';
+    });
+  }
+  if (registerButton) {
+    registerButton.addEventListener('click', (e) => {
+      removeErrors();
+
+      let isValid = true;
+      if (!emailInput || emailInput.value.trim() === '') {
+        isValid = false;
+        showError(emailInput, 'Будь ласка, заповніть електронну пошту');
+      }
+      if (!passwordInput || passwordInput.value.trim() === '') {
+        isValid = false;
+        showError(passwordInput, 'Будь ласка, заповніть пароль');
+      }
+      if (!confirmPasswordInput || confirmPasswordInput.value.trim() === '') {
+        isValid = false;
+        showError(confirmPasswordInput, 'Будь ласка, підтвердіть пароль');
+      } else if (passwordInput && confirmPasswordInput.value.trim() !== passwordInput.value.trim()) {
+        isValid = false;
+        showError(confirmPasswordInput, 'Паролі не співпадають!');
+      }
+      if (!isAccepted) {
+        isValid = false;
+        showError(rememberBtn, 'Будь ласка, підтвердіть умови використання');
+      }
+      if (!isValid) {
+        e.preventDefault();
+      }
+    });
+  }
+  function showError(element, message) {
+    if (!element) return;
+    
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'error-message';
+    errorDiv.style.color = '#ff4d4d';
+    errorDiv.style.fontSize = '12px';
+    errorDiv.textContent = message;
+
+    const parentContainer = element.closest('.gmail, .password, .password2, .signlpgdivaccept');
+    if (parentContainer) {
+      parentContainer.insertAdjacentElement('afterend', errorDiv);
+    }
+  }
+  function removeErrors() {
+    const errors = document.querySelectorAll('.error-message');
+    errors.forEach(err => err.remove());
+  }
+});
+    </script>
     <script src="../js/script.js"></script>
   </body>
 </html>
