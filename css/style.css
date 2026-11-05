@@ -1350,13 +1350,15 @@ body {
     height: 50px;
     border: none;
     cursor: pointer;
-    background-color: #8DA278;
+    background-color: #ffffff;
+    border: 1px solid #B6C5AA;
     border-radius: 45px;
     font-family: "Arimo", sans-serif;
-    color: #FFFFFF;
+    color: #607448;
+    transition: background-color 0.2s ease;
 }
 .likehtmldivtitlebutton1:hover{
-    background-color: #7e926b;
+    background-color: #f0f5eb;
 }
 .likehtmldivtitlebutton2{
     width: 178px;
@@ -1368,6 +1370,7 @@ body {
     border-radius: 45px;
     font-family: "Arimo", sans-serif;
     color: #607448;
+    transition: background-color 0.2s ease;
 }
 .likehtmldivtitlebutton2:hover{
     background-color: #f0f5eb;
@@ -1382,6 +1385,7 @@ body {
     border-radius: 45px;
     font-family: "Arimo", sans-serif;
     color: #607448;
+    transition: background-color 0.2s ease;
 }
 .likehtmldivtitlebutton3:hover{
     background-color: #f0f5eb;
@@ -1396,6 +1400,7 @@ body {
     border-radius: 45px;
     font-family: "Arimo", sans-serif;
     color: #607448;
+    transition: background-color 0.2s ease;
 }
 .likehtmldivtitlebutton4:hover{
     background-color: #f0f5eb;
@@ -1403,7 +1408,7 @@ body {
 .likehtmldivtitlebutton5{
     justify-content: space-between;
     padding: 20px;
-    margin-left: 400px;
+    margin-left: 390px;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -3226,4 +3231,41 @@ body {
 .recipesmaindishesbutton button.active-page {
     background-color: #6B7650 ;
     color: #ffffff ; 
+}
+.sort-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 6px;
+    min-width: 320px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sort-option {
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 14px;
+    font-family: "Arimo", sans-serif;
+    color: #607448;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.sort-option:hover {
+    background-color: #f5f5f5;
+}
+
+.likehtmldivtitlebuttons button.active-category {
+    background-color: #8DA278 !important;
+    color: #FFFFFF !important;
+    border: none !important;
 }

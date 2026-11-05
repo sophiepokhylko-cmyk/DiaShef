@@ -46,12 +46,24 @@
             <img src="img/Символ улюбленого.png" alt="">
             <h1>Улюблені страви</h1>
           </div>
-          <div class="likehtmldivtitlebuttons">
-            <button class="likehtmldivtitlebutton1">Усі страви</button>
-            <button class="likehtmldivtitlebutton2">Сніданки</button>
-            <button class="likehtmldivtitlebutton3">Обіди</button>
-            <button class="likehtmldivtitlebutton4">Вечері</button>
-            <button class="likehtmldivtitlebutton5"><img src="img/list-filter.png" alt="">Спочатку нові<img src="img/chevron-down.png" alt=""></button>
+          <div class="likehtmldivtitlebuttons" style="position: relative;">
+            <button class="likehtmldivtitlebutton1 active-category">Усі страви</button>
+            <button class="likehtmldivtitlebutton2 ">Сніданки</button>
+            <button class="likehtmldivtitlebutton3 ">Обіди</button>
+            <button class="likehtmldivtitlebutton4 ">Вечері</button>
+            <div class="sort-dropdown-container" style="position: relative; display: inline-block;">
+                <button class="likehtmldivtitlebutton5" type="button">
+                    <img src="img/list-filter.png" alt="">
+                    <span class="sort-current-text">Спочатку нові</span>
+                    <img src="img/chevron-down.png" alt="">
+                </button>
+
+                <div id="sortDropdown" class="sort-dropdown-menu hidden1">
+                    <button type="button" class="sort-option">Спочатку нові</button>
+                    <button type="button" class="sort-option">Спочатку старіші</button>
+                    <button type="button" class="sort-option">За популярністю</button>
+                </div>
+            </div>
           </div>
           <div class="likehtmldivdishes">
 
@@ -169,7 +181,49 @@
           </div>
         </div>
     </header>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const categoryButtons = document.querySelectorAll(
+    '.likehtmldivtitlebutton1, .likehtmldivtitlebutton2, .likehtmldivtitlebutton3, .likehtmldivtitlebutton4'
+  );
 
+  categoryButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      categoryButtons.forEach(btn => btn.classList.remove('active-category'));
+      button.classList.add('active-category');
+    });
+  });
+});
+  document.addEventListener('DOMContentLoaded', () => {
+    const sortButton = document.querySelector('.likehtmldivtitlebutton5');
+    const sortDropdown = document.getElementById('sortDropdown');
+    const sortOptions = document.querySelectorAll('.sort-option');
+    const sortCurrentText = sortButton.querySelector('.sort-current-text');
+    if (sortButton && sortDropdown) {
+        sortButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sortDropdown.classList.toggle('hidden1');
+        });
+    }
+    sortOptions.forEach(option => {
+        option.addEventListener('click', (e) => {
+            const selectedText = e.target.textContent.trim();
+            if (sortCurrentText) {
+                sortCurrentText.textContent = selectedText;
+            }
+            sortDropdown.classList.add('hidden1');
+            console.log('Сортування:', selectedText);
+        });
+    });
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.sort-dropdown-container')) {
+            if (sortDropdown) {
+                sortDropdown.classList.add('hidden1');
+            }
+        }
+    });
+});
+</script>
 <script src="js/script.js"></script>
 </body>
 </html>
