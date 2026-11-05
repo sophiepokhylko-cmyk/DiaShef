@@ -451,6 +451,18 @@
 </footer>
 
 <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageButtons = document.querySelectorAll(
+    '.recipesmaindishesbutton1, .recipesmaindishesbutton2, .recipesmaindishesbutton3'
+  );
+
+  pageButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      pageButtons.forEach(btn => btn.classList.remove('active-page'));
+      button.classList.add('active-page');
+    });
+  });
+});
   const clearButton = document.querySelector('.filtersclear');
 
 if (clearButton) {

@@ -977,8 +977,8 @@ body {
 .recipesmaindishesbutton1:hover,
 .recipesmaindishesbutton2:hover,
 .recipesmaindishesbutton3:hover{
-    background-color: #6B7650;
-    color: #FCFAF2;
+    background-color: #cadd95;
+    color: #665D4C;
 }
 
 .likehtml{
@@ -3222,4 +3222,8 @@ body {
   font-family: 'Lato', serif;
   font-weight: 400;
   color: red;
+}
+.recipesmaindishesbutton button.active-page {
+    background-color: #6B7650 ;
+    color: #ffffff ; 
 }
