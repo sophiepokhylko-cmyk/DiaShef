@@ -122,19 +122,19 @@
                     <div class="adminrecipestep">
                         <p>1</p>
                         <input class="adminrecipestepinput" type="text" placeholder="Опишіть крок приготування">
-                        <button><img src="img/trash.png" alt=""></button>
+                        <button type="button"><img src="img/trash.png" alt=""></button>
                     </div>
                     <div class="adminrecipestep">
                         <p>2</p>
                         <input class="adminrecipestepinput" type="text" placeholder="Опишіть крок приготування">
-                        <button><img src="img/trash.png" alt=""></button>
+                        <button type="button"><img src="img/trash.png" alt=""></button>
                     </div>
                     <div class="adminrecipestep">
                         <p>3</p>
                         <input class="adminrecipestepinput" type="text" placeholder="Опишіть крок приготування">
-                        <button><img src="img/trash.png" alt=""></button>
+                        <button type="button"><img src="img/trash.png" alt=""></button>
                     </div>
-                    <button class="addstep"><img src="img/plus.png" alt=""><p>Додати крок</p></button>
+                    <button class="addstep" type="button"><img src="img/plus.png" alt=""><p>Додати крок</p></button>
                 </div>
                 <div class="adminmainrecipeinfo4">
                     <div class="adminmainrecipeinfotitle">
@@ -254,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-    document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
     const stepsContainer = document.querySelector('.adminrecipestep').parentElement; 
     const addStepBtn = document.querySelector('.addstep');
 
@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
         newStep.innerHTML = `
             <p></p>
             <input class="adminrecipestepinput" type="text" placeholder="Опишіть крок приготування">
-            <button class="delete-step-btn"><img src="img/trash.png" alt="Видалити"></button>
+            <button type="button"><img src="img/trash.png" alt="Видалити"></button>
         `;
         addStepBtn.parentNode.insertBefore(newStep, addStepBtn);
         reindexSteps();
@@ -305,17 +305,17 @@ addBtn.addEventListener('click', () => {
     container.appendChild(newGroup);
 });
 container.addEventListener('click', (event) => {
-    const deleteButton = event.target.closest('.deleterecipebtn');
-    
+    const deleteButton = event.target.closest('.deleterecipetype, .deleterecipebtn');
     if (deleteButton) {
         const group = deleteButton.closest('.adminmainrecipegroup');
-        group.remove();
+        if (group) group.remove();
     }
 });
+
 document.addEventListener("DOMContentLoaded", () => {
     const input = document.getElementById('tagInput'); 
-    const container = document.querySelector('.adminmainrecipeinfo7tags'); 
-    if (input && container) {
+    const containerTags = document.querySelector('.adminmainrecipeinfo7tags'); 
+    if (input && containerTags) {
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault(); 
@@ -329,14 +329,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     <p>${escapeHtml(tagText)}</p>
                     <button type="button">✕</button>
                 `;
-                container.appendChild(tagDiv);
+                containerTags.appendChild(tagDiv);
                 input.value = '';
             }
         });
     }
 
-    if (container) {
-        container.addEventListener('click', (e) => {
+    if (containerTags) {
+        containerTags.addEventListener('click', (e) => {
             if (e.target.tagName === 'BUTTON' && e.target.textContent.trim() === '✕') {
                 const tagDiv = e.target.closest('.adminmainrecipeinfotag');
                 if (tagDiv) {
@@ -357,7 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-    document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
     const inputs = document.querySelectorAll('.photo-input');
     const uploadBox = document.getElementById('upload-box');
     const changeBox = document.getElementById('change-box');
@@ -380,7 +380,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-
     removeBtn.addEventListener('click', function () {
         inputs.forEach(input => input.value = '');
         photoPreview.src = '';
@@ -390,9 +389,92 @@ document.addEventListener("DOMContentLoaded", () => {
         changeBox.style.display = 'none';
     });
 });
+document.addEventListener('DOMContentLoaded', () => {
+    const cancelBtn = document.querySelector('.cancelinfo8');
+
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const allInputs = document.querySelectorAll('.adminmain input');
+            allInputs.forEach(input => {
+                if (input.type === 'text' || input.type === 'number' || input.type === 'search') {
+                    input.value = '';
+                }
+            });
+            const uploadBox = document.getElementById('upload-box');
+            const changeBox = document.getElementById('change-box');
+            const previewContainer = document.getElementById('preview-container');
+            const photoPreview = document.getElementById('photo-preview');
+            const photoInputs = document.querySelectorAll('.photo-input');
+
+            photoInputs.forEach(input => input.value = '');
+            if (photoPreview) photoPreview.src = '';
+            if (previewContainer) previewContainer.style.display = 'none';
+            if (uploadBox) uploadBox.style.display = 'inline-block';
+            if (changeBox) changeBox.style.display = 'none';
+            const ingredientContainer = document.querySelector('.adminmainrecipecontainer');
+            if (ingredientContainer) {
+                ingredientContainer.innerHTML = `
+                    <div class="adminmainrecipegroup">
+                        <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
+                        <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
+                        <input class="adminmainrecipegroupunit" type="text" placeholder="г">
+                        <button class="deleterecipebtn" type="button"><img src="img/trash.png" alt="Видалити"></button>
+                    </div>
+                    <div class="adminmainrecipegroup">
+                        <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
+                        <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
+                        <input class="adminmainrecipegroupunit" type="text" placeholder="г">
+                        <button class="deleterecipebtn" type="button"><img src="img/trash.png" alt="Видалити"></button>
+                    </div>
+                    <div class="adminmainrecipegroup">
+                        <input class="adminmainrecipegroupingridient" type="text" placeholder="Куряче філе">
+                        <input class="adminmainrecipegroupnumber" type="number" placeholder="200">
+                        <input class="adminmainrecipegroupunit" type="text" placeholder="г">
+                        <button class="deleterecipebtn" type="button"><img src="img/trash.png" alt="Видалити"></button>
+                    </div>
+                `;
+            }
+            const stepsContainer = document.querySelector('.adminrecipestep')?.parentElement;
+            const addStepBtn = document.querySelector('.addstep');
+            if (stepsContainer && addStepBtn) {
+                // Видаляємо всі поточні кроки
+                const existingSteps = stepsContainer.querySelectorAll('.adminrecipestep');
+                existingSteps.forEach(step => step.remove());
+                for (let i = 1; i <= 3; i++) {
+                    const newStep = document.createElement('div');
+                    newStep.classList.add('adminrecipestep');
+                    newStep.innerHTML = `
+                        <p>${i}</p>
+                        <input class="adminrecipestepinput" type="text" placeholder="Опишіть крок приготування">
+                        <button type="button"><img src="img/trash.png" alt=""></button>
+                    `;
+                    stepsContainer.insertBefore(newStep, addStepBtn);
+                }
+            }
+            const tagsContainer = document.querySelector('.adminmainrecipeinfo7tags');
+            if (tagsContainer) {
+                tagsContainer.innerHTML = `
+                    <div class="adminmainrecipeinfotag">
+                        <p>Тег</p>
+                        <button type="button">✕</button>
+                    </div>
+                    <div class="adminmainrecipeinfotag">
+                        <p>Тег</p>
+                        <button type="button">✕</button>
+                    </div>
+                    <div class="adminmainrecipeinfotag">
+                        <p>Тег</p>
+                        <button type="button">✕</button>
+                    </div>
+                `;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+});
 </script>
-
-
 
 <script src="../DiaShef/js/script.js"></script>
 </body>
