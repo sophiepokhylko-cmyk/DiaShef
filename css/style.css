@@ -3282,3 +3282,17 @@ body {
     font-size: 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) ;
 }
+.tipsheader{
+    width: 100%;
+    background-image: url("../img/Акварельний\ ботанічний\ кулінарний\ шаблон\ 11.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 1812px;  
+    height: auto;       
+    margin: 0;
+    background-size: cover;
+    display: flex;
+    flex-direction: column; 
+    padding: 50px;
+    box-sizing: border-box;
+}
