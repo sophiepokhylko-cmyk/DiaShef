@@ -3352,3 +3352,217 @@ body {
 .tipsheaderdivgroup4{
     margin-top: 85px;
 }
+
+.eatingwithdiabetesheader{
+    background-image: url("../img/eatingwidthdiabetesbg.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 1691px;  
+    height: auto;       
+    margin: 0;
+    background-size: cover;
+    display: flex;
+    flex-direction: column; 
+    padding: 50px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-width: 1727px;
+}
+.eatingwithdiabetesdiv{
+    width: 1469px;
+    height: 1313px;
+    background-color: #FCFAEE;
+    border-radius: 61px;
+    border: 2.5px, solid,#A4AD83;
+}
+.eatingwidthdiabetesdivtitle{
+    font-family: 'Tinos', serif;
+    font-weight: 400;
+    font-size: 70px;
+    margin-top: 34px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    color: #303820;
+}
+.eatingwidthdiabetesdivtitle hr{
+    width: 301px;
+    color: #A9B087;
+    height: 2.4px;
+}
+.eatingwidthdiabetesdivtitleimg{
+    margin-left: 587px;
+    margin-top: 5px;
+}
+.eatingwidthdiabetesdivtext{
+    font-family: 'Tinos', serif;
+    color: #24251E;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 38px;
+    width: 810px;
+    margin-top: 41px;
+    margin-left: 44px;
+
+}
+.mainprincipes{
+    display: flex;
+    flex-direction: column;
+}
+.mainprincipestitle{
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    font-size: 44px;
+    color: #303820;
+    line-height: 50px;
+    font-family: 'Tinos', serif;
+    font-weight: 400;
+    gap: 19px;
+    margin-left: 44px;
+    margin-top: 34px;
+}
+.mainprincipe{
+    width: 700px;
+    z-index: 2;
+    margin-top: 19px;
+    font-family: 'Tinos', serif;
+    font-weight: 400;
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+    font-size: 29px;
+    color: #282921;
+
+}
+.mainprincipe img{
+    width: 36px;
+    height: 36px;
+    margin-left: 80px;
+    object-fit: contain;
+    padding: 8px;
+    border-radius: 100px;
+    background-color: #96A16B;
+} 
+.photostravizkurkoy{
+    margin-top: 30px;
+    margin-left: -21px;
+    position: absolute;
+    z-index: 1;
+}
+
+.eatingwidthdiabetesdivgroup{
+    display: flex;
+    flex-direction: row;
+    margin-top: 55px;
+    margin-left: 32px;
+    gap: 24px;
+}
+.eatingwithdiabetesdiv1,
+.eatingwithdiabetesdiv2,
+.eatingwithdiabetesdiv3{
+    display: flex;
+    flex-direction: column;
+    width: 479px;
+    height: 549px;
+    background-color: #FCFAEF;
+    border-radius: 25px;
+    border: solid 2px #E1E5C4;
+}
+
+.eatingwithdiabetesdiv1title,
+.eatingwithdiabetesdiv2title,
+.eatingwithdiabetesdiv3title{
+    background-color: #E6E9C8;
+    width: 479px;
+    height: 93px;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 19px;
+    flex-direction: row;
+    font-size: 40px;
+    font-family: 'Tinos', serif;
+    font-weight: 400px;
+    color: #303820;
+}
+.eatingwithdiabetesdiv2title,
+.eatingwithdiabetesdiv2{
+    width: 459px;
+}
+.eatingwithdiabetesdiv3title,
+.eatingwithdiabetesdiv3{
+    font-size: 36px;
+    width: 417px;
+}
+.eatingwithdiabetesdiv3title img{
+    margin-left: 20px;
+    background-color: #74814E;
+    width: 51px;
+    height: 51px;
+    border-radius: 100px;
+    object-fit: contain;
+    padding: 10px; 
+}
+.eatingwithdiabetesdiv1title img{
+    background-color: #74814E;
+    width: 48px;
+    height: 48px;
+    border-radius: 100px;
+    object-fit: contain;
+    padding: 10px;
+}
+.eatingwidthdiabetesdiv1val{
+    display: flex;
+    flex-direction: row;
+    font-family: 'Tinos', serif;
+    font-size: 27px;
+    font-weight: 400;
+    align-items: center;
+    margin-left: 33px;
+    gap: 19px;
+    margin-top: 10px;
+}
+.eatingwidthdiabetesdiv1val div{
+    display: flex;
+    flex-direction: column;
+}
+.eatingwithdiabetesdiv3text{
+    margin-left: 25px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 26px;
+    line-height: 31px;
+}
+.prikladi{
+    font-weight: 700;
+}
+.remembereatingwithdiabetes{
+    margin-left: 15px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    background-color: #E6E9C8;
+    border-radius: 26px;
+    width: 387px;
+    gap: 15px;
+    height: 112px;
+}
+.remembereatingwithdiabetes div{
+    display: flex;
+    flex-direction: column;
+    font-size: 21px;
+    gap: 5px;
+}
+.remembereatingwithdiabetesbold{
+    font-weight: 700;
+    font-size: 29px;
+}
