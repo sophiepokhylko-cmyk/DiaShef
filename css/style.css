@@ -3295,4 +3295,60 @@ body {
     flex-direction: column; 
     padding: 50px;
     box-sizing: border-box;
+    align-items: center;
+}
+.tipsheaderdiv{
+    background-color: #FCFFEA;
+    border-radius: 72px;
+    height: 1530px;
+    width: 1554px;
+    margin-top: 162px;
+}
+.tipsheaderdiv hr{
+    width: 293px;
+    height: 1px;
+    color: #000000;
+}
+.tipsheaderdivtitle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-direction: row;
+    font-size: 64px;
+    margin-top: 24px;
+    font-family: 'Cormorant Infant', serif;
+    font-weight: 400;
+}
+.tipsheaderdivtext{
+    margin-top: 33px;
+    margin-left: 48px;
+    display: flex;
+    flex-direction: column;
+    font-size: 48px;
+    font-family: 'Cormorant Infant';
+    font-weight: 400;
+}
+.tipsheaderdivgroup{
+    gap: 21px;
+    width: 1352px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.tipsheaderdivgroup img{
+    width: 60px;
+    height: 60px;
+}
+.tipsheaderdivgroup1{
+    margin-top: 43px;
+}
+.tipsheaderdivgroup2{
+    margin-top: 97px;
+}
+.tipsheaderdivgroup3{
+    margin-top: 66px;
+}
+.tipsheaderdivgroup4{
+    margin-top: 85px;
 }
