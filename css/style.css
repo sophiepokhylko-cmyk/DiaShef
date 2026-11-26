@@ -1057,10 +1057,10 @@ body {
     width: 100%;
     max-width: 900px; 
     object-fit: cover;
-    min-height: 100px;
     height: auto;
     border-radius: 24px;
     flex-shrink: 0; 
+    height: 650px;
 }
 .recipe1htmlcontent {
     flex: 1;

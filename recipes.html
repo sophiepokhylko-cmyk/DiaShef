@@ -334,7 +334,7 @@
             <p><img src="img/wheat.png" alt="іконка">ХО</p>
           </div>
         </div>
-        <button class="likepopular2"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="3" alt="Вподобати" />></button>
+        <button class="likepopular2"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="3" alt="Вподобати" /></button>
         <a  href="#recipe" class="openrecipe"><img src="img/Відкрити рецепт.png" alt=""></a>
       </div>
 
@@ -406,13 +406,10 @@
       </div>
     </div>
 
-    </div>
-
 </header>
 
 <footer class="footer">
     <img src="img/діашеф лого підвал.png" alt="шеф" class="footer-logo">
-  
 
   <nav class="footer-nav">
     <div class="footer-column">
@@ -451,7 +448,84 @@
 </footer>
 
 <script>
+const RECIPES_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+const MAX_DESC_LENGTH = 50;
+
+function limitDescription(text, maxLen = MAX_DESC_LENGTH) {
+  const clean = String(text ?? '').trim();
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + '...';
+}
+
+function formatPrepTimeValue(val) {
+  if (val === undefined || val === null || val === '') return null;
+  const str = String(val).trim();
+  if (/хв|год|min/i.test(str)) return str;
+  return `${str} хв`;
+}
+
+function enforceDescriptionLimits() {
+  document.querySelectorAll('.recipesmaindishestext').forEach((el) => {
+    el.textContent = limitDescription(el.textContent, MAX_DESC_LENGTH);
+  });
+}
+
+async function applyDbPrepTimes() {
+  try {
+    const res = await fetch(`${RECIPES_API_URL}/recipes`, { cache: 'no-store' });
+    if (!res.ok) return;
+
+    const data = await res.json();
+    const list = Array.isArray(data)
+      ? data
+      : Array.isArray(data?.recipes)
+      ? data.recipes
+      : Array.isArray(data?.items)
+      ? data.items
+      : Array.isArray(data?.data)
+      ? data.data
+      : [];
+
+    if (!list.length) return;
+
+    const byId = new Map();
+    list.forEach((item, index) => {
+      if (!item || typeof item !== 'object') return;
+      const id = String(item.id ?? item.recipe_id ?? (index + 1));
+      byId.set(id, item);
+    });
+
+    const cards = Array.from(
+      document.querySelectorAll('.recipesmaindishes > div[class^="recipesmaindishes"]')
+    ).filter((el) => /^recipesmaindishes\d+$/.test(el.className));
+
+    cards.forEach((card, idx) => {
+      const likeImg = card.querySelector('.likeImg');
+      const recipeId = String(likeImg?.dataset?.recipeId || (idx + 1));
+      const recipe = byId.get(recipeId) || list[idx];
+      if (!recipe) return;
+
+      const rawTime =
+        recipe.prep_time ?? recipe.cooking_time ?? recipe.time ?? recipe.cook_time;
+      const formatted = formatPrepTimeValue(rawTime);
+      if (!formatted) return;
+
+      const firstInfoCell = card.querySelector('.recipe-info > div');
+      if (firstInfoCell) {
+        firstInfoCell.innerHTML = `<p><img src="img/clock-3.png" alt="іконка">${formatted}</p>`;
+      }
+    });
+  } catch (err) {
+    console.error('Помилка завантаження часу приготування з БД:', err);
+  } finally {
+    enforceDescriptionLimits();
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  enforceDescriptionLimits();
+  applyDbPrepTimes();
+
   const pageButtons = document.querySelectorAll(
     '.recipesmaindishesbutton1, .recipesmaindishesbutton2, .recipesmaindishesbutton3'
   );
@@ -460,26 +534,29 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
       pageButtons.forEach(btn => btn.classList.remove('active-page'));
       button.classList.add('active-page');
+      enforceDescriptionLimits();
     });
   });
 });
-  const clearButton = document.querySelector('.filtersclear');
+
+const clearButton = document.querySelector('.filtersclear');
 
 if (clearButton) {
-    clearButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        const checkboxes = document.querySelectorAll('.native-checkbox');
-        checkboxes.push ? checkboxes.forEach(checkbox => checkbox.checked = false) : 
-        Array.from(checkboxes).forEach(checkbox => checkbox.checked = false);
-    });
+  clearButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    const checkboxes = document.querySelectorAll('.native-checkbox');
+    Array.from(checkboxes).forEach(checkbox => checkbox.checked = false);
+  });
 }
-  window.addEventListener('scroll', function() {
-    const header = document.querySelector('.top');
-    if (window.scrollY > 100) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
+
+window.addEventListener('scroll', function() {
+  const header = document.querySelector('.top');
+  if (!header) return;
+  if (window.scrollY > 100) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
 });
 </script>
 

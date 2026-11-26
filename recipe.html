@@ -178,7 +178,7 @@
           <div class="recipe1htmldiv2righttext">
             <div class="recipe1htmldiv2righttext2">
               <p class="recipe1htmlnumber">1</p>
-              <p class="recipe1htmlrighttitle2">Зваріть кіноа</p>
+              <p class="recipe1htmlrighttitle2">Крок 1</p>
               <img class="recipephotoo" src="img/Фото кроку1.png" alt="" />
             </div>
             <p class="recipe1htmlrighttitle2text">
@@ -186,7 +186,7 @@
             </p>
             <div class="recipe1htmldiv2righttext2">
               <p class="recipe1htmlnumber">2</p>
-              <p class="recipe1htmlrighttitle2">Підготуйте курку</p>
+              <p class="recipe1htmlrighttitle2">Крок 2</p>
               <img class="recipephotoo" src="img/Фото кроку2.png" alt="" />
             </div>
             <p class="recipe1htmlrighttitle2text">
@@ -194,7 +194,7 @@
             </p>
             <div class="recipe1htmldiv2righttext2">
               <p class="recipe1htmlnumber">3</p>
-              <p class="recipe1htmlrighttitle2">Наріжте овочі</p>
+              <p class="recipe1htmlrighttitle2">Крок 3</p>
               <img class="recipephotoo" src="img/Фото кроку3.png" alt="" />
             </div>
             <p class="recipe1htmlrighttitle2text">
@@ -202,7 +202,7 @@
             </p>
             <div class="recipe1htmldiv2righttext2">
               <p class="recipe1htmlnumber">4</p>
-              <p class="recipe1htmlrighttitle2">Зберіть боул</p>
+              <p class="recipe1htmlrighttitle2">Крок 4</p>
               <img class="recipephotoo" src="img/Фото кроку4.png" alt="" />
             </div>
             <p class="recipe1htmlrighttitle2text">
@@ -210,7 +210,7 @@
             </p>
             <div class="recipe1htmldiv2righttext2">
               <p class="recipe1htmlnumber">5</p>
-              <p class="recipe1htmlrighttitle2">Смачного!</p>
+              <p class="recipe1htmlrighttitle2">Крок 5</p>
             </div>
             <p class="recipe1htmlrighttitle2text">Насолоджуйтесь корисною та смачною стравою!</p>
           </div>
@@ -246,15 +246,16 @@
         return raw;
       }
 
-      function parseListField(val) {
+      function parseListField(val, { splitByComma = false } = {}) {
         if (Array.isArray(val)) return val;
         if (typeof val === 'string' && val.trim()) {
           try {
             const parsed = JSON.parse(val);
             if (Array.isArray(parsed)) return parsed;
           } catch (_) {}
+          const pattern = splitByComma ? /\r?\n|;|,/ : /\r?\n|;|,/;
           return val
-            .split(/\r?\n|;/)
+            .split(pattern)
             .map((s) => s.trim())
             .filter(Boolean);
         }
@@ -264,26 +265,23 @@
       function renderDbRecipe(recipe, recipeId) {
         if (!recipe || typeof recipe !== 'object') return;
 
+        const isDefaultFirstRecipe = String(recipeId) === '1';
+
         const title =
           recipe.title ??
           recipe.name ??
-          recipe.dish_name ??
-          recipe.recipe_title ??
-          `Текст 1 #${recipeId}`;
+          `Рецепт #${recipeId}`;
 
         const description =
           recipe.description ??
           recipe.short_description ??
-          recipe.text ??
-          recipe.summary ??
-          'Текст 2';
+          '';
 
         const imageSrc = resolveAsset(
-          recipe.image ??
+          recipe.photo ??
+            recipe.image ??
             recipe.image_url ??
-            recipe.photo ??
             recipe.photo_url ??
-            recipe.img ??
             'img/Фото страви.png'
         );
 
@@ -301,70 +299,108 @@
         const descP = document.querySelector('.recipe1htmlp');
         if (descP) descP.textContent = description;
 
+        // Іконки: prep_time, difficulty, servings
         const iconBlocks = document.querySelectorAll('.recipe1htmlicons > div');
-        const timeVal = recipe.cooking_time ?? recipe.time ?? recipe.cook_time;
-        if (iconBlocks[0]?.querySelector('p') && timeVal !== undefined && timeVal !== null && timeVal !== '') {
-          iconBlocks[0].querySelector('p').textContent = String(timeVal).includes('хв')
-            ? String(timeVal)
-            : `${timeVal} хв`;
-        }
-        const diffVal = recipe.difficulty ?? recipe.level;
-        if (iconBlocks[1]?.querySelector('p') && diffVal) {
-          iconBlocks[1].querySelector('p').textContent = String(diffVal);
-        }
-        const servingsVal = recipe.servings ?? recipe.portions;
-        if (iconBlocks[2]?.querySelector('p') && servingsVal !== undefined && servingsVal !== null && servingsVal !== '') {
-          iconBlocks[2].querySelector('p').textContent = String(servingsVal).includes('порц')
-            ? String(servingsVal)
-            : `${servingsVal} порції`;
+        const prepTimeVal = recipe.prep_time ?? recipe.cooking_time ?? recipe.time;
+        if (iconBlocks[0]?.querySelector('p') && prepTimeVal !== undefined && prepTimeVal !== null && prepTimeVal !== '') {
+          iconBlocks[0].querySelector('p').textContent = String(prepTimeVal).includes('хв')
+            ? String(prepTimeVal)
+            : `${prepTimeVal} хв`;
         }
 
+        const diffVal = recipe.difficulty;
+        if (iconBlocks[1]?.querySelector('p') && diffVal !== undefined && diffVal !== null && String(diffVal).trim() !== '') {
+          iconBlocks[1].querySelector('p').textContent = String(diffVal);
+        }
+
+        const servingsVal = recipe.servings;
+        if (iconBlocks[2]?.querySelector('p') && servingsVal !== undefined && servingsVal !== null && servingsVal !== '') {
+          const numServings = Number(servingsVal);
+          if (String(servingsVal).includes('порц')) {
+            iconBlocks[2].querySelector('p').textContent = String(servingsVal);
+          } else if (Number.isFinite(numServings)) {
+            iconBlocks[2].querySelector('p').textContent = `${numServings} ${numServings === 1 ? 'порція' : 'порції'}`;
+          } else {
+            iconBlocks[2].querySelector('p').textContent = `${servingsVal} порції`;
+          }
+        }
+
+        // БЖВ та ккал: calories, carbs, proteins, fats
         const infoBlocks = document.querySelectorAll('.recipe1htmldishinfo > div');
-        const kcalVal = recipe.calories ?? recipe.kcal;
+        const kcalVal = recipe.calories;
         if (infoBlocks[0]?.querySelector('.recipe1htmldishinfop1') && kcalVal !== undefined && kcalVal !== null && kcalVal !== '') {
           infoBlocks[0].querySelector('.recipe1htmldishinfop1').textContent = String(kcalVal);
         }
-        const carbsVal = recipe.carbs ?? recipe.bread_units ?? recipe.xe;
+
+        const carbsVal = recipe.carbs;
         if (infoBlocks[1]?.querySelector('.recipe1htmldishinfop1') && carbsVal !== undefined && carbsVal !== null && carbsVal !== '') {
-          infoBlocks[1].querySelector('.recipe1htmldishinfop1').textContent = String(carbsVal);
+          infoBlocks[1].querySelector('.recipe1htmldishinfop1').textContent = String(carbsVal).includes('г')
+            ? String(carbsVal)
+            : `${carbsVal}г`;
         }
-        const protVal = recipe.proteins ?? recipe.protein;
+
+        const protVal = recipe.proteins;
         if (infoBlocks[2]?.querySelector('.recipe1htmldishinfop1') && protVal !== undefined && protVal !== null && protVal !== '') {
           infoBlocks[2].querySelector('.recipe1htmldishinfop1').textContent = String(protVal).includes('г')
             ? String(protVal)
             : `${protVal}г`;
         }
-        const fatsVal = recipe.fats ?? recipe.fat;
+
+        const fatsVal = recipe.fats;
         if (infoBlocks[3]?.querySelector('.recipe1htmldishinfop1') && fatsVal !== undefined && fatsVal !== null && fatsVal !== '') {
           infoBlocks[3].querySelector('.recipe1htmldishinfop1').textContent = String(fatsVal).includes('г')
             ? String(fatsVal)
             : `${fatsVal}г`;
         }
 
-        const ingredientsList = parseListField(recipe.ingredients);
+        // Розводимо інгредієнти (ліворуч) та кроки приготування (праворуч) по різних сторонах
+        const twoCols = document.querySelector('.recipe1htmldiv2');
+        if (twoCols) {
+          twoCols.style.display = 'flex';
+          twoCols.style.justifyContent = 'space-between';
+          twoCols.style.alignItems = 'flex-start';
+          twoCols.style.gap = '48px';
+        }
+
         const leftCol = document.querySelector('.recipe1htmldiv2left');
+        const rightCol = document.querySelector('.recipe1htmldiv2right');
+        if (leftCol) leftCol.style.flex = '1 1 0';
+        if (rightCol) rightCol.style.flex = '1 1 0';
+
+        // Прибираємо блок "Поради" для всіх рецептів, окрім id = 1
         const recBlock = leftCol?.querySelector('.recipe1htmldiv2leftrec');
+        if (!isDefaultFirstRecipe && recBlock) {
+          recBlock.remove();
+        }
+
+        // Інгредієнти: кожен інгредієнт окремим рядком з відступом 30px
+        const ingredientsList = parseListField(recipe.ingredients, { splitByComma: true });
         if (leftCol && ingredientsList && ingredientsList.length > 0) {
           leftCol
             .querySelectorAll('.recipe1htmldiv2leftingridients, .recipe1htmldiv2left > hr')
             .forEach((el) => el.remove());
 
+          const currentRecBlock = leftCol.querySelector('.recipe1htmldiv2leftrec');
+
           ingredientsList.forEach((ing, idx) => {
             const ingName =
               typeof ing === 'string'
                 ? ing
-                : (ing.name || ing.title || ing.ingredient || `Інгредієнт ${idx + 1}`);
+                : (ing?.name || ing?.title || ing?.ingredient || `Інгредієнт ${idx + 1}`);
             const ingAmount =
               typeof ing === 'object' && ing !== null
                 ? (ing.amount || ing.quantity || ing.weight || '')
                 : '';
             const ingImg = resolveAsset(
-              (typeof ing === 'object' && ing !== null && (ing.image || ing.photo || ing.img)) ||
+              (typeof ing === 'object' && ing !== null && (ing.photo || ing.image || ing.img)) ||
                 'img/Фото страви.png'
             );
 
             const row = document.createElement('div');
             row.className = 'recipe1htmldiv2leftingridients';
+            row.style.display = 'flex';
+            row.style.alignItems = 'center';
+            row.style.marginBottom = idx < ingredientsList.length - 1 ? '30px' : '0';
             row.innerHTML = `
               <img src="${ingImg}" alt="" />
               <p>${ingName}</p>
@@ -372,9 +408,9 @@
             `;
             const hr = document.createElement('hr');
 
-            if (recBlock) {
-              leftCol.insertBefore(row, recBlock);
-              leftCol.insertBefore(hr, recBlock);
+            if (currentRecBlock) {
+              leftCol.insertBefore(row, currentRecBlock);
+              leftCol.insertBefore(hr, currentRecBlock);
             } else {
               leftCol.appendChild(row);
               leftCol.appendChild(hr);
@@ -382,58 +418,65 @@
           });
         }
 
-        const tipsList = parseListField(recipe.tips ?? recipe.advice);
-        if (recBlock && tipsList && tipsList.length > 0) {
-          const titleEl = recBlock.querySelector('.recipe1htmldiv2leftrectitle');
-          recBlock.querySelectorAll('.recipe1htmldiv2leftrectext').forEach((el) => el.remove());
-
-          tipsList.forEach((tip) => {
-            const tipText = typeof tip === 'string' ? tip : (tip.text || tip.tip || '');
-            if (!tipText) return;
-            const tipDiv = document.createElement('div');
-            tipDiv.className = 'recipe1htmldiv2leftrectext';
-            tipDiv.innerHTML = `<img src="img/Листок.png" alt="" /><p>${tipText}</p>`;
-            recBlock.appendChild(tipDiv);
-          });
-          if (titleEl && !recBlock.contains(titleEl)) {
-            recBlock.prepend(titleEl);
-          }
-        }
-
-        const stepsList = parseListField(recipe.steps ?? recipe.instructions);
+        // Кроки приготування: біля цифри "Крок N" (1..10), знизу текст кроку, відступ між кроками 70px
+        const stepsList = parseListField(recipe.steps, { splitByComma: true });
         const stepsContainer = document.querySelector('.recipe1htmldiv2righttext');
         if (stepsContainer && stepsList && stepsList.length > 0) {
           stepsContainer.innerHTML = '';
 
-          stepsList.forEach((step, idx) => {
-            const stepNum = (typeof step === 'object' && step !== null && (step.step_number || step.number)) || idx + 1;
-            const stepTitle =
-              typeof step === 'string'
-                ? `Крок ${stepNum}`
-                : (step.title || `Крок ${stepNum}`);
+          const limitedSteps = stepsList.slice(0, 10);
+
+          limitedSteps.forEach((step, idx) => {
+            const stepNum = idx + 1; // 1..10
             const stepText =
               typeof step === 'string'
                 ? step
-                : (step.description || step.text || step.instruction || '');
+                : (step?.description || step?.text || step?.instruction || step?.title || '');
             const stepImg =
-              typeof step === 'object' && step !== null && (step.image || step.photo || step.img)
-                ? resolveAsset(step.image || step.photo || step.img)
+              typeof step === 'object' && step !== null && (step.photo || step.image || step.img)
+                ? resolveAsset(step.photo || step.image || step.img)
                 : '';
+
+            const stepBlock = document.createElement('div');
+            stepBlock.className = 'recipe-step-item';
+            stepBlock.style.marginBottom = idx < limitedSteps.length - 1 ? '70px' : '0';
 
             const headerDiv = document.createElement('div');
             headerDiv.className = 'recipe1htmldiv2righttext2';
+            headerDiv.style.display = 'flex';
+            headerDiv.style.alignItems = 'center';
+            headerDiv.style.gap = '14px';
             headerDiv.innerHTML = `
               <p class="recipe1htmlnumber">${stepNum}</p>
-              <p class="recipe1htmlrighttitle2">${stepTitle}</p>
-              ${stepImg ? `<img class="recipephotoo" src="${stepImg}" alt="" />` : ''}
+              <p class="recipe1htmlrighttitle2">Крок ${stepNum}</p>
             `;
+
+            const bodyRow = document.createElement('div');
+            bodyRow.style.display = 'flex';
+            bodyRow.style.alignItems = 'flex-start';
+            bodyRow.style.justifyContent = 'space-between';
+            bodyRow.style.gap = '24px';
+            bodyRow.style.marginTop = '14px';
 
             const textP = document.createElement('p');
             textP.className = 'recipe1htmlrighttitle2text';
+            textP.style.flex = '1 1 auto';
+            textP.style.margin = '0';
             textP.textContent = stepText;
 
-            stepsContainer.appendChild(headerDiv);
-            stepsContainer.appendChild(textP);
+            bodyRow.appendChild(textP);
+
+            if (stepImg) {
+              const imgEl = document.createElement('img');
+              imgEl.className = 'recipephotoo';
+              imgEl.src = stepImg;
+              imgEl.alt = '';
+              bodyRow.appendChild(imgEl);
+            }
+
+            stepBlock.appendChild(headerDiv);
+            stepBlock.appendChild(bodyRow);
+            stepsContainer.appendChild(stepBlock);
           });
         }
       }
