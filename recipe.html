@@ -1,18 +1,490 @@
 <!DOCTYPE html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Рецепт | DiaShef</title>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>DiaShef</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Island+Moments&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Island+Moments&family=JejuMyeongjo&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="logo">
+        <img src="img/діашеф лого.png" alt="" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="index/aboutus.html">Про нас</a></li>
+        <li><a href="recipes.html">Рецепти</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-box">
+          <img src="img/лупа.png" alt="" />
+          <input type="search" placeholder="Пошук рецептів" />
+        </div>
+        <div class="icon-group">
+          <a href="SignLog.html" class="login">
+            <img src="img/вхід 1.png" alt="" />
+          </a>
+          <a href="like.html" class="like">
+            <img src="img/уподобане  шапка.png" alt="" />
+          </a>
+        </div>
+      </div>
+    </header>
 
-    <h1 id="recipeTitle">Завантаження рецепта...</h1>
+    <header class="recipe1html">
+      <div class="recipe1htmldiv">
+        <img class="recipe1htmldivimg" src="img/Боул із куркою та кіноа.png" alt="" />
+        <div class="recipe1htmlcontent">
+          <h1>Боул з куркою, кіноа та овочами</h1>
+          <p class="recipe1htmlp">
+            Легка, корисна та ситна страва, яка чудово підійде для обіду. Поєднання ніжної курки, кіноа, свіжих овочів і авокадо — це ідеальний баланс смаку та користі.
+          </p>
+          <div class="recipe1htmlicons">
+            <div>
+              <img src="img/timer.png" alt="" />
+              <p>35 хв</p>
+            </div>
+            <div>
+              <img src="img/chefhat.png" alt="" />
+              <p>Легко</p>
+            </div>
+            <div>
+              <img src="img/twoperson.png" alt="" />
+              <p>2 порції</p>
+            </div>
+          </div>
+          <div class="recipe1htmldishinfo">
+            <div>
+              <img src="img/flame orange.png" alt="" />
+              <p class="recipe1htmldishinfop1">420</p>
+              <p class="recipe1htmldishinfop2">ккал</p>
+            </div>
+            <div>
+              <img src="img/wheat orange.png" alt="" />
+              <p class="recipe1htmldishinfop1">35г</p>
+              <p class="recipe1htmldishinfop2">вуглеводів</p>
+            </div>
+            <div>
+              <img src="img/biceps-flexed.png" alt="" />
+              <p class="recipe1htmldishinfop1">33г</p>
+              <p class="recipe1htmldishinfop2">білків</p>
+            </div>
+            <div>
+              <img src="img/droplet.png" alt="" />
+              <p class="recipe1htmldishinfop1">16г</p>
+              <p class="recipe1htmldishinfop2">жирів</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-    <img id="recipePhoto" src="" alt="Фото рецепта">
+      <div class="recipe1htmldiv2">
+        <div class="recipe1htmldiv2left">
+          <div class="recipe1htmldiv2lefttitle">
+            <img src="img/shopping-basket.png" alt="" />
+            <h1>Інгрідієнти</h1>
+          </div>
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/куряче філе.png" alt="" />
+            <p>Куряче філе</p>
+            <p class="recipe1htmldiv2leftingridientsp2">300г</p>
+          </div>
+          <hr />
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/Кіноа.png" alt="" />
+            <p>Кіноа (у сухому вигляді)</p>
+            <p class="recipe1htmldiv2leftingridientsp2">100г</p>
+          </div>
+          <hr />
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/Помідори чері.png" alt="" />
+            <p>Помідори чері</p>
+            <p class="recipe1htmldiv2leftingridientsp2">150г</p>
+          </div>
+          <hr />
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/Огірок.png" alt="" />
+            <p>Огірок</p>
+            <p class="recipe1htmldiv2leftingridientsp2">1 шт.</p>
+          </div>
+          <hr />
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/Авокадо.png" alt="" />
+            <p>Авокадо</p>
+            <p class="recipe1htmldiv2leftingridientsp2">1 шт.</p>
+          </div>
+          <hr />
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/Салат.png" alt="" />
+            <p>Салат (мікс)</p>
+            <p class="recipe1htmldiv2leftingridientsp2">100г</p>
+          </div>
+          <hr />
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/Оливкова олія.png" alt="" />
+            <p>Оливкова олія</p>
+            <p class="recipe1htmldiv2leftingridientsp2">2 ст.л.</p>
+          </div>
+          <hr />
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/Лимонний сік.png" alt="" />
+            <p>Лимонний сік</p>
+            <p class="recipe1htmldiv2leftingridientsp2">1 ст.л.</p>
+          </div>
+          <hr />
+          <div class="recipe1htmldiv2leftingridients">
+            <img src="img/Сіль, перець, спеції.png" alt="" />
+            <p>Сіль, перець, спеції</p>
+            <p class="recipe1htmldiv2leftingridientsp2">за смаком</p>
+          </div>
 
-    <p id="recipeDescription"></p>
+          <div class="recipe1htmldiv2leftrec">
+            <div class="recipe1htmldiv2leftrectitle">
+              <img src="img/lightbulb.png" alt="" />
+              <h1>Поради</h1>
+            </div>
+            <div class="recipe1htmldiv2leftrectext">
+              <img src="img/Листок.png" alt="" />
+              <p>Кіноа можна замінити на бурий рис або гречку.</p>
+            </div>
+            <div class="recipe1htmldiv2leftrectext">
+              <img src="img/Листок.png" alt="" />
+              <p>Для більш яскравого смаку додайте улюблені спеції: паприку, часник, італійські трави.</p>
+            </div>
+            <div class="recipe1htmldiv2leftrectext">
+              <img src="img/Листок.png" alt="" />
+              <p>Авокадо можна замінити на оливки, якщо хочете менше жирів.</p>
+            </div>
+            <div class="recipe1htmldiv2leftrectext">
+              <img src="img/Листок.png" alt="" />
+              <p>Страву можна приготувати заздалегідь — вона чудово зберігається в холодильнику.</p>
+            </div>
+          </div>
+        </div>
 
-    <script src="js/recipe.js"></script>
-</body>
+        <div class="recipe1htmldiv2right">
+          <div class="recipe1htmldiv2righttitle">
+            <img src="img/chefhat.png" alt="" />
+            <h1>Як приготувати</h1>
+          </div>
+          <div class="recipe1htmldiv2righttext">
+            <div class="recipe1htmldiv2righttext2">
+              <p class="recipe1htmlnumber">1</p>
+              <p class="recipe1htmlrighttitle2">Зваріть кіноа</p>
+              <img class="recipephotoo" src="img/Фото кроку1.png" alt="" />
+            </div>
+            <p class="recipe1htmlrighttitle2text">
+              Промийте кіноа, залийте водою (1:2), посоліть і варіть 15 хвилин на середньому вогні. Після цього дайте їй настоятися під кришкою.
+            </p>
+            <div class="recipe1htmldiv2righttext2">
+              <p class="recipe1htmlnumber">2</p>
+              <p class="recipe1htmlrighttitle2">Підготуйте курку</p>
+              <img class="recipephotoo" src="img/Фото кроку2.png" alt="" />
+            </div>
+            <p class="recipe1htmlrighttitle2text">
+              Філе промийте, обсушіть, посоліть, поперчіть і додайте улюблені спеції. Обсмажте на сковороді з невеликою кількістю оливкової олії по 5–7 хвилин з кожного боку. Дайте відпочити і наріжте смужками.
+            </p>
+            <div class="recipe1htmldiv2righttext2">
+              <p class="recipe1htmlnumber">3</p>
+              <p class="recipe1htmlrighttitle2">Наріжте овочі</p>
+              <img class="recipephotoo" src="img/Фото кроку3.png" alt="" />
+            </div>
+            <p class="recipe1htmlrighttitle2text">
+              Помідори чері розріжте навпіл, огірок наріжте кубиками, авокадо — скибочками. Салат промийте і висушіть.
+            </p>
+            <div class="recipe1htmldiv2righttext2">
+              <p class="recipe1htmlnumber">4</p>
+              <p class="recipe1htmlrighttitle2">Зберіть боул</p>
+              <img class="recipephotoo" src="img/Фото кроку4.png" alt="" />
+            </div>
+            <p class="recipe1htmlrighttitle2text">
+              У глибоку тарілку викладіть кіноа, овочі, курку та авокадо. Полийте оливковою олією та лимонним соком. За бажанням додайте насіння або кунжут.
+            </p>
+            <div class="recipe1htmldiv2righttext2">
+              <p class="recipe1htmlnumber">5</p>
+              <p class="recipe1htmlrighttitle2">Смачного!</p>
+            </div>
+            <p class="recipe1htmlrighttitle2text">Насолоджуйтесь корисною та смачною стравою!</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <script>
+      window.addEventListener('scroll', function () {
+        const header = document.querySelector('.top');
+        if (!header) return;
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      function resolveAsset(path) {
+        if (!path) return 'img/Фото страви.png';
+        const clean = String(path).trim();
+        if (/^(https?:\/\/|data:|blob:)/i.test(clean)) {
+          return clean;
+        }
+        return clean.replace(/^(\.\.\/|\.\/)/, '');
+      }
+
+      function extractRecipe(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        if (Array.isArray(raw)) return raw[0] || null;
+        if (raw.recipe && typeof raw.recipe === 'object') return raw.recipe;
+        if (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data)) return raw.data;
+        return raw;
+      }
+
+      function parseListField(val) {
+        if (Array.isArray(val)) return val;
+        if (typeof val === 'string' && val.trim()) {
+          try {
+            const parsed = JSON.parse(val);
+            if (Array.isArray(parsed)) return parsed;
+          } catch (_) {}
+          return val
+            .split(/\r?\n|;/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+        }
+        return null;
+      }
+
+      function renderDbRecipe(recipe, recipeId) {
+        if (!recipe || typeof recipe !== 'object') return;
+
+        const title =
+          recipe.title ??
+          recipe.name ??
+          recipe.dish_name ??
+          recipe.recipe_title ??
+          `Текст 1 #${recipeId}`;
+
+        const description =
+          recipe.description ??
+          recipe.short_description ??
+          recipe.text ??
+          recipe.summary ??
+          'Текст 2';
+
+        const imageSrc = resolveAsset(
+          recipe.image ??
+            recipe.image_url ??
+            recipe.photo ??
+            recipe.photo_url ??
+            recipe.img ??
+            'img/Фото страви.png'
+        );
+
+        document.title = `${title} — DiaShef`;
+
+        const mainImg = document.querySelector('.recipe1htmldivimg');
+        if (mainImg) {
+          mainImg.src = imageSrc;
+          mainImg.alt = title;
+        }
+
+        const h1 = document.querySelector('.recipe1htmlcontent h1');
+        if (h1) h1.textContent = title;
+
+        const descP = document.querySelector('.recipe1htmlp');
+        if (descP) descP.textContent = description;
+
+        const iconBlocks = document.querySelectorAll('.recipe1htmlicons > div');
+        const timeVal = recipe.cooking_time ?? recipe.time ?? recipe.cook_time;
+        if (iconBlocks[0]?.querySelector('p') && timeVal !== undefined && timeVal !== null && timeVal !== '') {
+          iconBlocks[0].querySelector('p').textContent = String(timeVal).includes('хв')
+            ? String(timeVal)
+            : `${timeVal} хв`;
+        }
+        const diffVal = recipe.difficulty ?? recipe.level;
+        if (iconBlocks[1]?.querySelector('p') && diffVal) {
+          iconBlocks[1].querySelector('p').textContent = String(diffVal);
+        }
+        const servingsVal = recipe.servings ?? recipe.portions;
+        if (iconBlocks[2]?.querySelector('p') && servingsVal !== undefined && servingsVal !== null && servingsVal !== '') {
+          iconBlocks[2].querySelector('p').textContent = String(servingsVal).includes('порц')
+            ? String(servingsVal)
+            : `${servingsVal} порції`;
+        }
+
+        const infoBlocks = document.querySelectorAll('.recipe1htmldishinfo > div');
+        const kcalVal = recipe.calories ?? recipe.kcal;
+        if (infoBlocks[0]?.querySelector('.recipe1htmldishinfop1') && kcalVal !== undefined && kcalVal !== null && kcalVal !== '') {
+          infoBlocks[0].querySelector('.recipe1htmldishinfop1').textContent = String(kcalVal);
+        }
+        const carbsVal = recipe.carbs ?? recipe.bread_units ?? recipe.xe;
+        if (infoBlocks[1]?.querySelector('.recipe1htmldishinfop1') && carbsVal !== undefined && carbsVal !== null && carbsVal !== '') {
+          infoBlocks[1].querySelector('.recipe1htmldishinfop1').textContent = String(carbsVal);
+        }
+        const protVal = recipe.proteins ?? recipe.protein;
+        if (infoBlocks[2]?.querySelector('.recipe1htmldishinfop1') && protVal !== undefined && protVal !== null && protVal !== '') {
+          infoBlocks[2].querySelector('.recipe1htmldishinfop1').textContent = String(protVal).includes('г')
+            ? String(protVal)
+            : `${protVal}г`;
+        }
+        const fatsVal = recipe.fats ?? recipe.fat;
+        if (infoBlocks[3]?.querySelector('.recipe1htmldishinfop1') && fatsVal !== undefined && fatsVal !== null && fatsVal !== '') {
+          infoBlocks[3].querySelector('.recipe1htmldishinfop1').textContent = String(fatsVal).includes('г')
+            ? String(fatsVal)
+            : `${fatsVal}г`;
+        }
+
+        const ingredientsList = parseListField(recipe.ingredients);
+        const leftCol = document.querySelector('.recipe1htmldiv2left');
+        const recBlock = leftCol?.querySelector('.recipe1htmldiv2leftrec');
+        if (leftCol && ingredientsList && ingredientsList.length > 0) {
+          leftCol
+            .querySelectorAll('.recipe1htmldiv2leftingridients, .recipe1htmldiv2left > hr')
+            .forEach((el) => el.remove());
+
+          ingredientsList.forEach((ing, idx) => {
+            const ingName =
+              typeof ing === 'string'
+                ? ing
+                : (ing.name || ing.title || ing.ingredient || `Інгредієнт ${idx + 1}`);
+            const ingAmount =
+              typeof ing === 'object' && ing !== null
+                ? (ing.amount || ing.quantity || ing.weight || '')
+                : '';
+            const ingImg = resolveAsset(
+              (typeof ing === 'object' && ing !== null && (ing.image || ing.photo || ing.img)) ||
+                'img/Фото страви.png'
+            );
+
+            const row = document.createElement('div');
+            row.className = 'recipe1htmldiv2leftingridients';
+            row.innerHTML = `
+              <img src="${ingImg}" alt="" />
+              <p>${ingName}</p>
+              <p class="recipe1htmldiv2leftingridientsp2">${ingAmount}</p>
+            `;
+            const hr = document.createElement('hr');
+
+            if (recBlock) {
+              leftCol.insertBefore(row, recBlock);
+              leftCol.insertBefore(hr, recBlock);
+            } else {
+              leftCol.appendChild(row);
+              leftCol.appendChild(hr);
+            }
+          });
+        }
+
+        const tipsList = parseListField(recipe.tips ?? recipe.advice);
+        if (recBlock && tipsList && tipsList.length > 0) {
+          const titleEl = recBlock.querySelector('.recipe1htmldiv2leftrectitle');
+          recBlock.querySelectorAll('.recipe1htmldiv2leftrectext').forEach((el) => el.remove());
+
+          tipsList.forEach((tip) => {
+            const tipText = typeof tip === 'string' ? tip : (tip.text || tip.tip || '');
+            if (!tipText) return;
+            const tipDiv = document.createElement('div');
+            tipDiv.className = 'recipe1htmldiv2leftrectext';
+            tipDiv.innerHTML = `<img src="img/Листок.png" alt="" /><p>${tipText}</p>`;
+            recBlock.appendChild(tipDiv);
+          });
+          if (titleEl && !recBlock.contains(titleEl)) {
+            recBlock.prepend(titleEl);
+          }
+        }
+
+        const stepsList = parseListField(recipe.steps ?? recipe.instructions);
+        const stepsContainer = document.querySelector('.recipe1htmldiv2righttext');
+        if (stepsContainer && stepsList && stepsList.length > 0) {
+          stepsContainer.innerHTML = '';
+
+          stepsList.forEach((step, idx) => {
+            const stepNum = (typeof step === 'object' && step !== null && (step.step_number || step.number)) || idx + 1;
+            const stepTitle =
+              typeof step === 'string'
+                ? `Крок ${stepNum}`
+                : (step.title || `Крок ${stepNum}`);
+            const stepText =
+              typeof step === 'string'
+                ? step
+                : (step.description || step.text || step.instruction || '');
+            const stepImg =
+              typeof step === 'object' && step !== null && (step.image || step.photo || step.img)
+                ? resolveAsset(step.image || step.photo || step.img)
+                : '';
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'recipe1htmldiv2righttext2';
+            headerDiv.innerHTML = `
+              <p class="recipe1htmlnumber">${stepNum}</p>
+              <p class="recipe1htmlrighttitle2">${stepTitle}</p>
+              ${stepImg ? `<img class="recipephotoo" src="${stepImg}" alt="" />` : ''}
+            `;
+
+            const textP = document.createElement('p');
+            textP.className = 'recipe1htmlrighttitle2text';
+            textP.textContent = stepText;
+
+            stepsContainer.appendChild(headerDiv);
+            stepsContainer.appendChild(textP);
+          });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        const rawId = String(params.get('id') || '1').trim();
+        const numericId = Number(rawId);
+
+        if (rawId === '1' || numericId === 1) return;
+
+        if (!Number.isFinite(numericId) || numericId < 2) return;
+
+        const API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+        let cached = null;
+
+        try {
+          const s = sessionStorage.getItem(`recipe_${rawId}`);
+          if (s) cached = extractRecipe(JSON.parse(s));
+        } catch (_) {}
+
+        if (!cached) {
+          try {
+            const map = JSON.parse(localStorage.getItem('diaShefRecipesById') || '{}');
+            if (map[rawId]) cached = extractRecipe(map[rawId]);
+          } catch (_) {}
+        }
+
+        if (cached) {
+          renderDbRecipe(cached, rawId);
+        }
+
+        try {
+          const res = await fetch(`${API_URL}/recipes/${encodeURIComponent(rawId)}`, {
+            cache: 'no-store',
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const fresh = extractRecipe(json);
+            if (fresh && typeof fresh === 'object') {
+              const merged = { ...(cached || {}), ...fresh };
+              sessionStorage.setItem(`recipe_${rawId}`, JSON.stringify(merged));
+              renderDbRecipe(merged, rawId);
+            }
+          }
+        } catch (err) {
+          console.error(`Помилка завантаження рецепта #${rawId} з БД:`, err);
+        }
+      });
+    </script>
+
+    <script src="js/script.js"></script>
+  </body>
 </html>

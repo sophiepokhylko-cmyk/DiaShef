@@ -15,6 +15,38 @@ const checkboxImg = document.getElementById('checkbox-img');
 let favorites = (JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).map(String);
 let favoriteCardTemplate = null;
 
+function resolveAssetPath(path) {
+  if (!path) return `${ASSET_PREFIX}img/Фото страви.png`;
+  const clean = String(path).trim();
+  if (/^(https?:\/\/|data:|blob:|\.\.\/)/i.test(clean)) {
+    return clean;
+  }
+  return `${ASSET_PREFIX}${clean.replace(/^\.?\//, '')}`;
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function runWithConcurrency(items, limit, worker) {
+  const queue = [...items];
+  const runners = Array.from({ length: Math.min(limit, queue.length) }, async () => {
+    while (queue.length > 0) {
+      const next = queue.shift();
+      if (next !== undefined) {
+        await worker(next);
+      }
+    }
+  });
+  await Promise.all(runners);
+}
+
 function getCurrentUserId() {
   return localStorage.getItem('userId') || localStorage.getItem('user_id') || 'demo-user';
 }
@@ -169,7 +201,11 @@ async function loadFavoritesFromBackend() {
   if (!userId || userId === 'demo-user') return null;
 
   try {
-    const res = await fetch(`${API_URL}/users/${encodeURIComponent(userId)}/favorites`);
+    const res = await fetchWithTimeout(
+      `${API_URL}/users/${encodeURIComponent(userId)}/favorites`,
+      {},
+      6000
+    );
     if (!res.ok) return null;
 
     const data = await res.json();
@@ -200,7 +236,9 @@ async function loadFavoritesFromBackend() {
     refreshAllHeartsState();
     return recipesMap;
   } catch (err) {
-    console.error('Помилка завантаження улюблених:', err);
+    if (err?.name !== 'AbortError') {
+      console.error('Помилка завантаження улюблених:', err);
+    }
     return null;
   }
 }
@@ -208,16 +246,22 @@ async function loadFavoritesFromBackend() {
 async function openRecipeFromBackend(recipeId) {
   if (!recipeId) return;
 
-  try {
-    const response = await fetch(`${API_URL}/recipes/${encodeURIComponent(recipeId)}`);
-    if (response.ok) {
-      const recipeData = await response.json();
-      sessionStorage.setItem(`recipe_${recipeId}`, JSON.stringify(recipeData));
-      const normalized = normalizeRecipeFromDb(recipeData, recipeId);
-      if (normalized) saveRecipeToCache(recipeId, normalized);
-    }
-  } catch (error) {
-    console.error('Помилка запиту рецепта:', error);
+  const cachedSession = sessionStorage.getItem(`recipe_${recipeId}`);
+  const cachedLocal = readRecipesCache()[String(recipeId)];
+  if (!cachedSession && !cachedLocal) {
+    try {
+      const response = await fetchWithTimeout(
+        `${API_URL}/recipes/${encodeURIComponent(recipeId)}`,
+        {},
+        3500
+      );
+      if (response.ok) {
+        const recipeData = await response.json();
+        sessionStorage.setItem(`recipe_${recipeId}`, JSON.stringify(recipeData));
+        const normalized = normalizeRecipeFromDb(recipeData, recipeId);
+        if (normalized) saveRecipeToCache(recipeId, normalized);
+      }
+    } catch (_) {}
   }
 
   window.location.href = `${ASSET_PREFIX}recipe.html?id=${encodeURIComponent(recipeId)}`;
@@ -229,14 +273,18 @@ async function syncFavoriteWithBackend(recipeId, isFavorite) {
 
   const url = `${API_URL}/users/${encodeURIComponent(userId)}/favorites/${encodeURIComponent(recipeId)}`;
   try {
-    const response = await fetch(url, {
-      method: isFavorite ? 'POST' : 'DELETE',
-    });
+    const response = await fetchWithTimeout(
+      url,
+      { method: isFavorite ? 'POST' : 'DELETE' },
+      5000
+    );
     if (!response.ok) {
       console.warn(`Сервер повернув статус ${response.status} для ${url}`);
     }
   } catch (error) {
-    console.error('Помилка синхронізації вподобань:', error);
+    if (error?.name !== 'AbortError') {
+      console.error('Помилка синхронізації вподобань:', error);
+    }
   }
 }
 
@@ -258,7 +306,11 @@ async function fetchRecipeDetails(recipeId) {
   }
 
   try {
-    const res = await fetch(`${API_URL}/recipes/${encodeURIComponent(safeId)}`);
+    const res = await fetchWithTimeout(
+      `${API_URL}/recipes/${encodeURIComponent(safeId)}`,
+      {},
+      6000
+    );
     if (res.ok) {
       const recipe = await res.json();
       sessionStorage.setItem(`recipe_${safeId}`, JSON.stringify(recipe));
@@ -269,7 +321,9 @@ async function fetchRecipeDetails(recipeId) {
       }
     }
   } catch (err) {
-    console.error(`Помилка завантаження рецепта ${safeId}:`, err);
+    if (err?.name !== 'AbortError') {
+      console.error(`Помилка завантаження рецепта ${safeId}:`, err);
+    }
   }
   return null;
 }
@@ -328,7 +382,9 @@ function fillFavoriteCard(card, recipeId, recipe) {
     data.text ??
     data.summary ??
     'Легка, корисна та ситна страва, яка чудово....';
-  const imageSrc = data.image || data.image_url || data.photo || 'img/Боул із куркою та кіноа.png';
+  const imageSrc = resolveAssetPath(
+    data.image || data.image_url || data.photo || 'img/Боул із куркою та кіноа.png'
+  );
 
   if (titleEl) {
     titleEl.textContent = titleText;
@@ -386,26 +442,25 @@ async function hydrateFavoritesPage(prefetchedMap = null) {
     }
   });
 
-  await Promise.all(
-    favorites.map(async (id) => {
-      if (!recipesMap.has(id)) {
-        const details = await fetchRecipeDetails(id);
-        if (details) recipesMap.set(id, details);
-      }
-    })
-  );
+  const missingFavIds = favorites.filter((id) => !recipesMap.has(id));
+  if (missingFavIds.length > 0) {
+    await runWithConcurrency(missingFavIds, 4, async (id) => {
+      const details = await fetchRecipeDetails(id);
+      if (details) recipesMap.set(id, details);
+    });
+  }
 
-  container.innerHTML = '';
+  const frag = document.createDocumentFragment();
   favorites.forEach((recipeId) => {
     const card = favoriteCardTemplate.cloneNode(true);
     fillFavoriteCard(card, recipeId, recipesMap.get(recipeId));
-    container.appendChild(card);
+    frag.appendChild(card);
   });
+  container.replaceChildren(frag);
 
   refreshAllHeartsState();
 }
 
-// Єдиний делегований обробник кліків по сердечках та картках
 document.addEventListener('click', async function (event) {
   const heartEl = event.target.closest(LIKE_SELECTOR);
   if (heartEl) {
@@ -468,12 +523,10 @@ document.addEventListener('DOMContentLoaded', async function () {
   refreshAllHeartsState();
   await hydrateFavoritesPage();
 
-  const backendMap = await loadFavoritesFromBackend();
-  if (backendMap) {
-    await hydrateFavoritesPage(backendMap);
-  }
+  loadFavoritesFromBackend().then((backendMap) => {
+    if (backendMap) hydrateFavoritesPage(backendMap);
+  });
 
-  // Фільтри категорій на сторінці вподобаних
   const categoryButtons = document.querySelectorAll(
     '.likehtmldivtitlebutton1, .likehtmldivtitlebutton2, .likehtmldivtitlebutton3, .likehtmldivtitlebutton4'
   );
@@ -484,7 +537,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
   });
 
-  // Сортування на сторінці вподобаних
   const sortButton = document.querySelector('.likehtmldivtitlebutton5');
   const sortDropdown = document.getElementById('sortDropdown');
   const sortOptions = document.querySelectorAll('.sort-option');
@@ -504,7 +556,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         sortCurrentText.textContent = selectedText;
       }
       sortDropdown?.classList.add('hidden1');
-      console.log('Сортування:', selectedText);
     });
   });
 
@@ -514,7 +565,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
   });
 
-  // Завантаження / очищення фото
   const inputs = document.querySelectorAll('.photo-input');
   const uploadBox = document.getElementById('upload-box');
   const changeBox = document.getElementById('change-box');
@@ -534,7 +584,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
   }
 
-  // Пагінація сторінки рецептів (3 сторінки по 6 рецептів, ID +1 кожен раз: 1..18)
   const PER_PAGE = 6;
   const TOTAL_PAGES = 3;
 
@@ -571,7 +620,11 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   async function fetchSingleRecipeById(id) {
     try {
-      const res = await fetch(`${API_URL}/recipes/${encodeURIComponent(id)}`);
+      const res = await fetchWithTimeout(
+        `${API_URL}/recipes/${encodeURIComponent(id)}`,
+        {},
+        5000
+      );
       if (res.ok) {
         const data = await res.json();
         return normalizeRecipeFromDb(data, id);
@@ -581,12 +634,23 @@ document.addEventListener('DOMContentLoaded', async function () {
   }
 
   async function loadAllRecipes() {
-    const targetCount = PER_PAGE * TOTAL_PAGES; // 18 рецептів
+    const targetCount = PER_PAGE * TOTAL_PAGES;
+    const cachedMap = readRecipesCache();
     const byId = new Map();
 
-    // 1. Завантажуємо загальний список рецептів із БД
+    // 1. Мгновенный рендер кэша/заглушек
+    for (let i = 1; i <= targetCount; i++) {
+      const idStr = String(i);
+      const fallback = getFirstCardTemplate(idStr);
+      const fromCache = cachedMap[idStr] ? normalizeRecipeFromDb(cachedMap[idStr], idStr) : null;
+      byId.set(idStr, fromCache ? { ...fallback, ...fromCache, id: idStr } : fallback);
+    }
+    allRecipes = Array.from({ length: targetCount }, (_, idx) => byId.get(String(idx + 1)));
+    renderPage(currentPage);
+
+    // 2. Один запрос всего списка рецептов
     try {
-      const res = await fetch(`${API_URL}/recipes/`);
+      const res = await fetchWithTimeout(`${API_URL}/recipes/`, {}, 6500);
       if (res.ok) {
         const data = await res.json();
         const raw = Array.isArray(data) ? data : (data.recipes ?? data.items ?? data.data ?? []);
@@ -594,48 +658,39 @@ document.addEventListener('DOMContentLoaded', async function () {
           const id = String(item.id ?? item.recipe_id ?? idx + 1);
           const normalized = normalizeRecipeFromDb(item, id);
           if (normalized) {
-            byId.set(id, normalized);
-            saveRecipeToCache(id, normalized);
+            const merged = { ...(byId.get(id) || {}), ...normalized, id };
+            byId.set(id, merged);
+            saveRecipeToCache(id, merged);
           }
         });
       }
     } catch (err) {
-      console.error('Не вдалося завантажити список рецептів з бекенду:', err);
+      if (err?.name !== 'AbortError') {
+        console.error('Не вдалося завантажити список рецептів з бекенду:', err);
+      }
     }
 
-    // 2. Підтягуємо по ID (1..18) окремі записи з БД, якщо їх ще немає
+    // 3. Догружаем только отсутствующие в кэше ID пачками по 4
     const missingIds = [];
     for (let i = 1; i <= targetCount; i++) {
       const idStr = String(i);
-      if (!byId.has(idStr)) {
+      if (!cachedMap[idStr]) {
         missingIds.push(idStr);
       }
     }
 
     if (missingIds.length > 0) {
-      await Promise.all(
-        missingIds.map(async (idStr) => {
-          const single = await fetchSingleRecipeById(idStr);
-          if (single) {
-            byId.set(idStr, single);
-            saveRecipeToCache(idStr, single);
-          }
-        })
-      );
+      await runWithConcurrency(missingIds, 4, async (idStr) => {
+        const single = await fetchSingleRecipeById(idStr);
+        if (single) {
+          const merged = { ...(byId.get(idStr) || {}), ...single, id: idStr };
+          byId.set(idStr, merged);
+          saveRecipeToCache(idStr, merged);
+        }
+      });
     }
 
-    // 3. Збираємо 18 рецептів по порядку ID 1..18 (шаблон як у першій картці, якщо в БД ще порожньо)
-    const sequentialList = [];
-    for (let i = 1; i <= targetCount; i++) {
-      const idStr = String(i);
-      const fromDb = byId.get(idStr);
-      const fallback = getFirstCardTemplate(idStr);
-      const item = fromDb ? { ...fallback, ...fromDb, id: idStr } : fallback;
-      sequentialList.push(item);
-      saveRecipeToCache(idStr, item);
-    }
-
-    allRecipes = sequentialList;
+    allRecipes = Array.from({ length: targetCount }, (_, idx) => byId.get(String(idx + 1)));
     renderPage(currentPage);
   }
 
@@ -649,7 +704,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     const photo = card.querySelector('.photodish');
     if (photo && recipe.image) {
-      photo.src = recipe.image;
+      photo.src = resolveAssetPath(recipe.image);
       photo.alt = recipe.title || '';
     }
 
@@ -665,13 +720,13 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     const infoPs = card.querySelectorAll('.recipe-info p');
     if (infoPs[0] && recipe.cooking_time) {
-      infoPs[0].innerHTML = `<img src="img/clock-3.png" alt="іконка">${recipe.cooking_time}`;
+      infoPs[0].innerHTML = `<img src="${ASSET_PREFIX}img/clock-3.png" alt="іконка">${recipe.cooking_time}`;
     }
     if (infoPs[1] && recipe.calories) {
-      infoPs[1].innerHTML = `<img src="img/flame.png" alt="іконка">${recipe.calories}`;
+      infoPs[1].innerHTML = `<img src="${ASSET_PREFIX}img/flame.png" alt="іконка">${recipe.calories}`;
     }
     if (infoPs[2] && recipe.bread_units) {
-      infoPs[2].innerHTML = `<img src="img/wheat.png" alt="іконка">${recipe.bread_units}`;
+      infoPs[2].innerHTML = `<img src="${ASSET_PREFIX}img/wheat.png" alt="іконка">${recipe.bread_units}`;
     }
 
     const likeImg = card.querySelector('.likeImg');
@@ -681,7 +736,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     const openLink = card.querySelector('a.openrecipe');
     if (openLink) {
-      openLink.href = `recipe.html?id=${encodeURIComponent(recipeId)}`;
+      openLink.href = `${ASSET_PREFIX}recipe.html?id=${encodeURIComponent(recipeId)}`;
     }
 
     return card;
@@ -694,16 +749,17 @@ document.addEventListener('DOMContentLoaded', async function () {
     const startIdx = (currentPage - 1) * PER_PAGE;
     const pageItems = allRecipes.slice(startIdx, startIdx + PER_PAGE);
 
+    const frag = document.createDocumentFragment();
+    pageItems.forEach((recipe, idx) => {
+      frag.appendChild(buildCardElement(recipe, startIdx + idx));
+    });
+
     Array.from(dishesContainer.children).forEach((child) => {
       if (child !== paginationBox) {
         child.remove();
       }
     });
-
-    pageItems.forEach((recipe, idx) => {
-      const cardEl = buildCardElement(recipe, startIdx + idx);
-      dishesContainer.insertBefore(cardEl, paginationBox);
-    });
+    dishesContainer.insertBefore(frag, paginationBox);
 
     const pageBtns = paginationBox.querySelectorAll(
       '.recipesmaindishesbutton1, .recipesmaindishesbutton2, .recipesmaindishesbutton3'
