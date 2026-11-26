@@ -7,6 +7,8 @@ const emptyHeart = `${ASSET_PREFIX}img/уподобане 1.png`;
 const filledHeart = `${ASSET_PREFIX}img/уподобане заповнене.png`;
 const STORAGE_KEY = 'diaShefFavorites';
 const RECIPES_CACHE_KEY = 'diaShefRecipesById';
+const ACCOUNT_SESSION_KEY = 'diaShefUserAccount';
+const USERS_DB_KEY = 'diaShefUsersDb';
 const MAX_CARD_DESC_LENGTH = 50;
 
 const LIKE_SELECTOR = '.likeImg, .likepopular2, .likepopular3, [data-favorite-btn]';
@@ -15,6 +17,66 @@ const checkboxImg = document.getElementById('checkbox-img');
 
 let favorites = (JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).map(String);
 let favoriteCardTemplate = null;
+
+function readAccountSession() {
+  try {
+    return JSON.parse(localStorage.getItem(ACCOUNT_SESSION_KEY)) || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeAccountSession(account) {
+  if (!account || typeof account !== 'object') {
+    localStorage.removeItem(ACCOUNT_SESSION_KEY);
+    localStorage.removeItem('userId');
+    localStorage.removeItem('user_id');
+    return;
+  }
+  localStorage.setItem(ACCOUNT_SESSION_KEY, JSON.stringify(account));
+  if (account.id) {
+    localStorage.setItem('userId', String(account.id));
+    localStorage.setItem('user_id', String(account.id));
+  }
+}
+
+function readUsersDb() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(USERS_DB_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveUserToDb(user) {
+  if (!user || !user.email) return user;
+  const emailLower = String(user.email).trim().toLowerCase();
+  const db = readUsersDb();
+  const existingIdx = db.findIndex((u) => String(u.email).trim().toLowerCase() === emailLower);
+  const normalizedUser = {
+    id: String(user.id || `user-${btoa(unescape(encodeURIComponent(emailLower))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || Date.now()}`),
+    email: String(user.email).trim(),
+    password: String(user.password ?? ''),
+    remember: Boolean(user.remember),
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (existingIdx >= 0) {
+    db[existingIdx] = { ...db[existingIdx], ...normalizedUser };
+  } else {
+    db.push(normalizedUser);
+  }
+  localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
+  return normalizedUser;
+}
+
+window.DiaShefAuth = {
+  readAccountSession,
+  writeAccountSession,
+  readUsersDb,
+  saveUserToDb,
+};
 
 function limitCardDescription(text, maxLen = MAX_CARD_DESC_LENGTH) {
   const clean = String(text ?? '').trim();
@@ -69,7 +131,13 @@ async function runWithConcurrency(items, limit, worker) {
 }
 
 function getCurrentUserId() {
-  return localStorage.getItem('userId') || localStorage.getItem('user_id') || 'demo-user';
+  const session = readAccountSession();
+  return (
+    session?.id ||
+    localStorage.getItem('userId') ||
+    localStorage.getItem('user_id') ||
+    'demo-user'
+  );
 }
 
 function saveFavorites(list) {
@@ -1110,3 +1178,52 @@ document.addEventListener('DOMContentLoaded', function () {
 
   loadAllRecipes();
 });
+function isUserRegisteredOrLoggedIn() {
+  try {
+    const session = JSON.parse(localStorage.getItem('diaShefUserAccount') || 'null');
+    if (session && (session.email || session.id)) return true;
+
+    const usersDb = JSON.parse(localStorage.getItem('diaShefUsersDb') || '[]');
+    if (Array.isArray(usersDb) && usersDb.some((u) => u && u.email)) return true;
+
+    const userId = localStorage.getItem('userId') || localStorage.getItem('user_id');
+    return Boolean(userId && userId !== 'demo-user');
+  } catch (_) {
+    return false;
+  }
+}
+
+function getAccountPagePath() {
+  const inSub =
+    typeof ASSET_PREFIX === 'string'
+      ? ASSET_PREFIX
+      : /\/(index|recipes|SignLog)\/[^/]+\.html$/i.test(window.location.pathname)
+      ? '../'
+      : '';
+  return isUserRegisteredOrLoggedIn()
+    ? `${inSub}account.html`
+    : `${inSub}SignLog.html`;
+}
+
+function applyLoginRedirectLinks() {
+  const target = getAccountPagePath();
+  document.querySelectorAll('.top a.login, a.login').forEach((link) => {
+    link.href = target;
+  });
+}
+
+document.addEventListener('DOMContentLoaded', applyLoginRedirectLinks);
+window.addEventListener('storage', applyLoginRedirectLinks);
+
+document.addEventListener(
+  'click',
+  (e) => {
+    const loginLink = e.target.closest('.top a.login, a.login');
+    if (!loginLink) return;
+    if (isUserRegisteredOrLoggedIn()) {
+      e.preventDefault();
+      window.location.href = getAccountPagePath();
+    }
+  },
+  true
+);

@@ -177,10 +177,13 @@
 (() => {
   const FAVORITES_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
   const FAVORITES_STORAGE_KEY = 'diaShefFavorites';
+  const FAVORITES_META_KEY = 'diaShefFavoritesMeta';
+  const FAVORITES_SORT_KEY = 'diaShefFavoritesSort';
   const MAX_LIKE_TEXT_LEN = 23;
 
   let currentCategoryKey = 'all';
-  let currentSortKey = 'newest';
+  let currentSortKey =
+    localStorage.getItem(FAVORITES_SORT_KEY) === 'oldest' ? 'oldest' : 'newest';
   const recipeMetaById = new Map();
 
   function truncateTwentyThree(value, maxLen = MAX_LIKE_TEXT_LEN) {
@@ -212,6 +215,48 @@
     return unique;
   }
 
+  function readFavoritesTimestamps() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(FAVORITES_META_KEY) || '{}');
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeFavoritesTimestamps(mapObj) {
+    localStorage.setItem(FAVORITES_META_KEY, JSON.stringify(mapObj || {}));
+  }
+
+  function recordFavoriteAddedNow(recipeId) {
+    const id = String(recipeId ?? '').trim();
+    if (!id) return;
+    const mapObj = readFavoritesTimestamps();
+    const maxExisting = Object.values(mapObj).reduce((max, item) => {
+      const seq = typeof item === 'object' && item !== null ? Number(item.seq ?? 0) : Number(item ?? 0);
+      return Number.isFinite(seq) && seq > max ? seq : max;
+    }, 0);
+
+    mapObj[id] = {
+      addedAt: Date.now(),
+      seq: maxExisting + 1,
+    };
+    writeFavoritesTimestamps(mapObj);
+  }
+
+  function removeFavoriteTimestamp(recipeId) {
+    const id = String(recipeId ?? '').trim();
+    if (!id) return;
+    const mapObj = readFavoritesTimestamps();
+    delete mapObj[id];
+    writeFavoritesTimestamps(mapObj);
+  }
+
+  window.DiaShefFavoriteOrder = {
+    recordAdded: recordFavoriteAddedNow,
+    removeAdded: removeFavoriteTimestamp,
+  };
+
   async function removeFavoriteOnBackend(recipeId) {
     const userId = localStorage.getItem('userId') || localStorage.getItem('user_id');
     if (!userId || userId === 'demo-user' || !recipeId) return;
@@ -239,11 +284,6 @@
     return 'other';
   }
 
-  function getOrderIndex(card, fallbackIdx = 0) {
-    const attr = Number(card.dataset.addedOrder ?? NaN);
-    return Number.isFinite(attr) ? attr : fallbackIdx;
-  }
-
   function getCardRecipeId(card) {
     const likeImg = card.querySelector('.likeImg');
     return String(
@@ -252,6 +292,29 @@
         card.querySelector('[data-recipe-id]')?.dataset.recipeId ||
         ''
     ).trim();
+  }
+
+  function getAddedScore(card, fallbackIdx, timestampsMap, favIdsList) {
+    const id = getCardRecipeId(card);
+    const entry = id ? timestampsMap[id] : null;
+
+    if (entry && typeof entry === 'object') {
+      const addedAt = Number(entry.addedAt ?? 0);
+      const seq = Number(entry.seq ?? 0);
+      if (Number.isFinite(addedAt) && addedAt > 0) {
+        return addedAt * 100000 + (Number.isFinite(seq) ? seq : fallbackIdx);
+      }
+    } else if (typeof entry === 'number' && Number.isFinite(entry) && entry > 0) {
+      return entry * 100000 + fallbackIdx;
+    }
+
+    const favIdx = id ? favIdsList.indexOf(id) : -1;
+    if (favIdx >= 0) {
+      return 1000000 + favIdx;
+    }
+
+    const attr = Number(card.dataset.addedOrder ?? fallbackIdx + 1);
+    return Number.isFinite(attr) ? attr : fallbackIdx + 1;
   }
 
   async function fetchRecipeDetailsById(id) {
@@ -304,19 +367,25 @@
       (el) => el.tagName === 'DIV' && !el.classList.contains('empty-favorites-filter-msg')
     );
 
+    const timestampsMap = readFavoritesTimestamps();
+    const favIdsList = readFavoritesIds();
+
     cards.forEach((card, idx) => {
       if (!card.dataset.addedOrder) {
         card.dataset.addedOrder = String(idx + 1);
       }
     });
 
-    const sorted = [...cards].sort((a, b) => {
-      const aOrder = getOrderIndex(a);
-      const bOrder = getOrderIndex(b);
-      return currentSortKey === 'oldest' ? aOrder - bOrder : bOrder - aOrder;
-    });
+    const scored = cards.map((card, idx) => ({
+      card,
+      score: getAddedScore(card, idx, timestampsMap, favIdsList),
+    }));
 
-    sorted.forEach((card) => {
+    scored.sort((a, b) =>
+      currentSortKey === 'oldest' ? a.score - b.score : b.score - a.score
+    );
+
+    scored.forEach(({ card }) => {
       const cardId = getCardRecipeId(card);
       const meta = recipeMetaById.get(cardId) || null;
       const catKey = detectCategoryKey(card, meta);
@@ -326,7 +395,7 @@
     });
 
     let emptyMsg = container.querySelector('.empty-favorites-filter-msg');
-    const hasAnyVisible = sorted.some((card) => card.style.display !== 'none');
+    const hasAnyVisible = scored.some(({ card }) => card.style.display !== 'none');
 
     if (cards.length === 0) {
       if (!emptyMsg) {
@@ -408,6 +477,7 @@
       const currentIds = readFavoritesIds();
       const updatedIds = currentIds.filter((id) => id !== recipeId);
       writeFavoritesIds(updatedIds);
+      removeFavoriteTimestamp(recipeId);
 
       const img =
         favTrigger.tagName === 'IMG'
@@ -461,6 +531,11 @@
     const sortButton = document.querySelector('.likehtmldivtitlebutton5');
     const sortCurrentText = sortButton?.querySelector('.sort-current-text');
 
+    if (sortCurrentText) {
+      sortCurrentText.textContent =
+        currentSortKey === 'oldest' ? 'Старіші' : 'Спочатку нові';
+    }
+
     if (sortButton) {
       sortButton.addEventListener('click', (e) => {
         e.preventDefault();
@@ -469,9 +544,11 @@
 
         if (currentSortKey === 'newest') {
           currentSortKey = 'oldest';
+          localStorage.setItem(FAVORITES_SORT_KEY, 'oldest');
           if (sortCurrentText) sortCurrentText.textContent = 'Старіші';
         } else {
           currentSortKey = 'newest';
+          localStorage.setItem(FAVORITES_SORT_KEY, 'newest');
           if (sortCurrentText) sortCurrentText.textContent = 'Спочатку нові';
         }
 

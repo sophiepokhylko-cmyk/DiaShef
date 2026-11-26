@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link href="https://googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   </head>
   <body>
 
@@ -50,12 +50,12 @@
           </div>
           <div class="changepassword">
             <img src="img/bell.png" alt="">
-            <button class="changepasswordbutton">Змінити пароль</button>
+            <button class="changepasswordbutton" type="button">Змінити пароль</button>
             <img class="chevronlogout" src="img/chevron-right.png" alt="">
           </div>
           <div class="logoutdiv">
             <img src="img/logout.png" alt="">
-            <button class="logoutdivbutton">Вихід з акаунта</button>
+            <button class="logoutdivbutton" type="button">Вихід з акаунта</button>
             <img class="chevronlogout" src="img/chevron-right.png" alt="">
           </div>
         </div>
@@ -63,7 +63,7 @@
           <div class="persondiv">
             <img src="img/person.png" alt="">
             <p>Мої дані</p>
-            <button class="changeinfobutton">
+            <button class="changeinfobutton" type="button">
               <img src="img/pencil.png" alt="">
               <p>Редагувати</p>
             </button>
@@ -84,93 +84,162 @@
             <p class="gmaildata">maryana@gmail.com</p>
           </div>
         </div>
-        </div>
     </header>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const editButton = document.querySelector('.changeinfobutton');
-  const passwordDataEl = document.querySelector('.passworddata');
-  const gmailDataEl = document.querySelector('.gmaildata');
-  const changePasswordButton = document.querySelector('.changepasswordbutton');
-  const logoutButton = document.querySelector('.logoutdivbutton');
+    <script src="js/script.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const ACCOUNT_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+        const editButton = document.querySelector('.changeinfobutton');
+        const passwordDataEl = document.querySelector('.passworddata');
+        const gmailDataEl = document.querySelector('.gmaildata');
+        const changePasswordButton = document.querySelector('.changepasswordbutton');
+        const logoutButton = document.querySelector('.logoutdivbutton');
 
-  let isEditing = false;
-  let realPassword = "my_secure_password"; 
-  if (editButton) {
-    editButton.addEventListener('click', () => {
-      isEditing = !isEditing;
+        let currentAccount = window.DiaShefAuth?.readAccountSession?.() || {
+          id: localStorage.getItem('userId') || 'local-default',
+          email: gmailDataEl?.textContent.trim() || 'maryana@gmail.com',
+          password: 'my_secure_password',
+          remember: true,
+        };
 
-      if (isEditing) {
-        const currentGmail = gmailDataEl.textContent.trim();
-        passwordDataEl.innerHTML = `<input type="password" class="edit-input-pass" value="${realPassword}">`;
-        gmailDataEl.innerHTML = `<input type="email" class="edit-input-mail" value="${currentGmail}">`;
-        editButton.innerHTML = `<p>Зберегти</p>`;
-      } else {
-        const passInput = document.querySelector('.edit-input-pass');
-        const newGmail = document.querySelector('.edit-input-mail').value;
+        let isEditing = false;
+        let realPassword = currentAccount.password || 'my_secure_password';
 
-        if (passInput) {
-          realPassword = passInput.value;
+        if (gmailDataEl && currentAccount.email) {
+          gmailDataEl.textContent = currentAccount.email;
         }
 
-        passwordDataEl.textContent = "*************";
-        gmailDataEl.textContent = newGmail;
+        async function syncAccountUpdate(updatedFields) {
+          const nextAccount = {
+            ...currentAccount,
+            ...updatedFields,
+            updatedAt: new Date().toISOString(),
+          };
+          const saved = window.DiaShefAuth?.saveUserToDb
+            ? window.DiaShefAuth.saveUserToDb(nextAccount)
+            : nextAccount;
+          currentAccount = saved;
+          realPassword = saved.password;
+          window.DiaShefAuth?.writeAccountSession(saved);
 
-        editButton.innerHTML = `
-          <img src="img/pencil.png" alt="">
-          <p>Редагувати</p>
-        `;
-      }
-    });
-  }
-  if (changePasswordButton) {
-    changePasswordButton.addEventListener('click', () => {
-      if (passwordDataEl) {
-        passwordDataEl.innerHTML = `<input type="password" class="edit-input-pass" placeholder="Введіть новий пароль" value="${realPassword}">`;
-        const passInput = passwordDataEl.querySelector('input');
-        if (passInput) passInput.focus();
-        const changePasswordContainer = changePasswordButton.closest('.changepassword');
-        let savePasswordBtn = changePasswordContainer.querySelector('.save-password-btn');
+          if (saved.id && saved.id !== 'demo-user') {
+            try {
+              const controller = new AbortController();
+              const timer = setTimeout(() => controller.abort(), 4500);
+              await fetch(`${ACCOUNT_API_URL}/users/${encodeURIComponent(saved.id)}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  email: saved.email,
+                  password: saved.password,
+                }),
+                signal: controller.signal,
+              });
+              clearTimeout(timer);
+            } catch (_) {}
+          }
+        }
 
-        if (!savePasswordBtn) {
-          savePasswordBtn = document.createElement('button');
-          savePasswordBtn.className = 'save-password-btn';
-          savePasswordBtn.textContent = 'Зберегти зміни';
-          changePasswordButton.insertAdjacentElement('afterend', savePasswordBtn);
-          savePasswordBtn.addEventListener('click', () => {
-            const passInputActive = passwordDataEl.querySelector('.edit-input-pass');
-            if (passInputActive) {
-              realPassword = passInputActive.value; 
+        if (editButton) {
+          editButton.addEventListener('click', async () => {
+            isEditing = !isEditing;
+
+            if (isEditing) {
+              const currentGmail = gmailDataEl.textContent.trim();
+              passwordDataEl.innerHTML = `<input type="password" class="edit-input-pass" value="${realPassword}">`;
+              gmailDataEl.innerHTML = `<input type="email" class="edit-input-mail" value="${currentGmail}">`;
+              editButton.innerHTML = `<p>Зберегти</p>`;
+            } else {
+              const passInput = document.querySelector('.edit-input-pass');
+              const mailInput = document.querySelector('.edit-input-mail');
+              const newGmail = mailInput ? mailInput.value.trim() : gmailDataEl.textContent.trim();
+              const nextPass = passInput ? passInput.value : realPassword;
+
+              await syncAccountUpdate({
+                email: newGmail || currentAccount.email,
+                password: nextPass || realPassword,
+              });
+
+              passwordDataEl.textContent = '*************';
+              gmailDataEl.textContent = currentAccount.email;
+
+              editButton.innerHTML = `
+                <img src="img/pencil.png" alt="">
+                <p>Редагувати</p>
+              `;
             }
-            passwordDataEl.textContent = "*************";
-            savePasswordBtn.remove();
           });
         }
-      }
-    });
-  }
-  document.addEventListener('click', (e) => {
-    const eyeBtn = e.target.closest('.toggle-password-btn');
-    if (eyeBtn) {
-      const passInput = passwordDataEl.querySelector('input');
 
-      if (passInput) {
-        passInput.type = passInput.type === 'password' ? 'text' : 'password';
-      } else {
-        if (passwordDataEl.textContent === "*************") {
-          passwordDataEl.textContent = realPassword;
-        } else {
-          passwordDataEl.textContent = "*************";
+        if (changePasswordButton) {
+          changePasswordButton.addEventListener('click', () => {
+            if (passwordDataEl) {
+              passwordDataEl.innerHTML = `<input type="password" class="edit-input-pass" placeholder="Введіть новий пароль" value="${realPassword}">`;
+              const passInput = passwordDataEl.querySelector('input');
+              if (passInput) passInput.focus();
+              const changePasswordContainer = changePasswordButton.closest('.changepassword');
+              let savePasswordBtn = changePasswordContainer.querySelector('.save-password-btn');
+
+              if (!savePasswordBtn) {
+                savePasswordBtn = document.createElement('button');
+                savePasswordBtn.type = 'button';
+                savePasswordBtn.className = 'save-password-btn';
+                savePasswordBtn.textContent = 'Зберегти зміни';
+                changePasswordButton.insertAdjacentElement('afterend', savePasswordBtn);
+                savePasswordBtn.addEventListener('click', async () => {
+                  const passInputActive = passwordDataEl.querySelector('.edit-input-pass');
+                  const nextPass = passInputActive ? passInputActive.value : realPassword;
+                  await syncAccountUpdate({ password: nextPass || realPassword });
+                  passwordDataEl.textContent = '*************';
+                  savePasswordBtn.remove();
+                });
+              }
+            }
+          });
         }
-      }
-    }
-  });
-  if (logoutButton) {
-    logoutButton.addEventListener('click', () => {
-      window.location.href = 'SignLog.html';
-    });
-  }
-});
-</script>
-</body>
+
+        document.addEventListener('click', (e) => {
+          const eyeBtn = e.target.closest('.toggle-password-btn');
+          if (eyeBtn) {
+            const passInput = passwordDataEl.querySelector('input');
+
+            if (passInput) {
+              passInput.type = passInput.type === 'password' ? 'text' : 'password';
+            } else {
+              if (passwordDataEl.textContent === '*************') {
+                passwordDataEl.textContent = realPassword;
+              } else {
+                passwordDataEl.textContent = '*************';
+              }
+            }
+          }
+        });
+
+        function performLogout() {
+          window.DiaShefAuth?.writeAccountSession(null);
+          localStorage.removeItem('diaShefUserAccount');
+          localStorage.removeItem('diaShefUsersDb');
+          localStorage.removeItem('userId');
+          localStorage.removeItem('user_id');
+          if (typeof applyLoginRedirectLinks === 'function') {
+            applyLoginRedirectLinks();
+          }
+          window.location.href = 'index.html';
+        }
+
+        if (logoutButton) {
+          logoutButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            performLogout();
+          });
+        }
+
+        document.querySelector('.logoutdiv')?.addEventListener('click', (e) => {
+          if (!e.target.closest('.logoutdivbutton')) {
+            performLogout();
+          }
+        });
+      });
+    </script>
+  </body>
 </html>

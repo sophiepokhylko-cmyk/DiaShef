@@ -25,12 +25,12 @@
           <div class="password">
             <img src="../img/Піктограмаpassword.png" alt="">
             <input id="passwordInput" type="password" placeholder="Пароль">
-            <button id="toggleBtn1" class="passwordeye"><img src="../img/Піктограмаeye.png" alt=""></button>
+            <button type="button" id="toggleBtn1" class="passwordeye"><img src="../img/Піктограмаeye.png" alt=""></button>
           </div>
           <div class="password2">
             <img src="../img/Піктограмаpassword.png" alt="">
             <input id="confirmPasswordInput" type="password" placeholder="Підтвердіть пароль">
-            <button id="toggleBtn2" class="passwordeye"><img src="../img/Піктограмаeye.png" alt=""></button>
+            <button type="button" id="toggleBtn2" class="passwordeye"><img src="../img/Піктограмаeye.png" alt=""></button>
           </div>
           <div class="signlpgdivaccept">
             <button type="button" id="remember-btn">
@@ -44,91 +44,208 @@
             <p>Або</p>
             <hr>
           </div>
-          <button class="google"><img src="../img/Google.png" alt="">Продовжити з Google</button>
+          <button type="button" class="google"><img src="../img/Google.png" alt="">Продовжити з Google</button>
         </div>
     </header>
+    <script src="../js/script.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-  const registerButton = document.querySelector('.register');
-  const emailInput = document.querySelector('.gmail input');
-  const passwordInput = document.getElementById('passwordInput');
-  const confirmPasswordInput = document.getElementById('confirmPasswordInput');
-  
-  const toggleBtn1 = document.getElementById('toggleBtn1');
-  const toggleBtn2 = document.getElementById('toggleBtn2');
-  
-  const rememberBtn = document.getElementById('remember-btn');
-  const checkboxImg = document.getElementById('checkbox-img');
+        const REGISTER_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+        const ACCOUNT_PAGE_URL = '../account.html';
+        const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  let isAccepted = false; 
+        const registerButton = document.querySelector('.register');
+        const googleButton = document.querySelector('.google');
+        const emailInput = document.querySelector('.gmail input');
+        const passwordInput = document.getElementById('passwordInput');
+        const confirmPasswordInput = document.getElementById('confirmPasswordInput');
 
-  if (rememberBtn) {
-    rememberBtn.addEventListener('click', () => {
-      isAccepted = !isAccepted;
-      if (checkboxImg) {
-        checkboxImg.style.opacity = isAccepted ? '1' : '0.4';
-      }
-    });
-  }
-  if (toggleBtn1 && passwordInput) {
-    toggleBtn1.addEventListener('click', () => {
-      passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
-    });
-  }
-  if (toggleBtn2 && confirmPasswordInput) {
-    toggleBtn2.addEventListener('click', () => {
-      confirmPasswordInput.type = confirmPasswordInput.type === 'password' ? 'text' : 'password';
-    });
-  }
-  if (registerButton) {
-    registerButton.addEventListener('click', (e) => {
-      removeErrors();
+        const toggleBtn1 = document.getElementById('toggleBtn1');
+        const toggleBtn2 = document.getElementById('toggleBtn2');
 
-      let isValid = true;
-      if (!emailInput || emailInput.value.trim() === '') {
-        isValid = false;
-        showError(emailInput, 'Будь ласка, заповніть електронну пошту');
-      }
-      if (!passwordInput || passwordInput.value.trim() === '') {
-        isValid = false;
-        showError(passwordInput, 'Будь ласка, заповніть пароль');
-      }
-      if (!confirmPasswordInput || confirmPasswordInput.value.trim() === '') {
-        isValid = false;
-        showError(confirmPasswordInput, 'Будь ласка, підтвердіть пароль');
-      } else if (passwordInput && confirmPasswordInput.value.trim() !== passwordInput.value.trim()) {
-        isValid = false;
-        showError(confirmPasswordInput, 'Паролі не співпадають!');
-      }
-      if (!isAccepted) {
-        isValid = false;
-        showError(rememberBtn, 'Будь ласка, підтвердіть умови використання');
-      }
-      if (!isValid) {
-        e.preventDefault();
-      }
-    });
-  }
-  function showError(element, message) {
-    if (!element) return;
-    
-    const errorDiv = document.createElement('div');
-    errorDiv.className = 'error-message';
-    errorDiv.style.color = '#ff4d4d';
-    errorDiv.style.fontSize = '12px';
-    errorDiv.textContent = message;
+        const rememberBtn = document.getElementById('remember-btn');
+        const checkboxImg = document.getElementById('checkbox-img');
 
-    const parentContainer = element.closest('.gmail, .password, .password2, .signlpgdivaccept');
-    if (parentContainer) {
-      parentContainer.insertAdjacentElement('afterend', errorDiv);
-    }
-  }
-  function removeErrors() {
-    const errors = document.querySelectorAll('.error-message');
-    errors.forEach(err => err.remove());
-  }
-});
+        let isAccepted = false;
+
+        function isValidEmail(value) {
+          return EMAIL_REGEX.test(String(value || '').trim());
+        }
+
+        if (rememberBtn) {
+          rememberBtn.addEventListener('click', () => {
+            isAccepted = !isAccepted;
+            if (checkboxImg) {
+              checkboxImg.style.opacity = isAccepted ? '1' : '0.4';
+            }
+          });
+        }
+
+        if (toggleBtn1 && passwordInput) {
+          toggleBtn1.addEventListener('click', () => {
+            passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+          });
+        }
+
+        if (toggleBtn2 && confirmPasswordInput) {
+          toggleBtn2.addEventListener('click', () => {
+            confirmPasswordInput.type = confirmPasswordInput.type === 'password' ? 'text' : 'password';
+          });
+        }
+
+        async function persistAccountToBackend(accountData) {
+          const endpoints = ['/auth/register', '/register', '/users'];
+          for (const path of endpoints) {
+            try {
+              const controller = new AbortController();
+              const timer = setTimeout(() => controller.abort(), 4500);
+              const res = await fetch(`${REGISTER_API_URL}${path}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  email: accountData.email,
+                  password: accountData.password,
+                  provider: accountData.provider || 'email',
+                }),
+                signal: controller.signal,
+              });
+              clearTimeout(timer);
+
+              if (res.ok) {
+                const payload = await res.json().catch(() => ({}));
+                const serverId =
+                  payload?.id ??
+                  payload?.user?.id ??
+                  payload?.user_id ??
+                  payload?.data?.id ??
+                  accountData.id;
+                return { ...accountData, id: String(serverId) };
+              }
+            } catch (_) {}
+          }
+          return accountData;
+        }
+
+        function finishAuthAndGoToAccount(accountPayload) {
+          const savedLocal = window.DiaShefAuth?.saveUserToDb
+            ? window.DiaShefAuth.saveUserToDb(accountPayload)
+            : accountPayload;
+          window.DiaShefAuth?.writeAccountSession(savedLocal);
+          window.location.href = ACCOUNT_PAGE_URL;
+        }
+
+        if (registerButton) {
+          registerButton.addEventListener('click', async (e) => {
+            e.preventDefault();
+            removeErrors();
+
+            const email = emailInput?.value.trim() || '';
+            const password = passwordInput?.value.trim() || '';
+            const confirmPassword = confirmPasswordInput?.value.trim() || '';
+
+            let isValid = true;
+            if (!email) {
+              isValid = false;
+              showError(emailInput, 'Будь ласка, заповніть електронну пошту');
+            } else if (!isValidEmail(email)) {
+              isValid = false;
+              showError(emailInput, 'Введіть коректну електронну пошту (наприклад, name@gmail.com)');
+            }
+
+            if (!password) {
+              isValid = false;
+              showError(passwordInput, 'Будь ласка, заповніть пароль');
+            }
+            if (!confirmPassword) {
+              isValid = false;
+              showError(confirmPasswordInput, 'Будь ласка, підтвердіть пароль');
+            } else if (password && confirmPassword !== password) {
+              isValid = false;
+              showError(confirmPasswordInput, 'Паролі не співпадають!');
+            }
+            if (!isAccepted) {
+              isValid = false;
+              showError(rememberBtn, 'Будь ласка, підтвердіть умови використання');
+            }
+            if (!isValid) return;
+
+            registerButton.style.pointerEvents = 'none';
+            const baseAccount = {
+              id: `user-${Date.now()}`,
+              email,
+              password,
+              provider: 'email',
+              remember: true,
+            };
+
+            const finalAccount = await persistAccountToBackend(baseAccount);
+            finishAuthAndGoToAccount(finalAccount);
+          });
+        }
+
+        if (googleButton) {
+          googleButton.addEventListener('click', async (e) => {
+            e.preventDefault();
+            removeErrors();
+
+            const typedEmail = emailInput?.value.trim() || '';
+            let googleEmail = isValidEmail(typedEmail) ? typedEmail : '';
+
+            if (!googleEmail) {
+              const promptEmail = window.prompt(
+                'Введіть вашу Google електронну пошту для входу:',
+                'user@gmail.com'
+              );
+              if (promptEmail === null) return;
+              googleEmail = String(promptEmail).trim();
+            }
+
+            if (!isValidEmail(googleEmail)) {
+              showError(
+                googleButton,
+                'Введіть коректну електронну пошту Google (наприклад, name@gmail.com)'
+              );
+              return;
+            }
+
+            googleButton.disabled = true;
+            const existingUsers = window.DiaShefAuth?.readUsersDb?.() || [];
+            const foundUser = existingUsers.find(
+              (u) => String(u.email).trim().toLowerCase() === googleEmail.toLowerCase()
+            );
+
+            const googleAccount = await persistAccountToBackend({
+              id: foundUser?.id || `google-${Date.now()}`,
+              email: googleEmail,
+              password: foundUser?.password || 'google_oauth_user',
+              provider: 'google',
+              remember: true,
+            });
+
+            finishAuthAndGoToAccount(googleAccount);
+          });
+        }
+
+        function showError(element, message) {
+          if (!element) return;
+
+          const errorDiv = document.createElement('div');
+          errorDiv.className = 'error-message';
+          errorDiv.style.color = '#ff4d4d';
+          errorDiv.style.fontSize = '12px';
+          errorDiv.style.marginTop = '4px';
+          errorDiv.textContent = message;
+
+          const parentContainer = element.closest('.gmail, .password, .password2, .signlpgdivaccept, .google');
+          if (parentContainer) {
+            parentContainer.insertAdjacentElement('afterend', errorDiv);
+          }
+        }
+
+        function removeErrors() {
+          document.querySelectorAll('.error-message').forEach((err) => err.remove());
+        }
+      });
     </script>
-    <script src="../js/script.js"></script>
   </body>
 </html>
