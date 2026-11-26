@@ -1055,12 +1055,12 @@ body {
 }
 .recipe1htmldivimg {
     width: 100%;
-    max-width: 900px; 
+    height: 100%;
+    max-width: 900px;
+    max-height: 650px;
     object-fit: cover;
-    height: auto;
     border-radius: 24px;
-    flex-shrink: 0; 
-    height: 650px;
+    flex-shrink: 0;
 }
 .recipe1htmlcontent {
     flex: 1;

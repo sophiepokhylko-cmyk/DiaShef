@@ -454,7 +454,7 @@ const MAX_DESC_LENGTH = 50;
 function limitDescription(text, maxLen = MAX_DESC_LENGTH) {
   const clean = String(text ?? '').trim();
   if (clean.length <= maxLen) return clean;
-  return clean.slice(0, maxLen).trimEnd() + '...';
+  return clean.slice(0, maxLen - 3).trimEnd() + '...';
 }
 
 function formatPrepTimeValue(val) {
@@ -466,7 +466,14 @@ function formatPrepTimeValue(val) {
 
 function enforceDescriptionLimits() {
   document.querySelectorAll('.recipesmaindishestext').forEach((el) => {
-    el.textContent = limitDescription(el.textContent, MAX_DESC_LENGTH);
+    const card = el.closest('[class^="recipesmaindishes"]');
+    const cardId = String(card?.querySelector('.likeImg')?.dataset?.recipeId || '');
+    if (cardId === '1') return;
+
+    const limited = limitDescription(el.textContent, MAX_DESC_LENGTH);
+    if (el.textContent !== limited) {
+      el.textContent = limited;
+    }
   });
 }
 
@@ -488,22 +495,31 @@ async function applyDbPrepTimes() {
 
     if (!list.length) return;
 
-    const byId = new Map();
-    list.forEach((item, index) => {
-      if (!item || typeof item !== 'object') return;
-      const id = String(item.id ?? item.recipe_id ?? (index + 1));
-      byId.set(id, item);
+    const otherRecipes = list.filter((item) => {
+      if (!item || typeof item !== 'object') return false;
+      const id = String(item.id ?? item.recipe_id ?? '');
+      return id !== '1';
     });
 
     const cards = Array.from(
       document.querySelectorAll('.recipesmaindishes > div[class^="recipesmaindishes"]')
     ).filter((el) => /^recipesmaindishes\d+$/.test(el.className));
 
-    cards.forEach((card, idx) => {
+    let otherIdx = 0;
+    cards.forEach((card) => {
       const likeImg = card.querySelector('.likeImg');
-      const recipeId = String(likeImg?.dataset?.recipeId || (idx + 1));
-      const recipe = byId.get(recipeId) || list[idx];
+      const recipeId = String(likeImg?.dataset?.recipeId || '');
+      if (recipeId === '1') return;
+
+      const recipe = otherRecipes[otherIdx];
+      otherIdx += 1;
       if (!recipe) return;
+
+      const descEl = card.querySelector('.recipesmaindishestext');
+      const rawDesc = recipe.description ?? recipe.short_description;
+      if (descEl && rawDesc !== undefined && rawDesc !== null && String(rawDesc).trim() !== '') {
+        descEl.textContent = limitDescription(rawDesc, MAX_DESC_LENGTH);
+      }
 
       const rawTime =
         recipe.prep_time ?? recipe.cooking_time ?? recipe.time ?? recipe.cook_time;
@@ -525,6 +541,14 @@ async function applyDbPrepTimes() {
 document.addEventListener('DOMContentLoaded', () => {
   enforceDescriptionLimits();
   applyDbPrepTimes();
+
+  const container = document.querySelector('.recipesmaindishes');
+  if (container) {
+    const observer = new MutationObserver(() => {
+      enforceDescriptionLimits();
+    });
+    observer.observe(container, { childList: true, subtree: true, characterData: true });
+  }
 
   const pageButtons = document.querySelectorAll(
     '.recipesmaindishesbutton1, .recipesmaindishesbutton2, .recipesmaindishesbutton3'

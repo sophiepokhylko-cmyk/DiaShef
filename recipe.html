@@ -41,7 +41,12 @@
 
     <header class="recipe1html">
       <div class="recipe1htmldiv">
-        <img class="recipe1htmldivimg" src="img/Боул із куркою та кіноа.png" alt="" />
+        <img
+          class="recipe1htmldivimg"
+          src="img/Боул із куркою та кіноа.png"
+          alt=""
+          style="width: 900px; height: 650px; object-fit: cover;"
+        />
         <div class="recipe1htmlcontent">
           <h1>Боул з куркою, кіноа та овочами</h1>
           <p class="recipe1htmlp">
@@ -229,8 +234,31 @@
         }
       });
 
+      const INGREDIENT_IMAGE_MAP = [
+        { keywords: ['куряч', 'курк', 'філе', 'курица', 'курин'], img: 'img/куряче філе.png' },
+        { keywords: ['кіноа', 'киноа'], img: 'img/Кіноа.png' },
+        { keywords: ['помідор', 'чері', 'черри', 'томат'], img: 'img/Помідори чері.png' },
+        { keywords: ['огірок', 'огірк', 'огурец', 'огурц'], img: 'img/Огірок.png' },
+        { keywords: ['авокадо'], img: 'img/Авокадо.png' },
+        { keywords: ['салат', 'мікс', 'листя', 'рукола', 'шпинат'], img: 'img/Салат.png' },
+        { keywords: ['оливков', 'олія', 'масло'], img: 'img/Оливкова олія.png' },
+        { keywords: ['лимон'], img: 'img/Лимонний сік.png' },
+        { keywords: ['сіль', 'перець', 'спец', 'приправ'], img: 'img/Сіль, перець, спеції.png' },
+      ];
+
+      function matchIngredientImage(nameText) {
+        const lower = String(nameText || '').toLowerCase();
+        if (!lower) return '';
+        for (const entry of INGREDIENT_IMAGE_MAP) {
+          if (entry.keywords.some((kw) => lower.includes(kw))) {
+            return entry.img;
+          }
+        }
+        return '';
+      }
+
       function resolveAsset(path) {
-        if (!path) return 'img/Фото страви.png';
+        if (!path) return '';
         const clean = String(path).trim();
         if (/^(https?:\/\/|data:|blob:)/i.test(clean)) {
           return clean;
@@ -277,13 +305,13 @@
           recipe.short_description ??
           '';
 
-        const imageSrc = resolveAsset(
-          recipe.photo ??
-            recipe.image ??
-            recipe.image_url ??
-            recipe.photo_url ??
-            'img/Фото страви.png'
-        );
+        const imageSrc =
+          resolveAsset(
+            recipe.photo ??
+              recipe.image ??
+              recipe.image_url ??
+              recipe.photo_url
+          ) || 'img/Боул із куркою та кіноа.png';
 
         document.title = `${title} — DiaShef`;
 
@@ -291,6 +319,9 @@
         if (mainImg) {
           mainImg.src = imageSrc;
           mainImg.alt = title;
+          mainImg.style.width = '900px';
+          mainImg.style.height = '650px';
+          mainImg.style.objectFit = 'cover';
         }
 
         const h1 = document.querySelector('.recipe1htmlcontent h1');
@@ -299,7 +330,6 @@
         const descP = document.querySelector('.recipe1htmlp');
         if (descP) descP.textContent = description;
 
-        // Іконки: prep_time, difficulty, servings
         const iconBlocks = document.querySelectorAll('.recipe1htmlicons > div');
         const prepTimeVal = recipe.prep_time ?? recipe.cooking_time ?? recipe.time;
         if (iconBlocks[0]?.querySelector('p') && prepTimeVal !== undefined && prepTimeVal !== null && prepTimeVal !== '') {
@@ -325,7 +355,6 @@
           }
         }
 
-        // БЖВ та ккал: calories, carbs, proteins, fats
         const infoBlocks = document.querySelectorAll('.recipe1htmldishinfo > div');
         const kcalVal = recipe.calories;
         if (infoBlocks[0]?.querySelector('.recipe1htmldishinfop1') && kcalVal !== undefined && kcalVal !== null && kcalVal !== '') {
@@ -353,7 +382,6 @@
             : `${fatsVal}г`;
         }
 
-        // Розводимо інгредієнти (ліворуч) та кроки приготування (праворуч) по різних сторонах
         const twoCols = document.querySelector('.recipe1htmldiv2');
         if (twoCols) {
           twoCols.style.display = 'flex';
@@ -367,13 +395,11 @@
         if (leftCol) leftCol.style.flex = '1 1 0';
         if (rightCol) rightCol.style.flex = '1 1 0';
 
-        // Прибираємо блок "Поради" для всіх рецептів, окрім id = 1
         const recBlock = leftCol?.querySelector('.recipe1htmldiv2leftrec');
         if (!isDefaultFirstRecipe && recBlock) {
           recBlock.remove();
         }
 
-        // Інгредієнти: кожен інгредієнт окремим рядком з відступом 30px
         const ingredientsList = parseListField(recipe.ingredients, { splitByComma: true });
         if (leftCol && ingredientsList && ingredientsList.length > 0) {
           leftCol
@@ -391,10 +417,9 @@
               typeof ing === 'object' && ing !== null
                 ? (ing.amount || ing.quantity || ing.weight || '')
                 : '';
-            const ingImg = resolveAsset(
-              (typeof ing === 'object' && ing !== null && (ing.photo || ing.image || ing.img)) ||
-                'img/Фото страви.png'
-            );
+            const explicitImg =
+              typeof ing === 'object' && ing !== null ? resolveAsset(ing.photo || ing.image || ing.img) : '';
+            const ingImg = explicitImg || matchIngredientImage(ingName);
 
             const row = document.createElement('div');
             row.className = 'recipe1htmldiv2leftingridients';
@@ -402,7 +427,7 @@
             row.style.alignItems = 'center';
             row.style.marginBottom = idx < ingredientsList.length - 1 ? '30px' : '0';
             row.innerHTML = `
-              <img src="${ingImg}" alt="" />
+              ${ingImg ? `<img src="${ingImg}" alt="" />` : ''}
               <p>${ingName}</p>
               <p class="recipe1htmldiv2leftingridientsp2">${ingAmount}</p>
             `;
@@ -418,7 +443,6 @@
           });
         }
 
-        // Кроки приготування: біля цифри "Крок N" (1..10), знизу текст кроку, відступ між кроками 70px
         const stepsList = parseListField(recipe.steps, { splitByComma: true });
         const stepsContainer = document.querySelector('.recipe1htmldiv2righttext');
         if (stepsContainer && stepsList && stepsList.length > 0) {
@@ -427,7 +451,7 @@
           const limitedSteps = stepsList.slice(0, 10);
 
           limitedSteps.forEach((step, idx) => {
-            const stepNum = idx + 1; // 1..10
+            const stepNum = idx + 1;
             const stepText =
               typeof step === 'string'
                 ? step
