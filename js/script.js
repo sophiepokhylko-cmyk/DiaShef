@@ -6,10 +6,12 @@ const ASSET_PREFIX = isInSubfolder ? '../' : '';
 const emptyHeart = `${ASSET_PREFIX}img/уподобане 1.png`;
 const filledHeart = `${ASSET_PREFIX}img/уподобане заповнене.png`;
 const STORAGE_KEY = 'diaShefFavorites';
+const FAVORITES_META_KEY = 'diaShefFavoritesMeta';
 const RECIPES_CACHE_KEY = 'diaShefRecipesById';
 const ACCOUNT_SESSION_KEY = 'diaShefUserAccount';
 const USERS_DB_KEY = 'diaShefUsersDb';
 const MAX_CARD_DESC_LENGTH = 50;
+const CARDS_PER_PAGE = 6;
 
 const LIKE_SELECTOR = '.likeImg, .likepopular2, .likepopular3, [data-favorite-btn]';
 const rememberBtn = document.getElementById('remember-btn');
@@ -26,20 +28,6 @@ function readAccountSession() {
   }
 }
 
-function writeAccountSession(account) {
-  if (!account || typeof account !== 'object') {
-    localStorage.removeItem(ACCOUNT_SESSION_KEY);
-    localStorage.removeItem('userId');
-    localStorage.removeItem('user_id');
-    return;
-  }
-  localStorage.setItem(ACCOUNT_SESSION_KEY, JSON.stringify(account));
-  if (account.id) {
-    localStorage.setItem('userId', String(account.id));
-    localStorage.setItem('user_id', String(account.id));
-  }
-}
-
 function readUsersDb() {
   try {
     const parsed = JSON.parse(localStorage.getItem(USERS_DB_KEY) || '[]');
@@ -49,13 +37,60 @@ function readUsersDb() {
   }
 }
 
+function isUserRegisteredOrLoggedIn() {
+  try {
+    const session = readAccountSession();
+    if (session && (session.email || session.id)) return true;
+
+    const usersDb = readUsersDb();
+    if (Array.isArray(usersDb) && usersDb.some((u) => u && u.email)) return true;
+
+    const userId = localStorage.getItem('userId') || localStorage.getItem('user_id');
+    return Boolean(userId && userId !== 'demo-user');
+  } catch (_) {
+    return false;
+  }
+}
+
+function getAccountPagePath() {
+  return isUserRegisteredOrLoggedIn()
+    ? `${ASSET_PREFIX}account.html`
+    : `${ASSET_PREFIX}SignLog.html`;
+}
+
+function syncHeaderLoginLinks() {
+  const target = getAccountPagePath();
+  document.querySelectorAll('.top a.login, a.login').forEach((link) => {
+    link.href = target;
+  });
+}
+
+function writeAccountSession(account) {
+  if (!account || typeof account !== 'object') {
+    localStorage.removeItem(ACCOUNT_SESSION_KEY);
+    localStorage.removeItem('userId');
+    localStorage.removeItem('user_id');
+    syncHeaderLoginLinks();
+    return;
+  }
+  localStorage.setItem(ACCOUNT_SESSION_KEY, JSON.stringify(account));
+  if (account.id) {
+    localStorage.setItem('userId', String(account.id));
+    localStorage.setItem('user_id', String(account.id));
+  }
+  syncHeaderLoginLinks();
+}
+
 function saveUserToDb(user) {
   if (!user || !user.email) return user;
   const emailLower = String(user.email).trim().toLowerCase();
   const db = readUsersDb();
   const existingIdx = db.findIndex((u) => String(u.email).trim().toLowerCase() === emailLower);
   const normalizedUser = {
-    id: String(user.id || `user-${btoa(unescape(encodeURIComponent(emailLower))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || Date.now()}`),
+    id: String(
+      user.id ||
+        `user-${btoa(unescape(encodeURIComponent(emailLower))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || Date.now()}`
+    ),
     email: String(user.email).trim(),
     password: String(user.password ?? ''),
     remember: Boolean(user.remember),
@@ -76,7 +111,44 @@ window.DiaShefAuth = {
   writeAccountSession,
   readUsersDb,
   saveUserToDb,
+  syncHeaderLoginLinks,
 };
+
+function readFavoritesTimestamps() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(FAVORITES_META_KEY) || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function writeFavoritesTimestamps(mapObj) {
+  localStorage.setItem(FAVORITES_META_KEY, JSON.stringify(mapObj || {}));
+}
+
+function recordFavoriteAddedTimestamp(recipeId) {
+  const id = String(recipeId ?? '').trim();
+  if (!id) return;
+  const mapObj = readFavoritesTimestamps();
+  const maxSeq = Object.values(mapObj).reduce((max, item) => {
+    const seq = typeof item === 'object' && item !== null ? Number(item.seq ?? 0) : Number(item ?? 0);
+    return Number.isFinite(seq) && seq > max ? seq : max;
+  }, 0);
+  mapObj[id] = {
+    addedAt: Date.now(),
+    seq: maxSeq + 1,
+  };
+  writeFavoritesTimestamps(mapObj);
+}
+
+function removeFavoriteAddedTimestamp(recipeId) {
+  const id = String(recipeId ?? '').trim();
+  if (!id) return;
+  const mapObj = readFavoritesTimestamps();
+  delete mapObj[id];
+  writeFavoritesTimestamps(mapObj);
+}
 
 function limitCardDescription(text, maxLen = MAX_CARD_DESC_LENGTH) {
   const clean = String(text ?? '').trim();
@@ -664,7 +736,88 @@ async function hydrateFavoritesPage(prefetchedMap = null) {
   }
 }
 
+function checkMatchingFilterBoxes(containerSelector, targetValues) {
+  const container = document.querySelector(containerSelector);
+  if (!container || !targetValues.length) return false;
+  const targets = targetValues.map(normalizeStr);
+  let matchedAny = false;
+
+  container.querySelectorAll('.categoriesfoodcontainer').forEach((row) => {
+    const label = normalizeStr(row.querySelector('p')?.textContent || '');
+    const cb = row.querySelector('.native-checkbox');
+    if (cb && targets.some((t) => label === t || label.includes(t) || t.includes(label))) {
+      cb.checked = true;
+      matchedAny = true;
+    }
+  });
+
+  return matchedAny;
+}
+
+function applyUrlFiltersToRecipesPage() {
+  const params = new URLSearchParams(window.location.search);
+  const mealParam = (params.get('meal') || params.get('meal_type') || '').trim();
+  const categoryParam = (params.get('category') || '').trim();
+  const searchParam = (params.get('search') || params.get('q') || '').trim();
+
+  let applied = false;
+
+  if (searchParam) {
+    document.querySelectorAll('input[type="search"]').forEach((input) => {
+      input.value = searchParam;
+    });
+    applied = true;
+  }
+
+  if (mealParam) {
+    const matchedMeal = checkMatchingFilterBoxes('.categoriesfood2', [mealParam]);
+    const matchedCat = !matchedMeal ? checkMatchingFilterBoxes('.categoriesfood1', [mealParam]) : false;
+    if (matchedMeal || matchedCat) applied = true;
+  }
+
+  if (categoryParam) {
+    const matchedCat = checkMatchingFilterBoxes('.categoriesfood1', [categoryParam]);
+    const matchedMeal = !matchedCat ? checkMatchingFilterBoxes('.categoriesfood2', [categoryParam]) : false;
+    if (matchedCat || matchedMeal) applied = true;
+  }
+
+  return applied;
+}
+
 document.addEventListener('click', async function (event) {
+  const loginLink = event.target.closest('.top a.login, a.login');
+  if (loginLink && isUserRegisteredOrLoggedIn()) {
+    event.preventDefault();
+    window.location.href = getAccountPagePath();
+    return;
+  }
+
+  const categoryCardLink = event.target.closest('.categories-container a.category-card');
+  if (categoryCardLink) {
+    const meal = categoryCardLink.dataset.filterMeal || '';
+    const category = categoryCardLink.dataset.filterCategory || '';
+    const altText = (categoryCardLink.querySelector('img')?.alt || '').trim();
+
+    const params = new URLSearchParams();
+    if (meal) {
+      params.set('meal', meal);
+    } else if (category) {
+      params.set('category', category);
+    } else if (altText) {
+      if (/десерт/i.test(altText)) {
+        params.set('category', altText);
+      } else {
+        params.set('meal', altText);
+      }
+    }
+
+    if ([...params.keys()].length > 0) {
+      event.preventDefault();
+      window.location.href = `${ASSET_PREFIX}recipes.html?${params.toString()}`;
+      return;
+    }
+  }
+
   const heartEl = event.target.closest(LIKE_SELECTOR);
   if (heartEl) {
     event.preventDefault();
@@ -678,8 +831,10 @@ document.addEventListener('click', async function (event) {
 
     if (alreadyLiked) {
       saveFavorites(favorites.filter((id) => id !== recipeId));
+      removeFavoriteAddedTimestamp(recipeId);
     } else {
       saveFavorites([...favorites, recipeId]);
+      recordFavoriteAddedTimestamp(recipeId);
     }
 
     updateAllHeartsForRecipe(recipeId, nextLiked);
@@ -731,7 +886,50 @@ function getSearchQueryFromUrl() {
   return (params.get('search') ?? params.get('q') ?? '').trim();
 }
 
+window.addEventListener('scroll', function () {
+  const header = document.querySelector('.top');
+  if (!header) return;
+  if (window.scrollY > 100) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+window.addEventListener('storage', syncHeaderLoginLinks);
+
 document.addEventListener('DOMContentLoaded', function () {
+  syncHeaderLoginLinks();
+
+  const goToCategoriesBtn = document.querySelector('.btn.btn-1');
+  if (goToCategoriesBtn) {
+    goToCategoriesBtn.addEventListener('click', function () {
+      const targetElement = document.querySelector('header.categories');
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  const footerCategoriesBtn = document.querySelector('.categoriesbuttonmain');
+  if (footerCategoriesBtn) {
+    footerCategoriesBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetElement = document.querySelector('header.categories');
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  const popularFooterBtn = document.querySelector('.popularindexhtml');
+  if (popularFooterBtn) {
+    popularFooterBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollBy({ top: -300, left: 0, behavior: 'smooth' });
+    });
+  }
+
   const container = document.querySelector('.likehtmldivdishes');
   if (container && container.firstElementChild) {
     favoriteCardTemplate = container.firstElementChild.cloneNode(true);
@@ -800,8 +998,6 @@ document.addEventListener('DOMContentLoaded', function () {
       if (changeBox) changeBox.style.display = 'none';
     });
   }
-
-  const PER_PAGE = 6;
 
   const dishesContainer = document.querySelector('.recipesmaindishes');
   const paginationBox = document.querySelector('.recipesmaindishesbutton');
@@ -933,11 +1129,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const filters = getActiveFilters();
     return allRecipes.filter((recipe) => {
       if (!matchesSearch(recipe, filters.search)) return false;
-      if (filters.categories.length > 0 && !filters.categories.includes(normalizeStr(recipe.category))) {
-        return false;
+      if (filters.categories.length > 0) {
+        const recCat = normalizeStr(recipe.category);
+        const recMeal = normalizeStr(recipe.meal_type);
+        if (!filters.categories.includes(recCat) && !filters.categories.includes(recMeal)) {
+          return false;
+        }
       }
-      if (filters.mealTypes.length > 0 && !filters.mealTypes.includes(normalizeStr(recipe.meal_type))) {
-        return false;
+      if (filters.mealTypes.length > 0) {
+        const recMeal = normalizeStr(recipe.meal_type);
+        const recCat = normalizeStr(recipe.category);
+        if (!filters.mealTypes.includes(recMeal) && !filters.mealTypes.includes(recCat)) {
+          return false;
+        }
       }
       if (!matchesCookTime(recipe, filters.cookTimes)) return false;
       if (!matchesCalories(recipe, filters.caloriesRanges)) return false;
@@ -1035,7 +1239,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ? `${ASSET_PREFIX}img/Боул із куркою та кіноа.png`
         : resolveAssetPath(recipe.image);
       photo.alt = recipe.title || '';
-      photo.loading = globalIndex < PER_PAGE ? 'eager' : 'lazy';
+      photo.loading = globalIndex < CARDS_PER_PAGE ? 'eager' : 'lazy';
       photo.decoding = 'async';
     }
 
@@ -1080,18 +1284,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function renderPage(page) {
     const filteredList = getFilteredRecipes();
-    const totalPages = Math.max(1, Math.ceil(filteredList.length / PER_PAGE));
+    const totalPages = Math.max(1, Math.ceil(filteredList.length / CARDS_PER_PAGE));
     currentPage = Math.min(Math.max(1, page), totalPages);
 
-    const startIdx = (currentPage - 1) * PER_PAGE;
-    const pageItems = filteredList.slice(startIdx, startIdx + PER_PAGE);
+    const startIdx = (currentPage - 1) * CARDS_PER_PAGE;
+    const pageItems = filteredList.slice(startIdx, startIdx + CARDS_PER_PAGE);
 
     const frag = document.createDocumentFragment();
 
     if (pageItems.length === 0) {
       const emptyMsg = document.createElement('p');
       emptyMsg.className = 'no-recipes-found';
-      emptyMsg.textContent = 'За вашим запитом рецептів не знайдено.';
+      emptyMsg.textContent = '';
       frag.appendChild(emptyMsg);
     } else {
       pageItems.forEach((recipe, idx) => {
@@ -1116,7 +1320,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     if (paginationBox.style) {
-      paginationBox.style.display = filteredList.length > PER_PAGE ? '' : 'none';
+      paginationBox.style.display = filteredList.length > CARDS_PER_PAGE ? '' : 'none';
     }
 
     refreshAllHeartsState();
@@ -1172,58 +1376,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   btnNext?.addEventListener('click', () => {
     const filteredList = getFilteredRecipes();
-    const totalPages = Math.max(1, Math.ceil(filteredList.length / PER_PAGE));
+    const totalPages = Math.max(1, Math.ceil(filteredList.length / CARDS_PER_PAGE));
     if (currentPage < totalPages) renderPage(currentPage + 1);
   });
 
+  applyUrlFiltersToRecipesPage();
   loadAllRecipes();
 });
-function isUserRegisteredOrLoggedIn() {
-  try {
-    const session = JSON.parse(localStorage.getItem('diaShefUserAccount') || 'null');
-    if (session && (session.email || session.id)) return true;
-
-    const usersDb = JSON.parse(localStorage.getItem('diaShefUsersDb') || '[]');
-    if (Array.isArray(usersDb) && usersDb.some((u) => u && u.email)) return true;
-
-    const userId = localStorage.getItem('userId') || localStorage.getItem('user_id');
-    return Boolean(userId && userId !== 'demo-user');
-  } catch (_) {
-    return false;
-  }
-}
-
-function getAccountPagePath() {
-  const inSub =
-    typeof ASSET_PREFIX === 'string'
-      ? ASSET_PREFIX
-      : /\/(index|recipes|SignLog)\/[^/]+\.html$/i.test(window.location.pathname)
-      ? '../'
-      : '';
-  return isUserRegisteredOrLoggedIn()
-    ? `${inSub}account.html`
-    : `${inSub}SignLog.html`;
-}
-
-function applyLoginRedirectLinks() {
-  const target = getAccountPagePath();
-  document.querySelectorAll('.top a.login, a.login').forEach((link) => {
-    link.href = target;
-  });
-}
-
-document.addEventListener('DOMContentLoaded', applyLoginRedirectLinks);
-window.addEventListener('storage', applyLoginRedirectLinks);
-
-document.addEventListener(
-  'click',
-  (e) => {
-    const loginLink = e.target.closest('.top a.login, a.login');
-    if (!loginLink) return;
-    if (isUserRegisteredOrLoggedIn()) {
-      e.preventDefault();
-      window.location.href = getAccountPagePath();
-    }
-  },
-  true
-);

@@ -16,203 +16,152 @@
 </head>
 
 <body>
-  
-    <header class="top">
-      <div class="logo">
-        <img src="img/діашеф лого.png" alt="">
+
+  <header class="top">
+    <div class="logo">
+      <img src="img/діашеф лого.png" alt="">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Головна</a></li>
+      <li><a href="index/aboutus.html">Про нас</a></li>
+      <li><a href="recipes.html">Рецепти</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-box">
+        <img src="img/лупа.png" alt="">
+        <input type="search" placeholder="Пошук рецептів">
       </div>
-      <ul class="nav-links">
-        <li><a href="#">Головна</a></li>
-        <li><a href="index/aboutus.html">Про нас</a></li>
-        <li><a href="recipes.html">Рецепти</a></li>
-      </ul>
-          <div class="nav-actions">
-              <div class="search-box">
-                  <img src="img/лупа.png" alt="">
-                  <input type="search" placeholder="Пошук рецептів">
-              </div>
-              <div class="icon-group">
-                <a href="SignLog.html" class="login">
-                  <img src="img/вхід 1.png" alt="">
-                </a>
-                <a href="like.html" class="like">
-                  <img src="img/уподобане  шапка.png" alt="">
-                </a>
-              </div>
-          </div>
-    </header>
-
-    <header class="title">
-      <div class="title-element">
-        <div class="curled-text">
-          <img src="img/Смачно, корисно для людей з діабетом.png" alt="">
-        </div>
-        <div class="text">
-          <h1 class="text-0">Життя смачніше</h1>
-          <h1 class="text-1">з DiaShef</h1>
-          <p class="main">Збалансовані страви які допомагають контролювати рівень цукру в крові зберігаючи смаки задоволення від їжі</p>
-        </div>
-        <div class="main-btn">
-          <button class="btn btn-1">Перейти до страв</button>
-          <a href="index/aboutus.html" class="btn btn-2">Про DiaShef</a>
-        </div>
+      <div class="icon-group">
+        <a href="SignLog.html" class="login">
+          <img src="img/вхід 1.png" alt="">
+        </a>
+        <a href="like.html" class="like">
+          <img src="img/уподобане  шапка.png" alt="">
+        </a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <header class="categories">
-      <h1 class="categoriestext">Обери свій прийом їжі</h1>
-      
-      <div class="categories-container">
-        <div class="categories-row top-row">
-          <a href="recipes.html" class="category-card">
-            <img src="img/сніданок.png" alt="Сніданок">
-          </a>
-          <a href="recipes.html" class="category-card">
-            <img src="img/обід.png" alt="Обід">
-          </a>
-          <a href="recipes.html" class="category-card">
-            <img src="img/вечеря.png" alt="Вечеря">
-          </a>
-        </div>
-
-        <div class="categories-row bottom-row">
-          <a href="recipes.html" class="category-card">
-            <img src="img/перекус.png" alt="Перекус">
-          </a>
-          <a href="recipes.html" class="category-card">
-            <img src="img/десерти.png" alt="Десерти">
-          </a>
-        </div>
+  <header class="title">
+    <div class="title-element">
+      <div class="curled-text">
+        <img src="img/Смачно, корисно для людей з діабетом.png" alt="">
       </div>
-    </header>
-
-<h1 class="lowtext">Популярні рецепти</h1>
-
-<header class="low">
-  <div class="lowpopular">
-
-    <div class="recipe-card" data-recipe-id="1">
-      <img src="img/популярне1.png" alt="">
-      <button class="likepopular">
-        <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="1" alt="Вподобати" />
-      </button>
+      <div class="text">
+        <h1 class="text-0">Життя смачніше</h1>
+        <h1 class="text-1">з DiaShef</h1>
+        <p class="main">Збалансовані страви які допомагають контролювати рівень цукру в крові зберігаючи смаки задоволення від їжі</p>
+      </div>
+      <div class="main-btn">
+        <button type="button" class="btn btn-1">Перейти до страв</button>
+        <a href="index/aboutus.html" class="btn btn-2">Про DiaShef</a>
+      </div>
     </div>
+  </header>
 
-    <div class="recipe-card" data-recipe-id="2">
-      <img src="img/популярне1.png" alt="">
-      <button class="likepopular">
-        <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="2" alt="Вподобати" />
-      </button>
+  <header class="categories">
+    <h1 class="categoriestext">Обери свій прийом їжі</h1>
+
+    <div class="categories-container">
+      <div class="categories-row top-row">
+        <a href="recipes.html?meal=%D0%A1%D0%BD%D1%96%D0%B4%D0%B0%D0%BD%D0%BE%D0%BA" data-filter-meal="Сніданок" class="category-card">
+          <img src="img/сніданок.png" alt="Сніданок">
+        </a>
+        <a href="recipes.html?meal=%D0%9E%D0%B1%D1%96%D0%B4" data-filter-meal="Обід" class="category-card">
+          <img src="img/обід.png" alt="Обід">
+        </a>
+        <a href="recipes.html?meal=%D0%92%D0%B5%D1%87%D0%B5%D1%80%D1%8F" data-filter-meal="Вечеря" class="category-card">
+          <img src="img/вечеря.png" alt="Вечеря">
+        </a>
+      </div>
+
+      <div class="categories-row bottom-row">
+        <a href="recipes.html?meal=%D0%9F%D0%B5%D1%80%D0%B5%D0%BA%D1%83%D1%81" data-filter-meal="Перекус" class="category-card">
+          <img src="img/перекус.png" alt="Перекус">
+        </a>
+        <a href="recipes.html?category=%D0%94%D0%B5%D1%81%D0%B5%D1%80%D1%82%D0%B8" data-filter-category="Десерти" class="category-card">
+          <img src="img/десерти.png" alt="Десерти">
+        </a>
+      </div>
     </div>
+  </header>
 
-    <div class="recipe-card" data-recipe-id="3">
-      <img src="img/популярне1.png" alt="">
-      <button class="likepopular">
-        <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="3" alt="Вподобати" />
-      </button>
+  <h1 class="lowtext">Популярні рецепти</h1>
+
+  <header class="low">
+    <div class="lowpopular">
+
+      <div class="recipe-card" data-recipe-id="1">
+        <img src="img/популярне1.png" alt="">
+        <button type="button" class="likepopular">
+          <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="1" alt="Вподобати" />
+        </button>
+      </div>
+
+      <div class="recipe-card" data-recipe-id="2">
+        <img src="img/популярне1.png" alt="">
+        <button type="button" class="likepopular">
+          <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="2" alt="Вподобати" />
+        </button>
+      </div>
+
+      <div class="recipe-card" data-recipe-id="3">
+        <img src="img/популярне1.png" alt="">
+        <button type="button" class="likepopular">
+          <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="3" alt="Вподобати" />
+        </button>
+      </div>
+
+      <div class="recipe-card" data-recipe-id="4">
+        <img src="img/популярне1.png" alt="">
+        <button type="button" class="likepopular">
+          <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="4" alt="Вподобати" />
+        </button>
+      </div>
+
     </div>
+  </header>
 
-    <div class="recipe-card" data-recipe-id="4">
-      <img src="img/популярне1.png" alt="">
-      <button class="likepopular">
-        <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="4" alt="Вподобати" />
-      </button>
-    </div>
-
-  </div>
-</header>
-
-
-<footer class="footer">
+  <footer class="footer">
     <img src="img/діашеф лого підвал.png" alt="шеф" class="footer-logo">
-  
 
-  <nav class="footer-nav">
-    <div class="footer-column">
-      <h3>Рецепти</h3>
-      <ul>
-        <li><a href="recipes.html">Усі рецепти</a></li>
-        <li><button class="popularindexhtml">Популярні</button></li>
-        <li><button class="categoriesbuttonmain">Категорії</button></li>
-      </ul>
+    <nav class="footer-nav">
+      <div class="footer-column">
+        <h3>Рецепти</h3>
+        <ul>
+          <li><a href="recipes.html">Усі рецепти</a></li>
+          <li><button type="button" class="popularindexhtml">Популярні</button></li>
+          <li><button type="button" class="categoriesbuttonmain">Категорії</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Головна</h3>
+        <ul>
+          <li><a href="#">Головна сторінка</a></li>
+          <li><a href="index/aboutus.html">Про нас</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Корисне для вас</h3>
+        <ul>
+          <li><a href="tips.html">Поради</a></li>
+          <li><a href="eatingwithdiabetes.html">Харчування</a></li>
+          <li><a href="Diabet.html">Для діабетиків</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="footer-bottom">
+      Смачно їжа — це турбота про себе ♡
+      <br>
+      © 2026 DiaShef. Усі права захищені.
     </div>
+  </footer>
 
-    <div class="footer-column">
-      <h3>Головна</h3>
-      <ul>
-        <li><a href="#">Головна сторінка</a></li>
-        <li><a href="index/aboutus.html">Про нас</a></li>
-        <li><a href="contact.html">Контакти</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-column">
-      <h3>Корисне для вас</h3>
-      <ul>
-        <li><a href="tips.html">Поради</a></li>
-        <li><a href="eatingwithdiabetes.html">Харчування</a></li>
-        <li><a href="Diabet.html">Для діабетиків</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <div class="footer-bottom">
-    Смачно їжа — це турбота про себе ♡
-    <br>
-    © 2026 DiaShef. Усі права захищені.
-  </div>
-</footer>
-
-<script>
-  window.addEventListener('scroll', function() {
-    const header = document.querySelector('.top');
-    if (window.scrollY > 100) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-});
-const targetBtn = document.querySelector('.btn.btn-1');
-if (targetBtn) {
-    targetBtn.addEventListener('click', function(e) {
-        const targetElement = document.querySelector('header.categories'); 
-        if (targetElement) {
-            targetElement.scrollIntoView({
-                behavior: 'smooth', 
-                block: 'start'      
-            });
-        }
-    });
-}
-document.addEventListener('click', function(e) {
-    const popularBtn = e.target.closest('.popularindexhtml');
-    if (popularBtn) {
-        e.preventDefault();
-        window.scrollBy({
-            top: -300, 
-            left: 0,
-            behavior: 'smooth' 
-        });
-    }
-});
-const targetBtn2 = document.querySelector('.categoriesbuttonmain');
-
-if (targetBtn2) {
-    targetBtn2.addEventListener('click', function(e) {
-        const targetElement = document.querySelector('header.categories'); 
-        if (targetElement) {
-            targetElement.scrollIntoView({
-                behavior: 'smooth', 
-                block: 'start'      
-            });
-        }
-    });
-}
-
-</script>
-
-<script src="js/script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 
 </html>
-
