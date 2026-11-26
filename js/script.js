@@ -1,130 +1,738 @@
-const likeImages = document.querySelectorAll('.likeImg');
-likeImages.forEach(img => {
-    img.addEventListener('click', () => {
+const API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
 
-        const recipeCard = img.closest('.recipe-card');
+const isInSubfolder = /\/(index|recipes|SignLog)\/[^/]+\.html$/i.test(window.location.pathname);
+const ASSET_PREFIX = isInSubfolder ? '../' : '';
 
-        const recipeId = recipeCard.dataset.recipeId;
+const emptyHeart = `${ASSET_PREFIX}img/уподобане 1.png`;
+const filledHeart = `${ASSET_PREFIX}img/уподобане заповнене.png`;
+const STORAGE_KEY = 'diaShefFavorites';
+const RECIPES_CACHE_KEY = 'diaShefRecipesById';
 
-        console.log('ID рецепту:', recipeId);
-
-    });
-});
-
-
-const emptyHeart = 'img/уподобане 1.png'; 
-const filledHeart = 'img/уподобане заповнене.png'; 
-likeImages.forEach(img => {
-    let isLiked = false;
-    img.addEventListener('click', (event) => {
-        event.preventDefault(); 
-        isLiked = !isLiked;
-        if (isLiked) {
-            img.src = filledHeart;
-        } else {
-            img.src = emptyHeart;
-        }
-    });
-});
-
+const LIKE_SELECTOR = '.likeImg, .likepopular2, .likepopular3, [data-favorite-btn]';
 const rememberBtn = document.getElementById('remember-btn');
+const checkboxImg = document.getElementById('checkbox-img');
 
+let favorites = (JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).map(String);
+let favoriteCardTemplate = null;
 
-if (rememberBtn && checkboxImg) {
-    rememberBtn.addEventListener('click', function () {
-        if (checkboxImg.src.includes('Прапорець 2.png')) {
-            checkboxImg.src = '../img/Прапорець.png';
-        } else {
-            checkboxImg.src = '../img/Прапорець 2.png';
-        }
-    });
+function getCurrentUserId() {
+  return localStorage.getItem('userId') || localStorage.getItem('user_id') || 'demo-user';
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-    
-    if (removeBtn) {
-        removeBtn.addEventListener('click', function () {
-            inputs.forEach(input => input.value = '');
-            photoPreview.src = '';
+function saveFavorites(list) {
+  favorites = [...new Set(list.map(String).filter(Boolean))];
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+}
 
-            previewContainer.style.display = 'none';
-            uploadBox.style.display = 'inline-block';
-            changeBox.style.display = 'none';
-        });
+function readRecipesCache() {
+  try {
+    return JSON.parse(localStorage.getItem(RECIPES_CACHE_KEY)) || {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function saveRecipeToCache(recipeId, recipe) {
+  if (!recipeId || !recipe) return;
+  const id = String(recipeId);
+  const cache = readRecipesCache();
+  cache[id] = { ...(cache[id] || {}), ...recipe, id };
+  localStorage.setItem(RECIPES_CACHE_KEY, JSON.stringify(cache));
+}
+
+function normalizeRecipeFromDb(rawItem, fallbackId = null) {
+  if (!rawItem || typeof rawItem !== 'object') return null;
+
+  const id = String(
+    rawItem.id ?? rawItem.recipe_id ?? rawItem.recipeId ?? fallbackId ?? ''
+  ).trim();
+  if (!id) return null;
+
+  const title =
+    rawItem.title ??
+    rawItem.name ??
+    rawItem.dish_name ??
+    rawItem.recipe_title ??
+    'Боул із куркою та кіноа';
+
+  const description =
+    rawItem.description ??
+    rawItem.short_description ??
+    rawItem.text ??
+    rawItem.summary ??
+    rawItem.content ??
+    'Легка, корисна та ситна страва, яка чудово....';
+
+  const image =
+    rawItem.image ??
+    rawItem.image_url ??
+    rawItem.photo ??
+    rawItem.img ??
+    'img/Боул із куркою та кіноа.png';
+
+  const cooking_time =
+    rawItem.cooking_time ?? rawItem.time ?? rawItem.cook_time ?? '35 хв';
+
+  const calories =
+    rawItem.calories ?? rawItem.kcal ?? '420 ккал';
+
+  const bread_units =
+    rawItem.bread_units ?? rawItem.carbs ?? rawItem.xe ?? '1,5 ХО';
+
+  return {
+    ...rawItem,
+    id,
+    title: String(title),
+    description: String(description),
+    image: String(image),
+    cooking_time: String(cooking_time).includes('хв') ? String(cooking_time) : `${cooking_time} хв`,
+    calories: String(calories).includes('ккал') ? String(calories) : `${calories} ккал`,
+    bread_units:
+      String(bread_units).includes('ХО') || String(bread_units).includes('вуглеводів')
+        ? String(bread_units)
+        : `${bread_units} ХО`,
+  };
+}
+
+function getRecipeIdForHeart(el) {
+  if (!el) return null;
+
+  const directId =
+    el.dataset.recipeId ||
+    el.closest('[data-recipe-id]')?.dataset.recipeId ||
+    el.closest('.recipe-card')?.dataset.recipeId;
+
+  if (directId) return String(directId);
+
+  const urlId = new URLSearchParams(window.location.search).get('id');
+  if (urlId) return String(urlId);
+
+  return null;
+}
+
+function getHeartImage(el) {
+  if (!el) return null;
+  if (el.tagName === 'IMG') return el;
+  return el.querySelector('img') || el;
+}
+
+function updateAllHeartsForRecipe(recipeId, isLiked) {
+  const targetId = String(recipeId);
+  document.querySelectorAll(LIKE_SELECTOR).forEach((el) => {
+    const id = getRecipeIdForHeart(el);
+    if (id && id === targetId) {
+      const img = getHeartImage(el);
+      if (img && img.tagName === 'IMG') {
+        img.src = isLiked ? filledHeart : emptyHeart;
+      }
+      el.classList.toggle('is-liked', isLiked);
+    }
+  });
+}
+
+function refreshAllHeartsState() {
+  favorites = (JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).map(String);
+  document.querySelectorAll(LIKE_SELECTOR).forEach((el) => {
+    const recipeId = getRecipeIdForHeart(el);
+    if (recipeId) {
+      const isLiked = favorites.includes(recipeId);
+      const img = getHeartImage(el);
+      if (img && img.tagName === 'IMG') {
+        img.src = isLiked ? filledHeart : emptyHeart;
+      }
+      el.classList.toggle('is-liked', isLiked);
+    }
+  });
+}
+window.refreshAllHeartsState = refreshAllHeartsState;
+
+function syncFavoritesContainerState() {
+  const container = document.querySelector('.likehtmldivdishes');
+  if (!container) return;
+
+  container.classList.toggle('has-scroll', favorites.length > 4);
+
+  container.querySelectorAll('[data-recipe-id]').forEach((card) => {
+    const cardId = String(card.dataset.recipeId);
+    if (!favorites.includes(cardId)) {
+      card.remove();
+    }
+  });
+
+  if (favorites.length === 0) {
+    container.innerHTML = '<p>У вас поки немає вподобаних рецептів.</p>';
+  }
+}
+
+async function loadFavoritesFromBackend() {
+  const userId = getCurrentUserId();
+  if (!userId || userId === 'demo-user') return null;
+
+  try {
+    const res = await fetch(`${API_URL}/users/${encodeURIComponent(userId)}/favorites`);
+    if (!res.ok) return null;
+
+    const data = await res.json();
+    const rawList = Array.isArray(data) ? data : (data.favorites ?? data.items ?? []);
+    const ids = [];
+    const recipesMap = new Map();
+
+    rawList.forEach((item) => {
+      const rawId =
+        typeof item === 'object' && item !== null
+          ? (item.recipe_id ?? item.recipeId ?? item.id ?? '')
+          : item;
+      const id = String(rawId ?? '').trim();
+
+      if (id) {
+        ids.push(id);
+        if (typeof item === 'object' && item !== null) {
+          const normalized = normalizeRecipeFromDb(item, id);
+          if (normalized) {
+            recipesMap.set(id, normalized);
+            saveRecipeToCache(id, normalized);
+          }
+        }
+      }
+    });
+
+    saveFavorites(ids);
+    refreshAllHeartsState();
+    return recipesMap;
+  } catch (err) {
+    console.error('Помилка завантаження улюблених:', err);
+    return null;
+  }
+}
+
+async function openRecipeFromBackend(recipeId) {
+  if (!recipeId) return;
+
+  try {
+    const response = await fetch(`${API_URL}/recipes/${encodeURIComponent(recipeId)}`);
+    if (response.ok) {
+      const recipeData = await response.json();
+      sessionStorage.setItem(`recipe_${recipeId}`, JSON.stringify(recipeData));
+      const normalized = normalizeRecipeFromDb(recipeData, recipeId);
+      if (normalized) saveRecipeToCache(recipeId, normalized);
+    }
+  } catch (error) {
+    console.error('Помилка запиту рецепта:', error);
+  }
+
+  window.location.href = `${ASSET_PREFIX}recipe.html?id=${encodeURIComponent(recipeId)}`;
+}
+
+async function syncFavoriteWithBackend(recipeId, isFavorite) {
+  const userId = getCurrentUserId();
+  if (!recipeId || !userId || userId === 'demo-user') return;
+
+  const url = `${API_URL}/users/${encodeURIComponent(userId)}/favorites/${encodeURIComponent(recipeId)}`;
+  try {
+    const response = await fetch(url, {
+      method: isFavorite ? 'POST' : 'DELETE',
+    });
+    if (!response.ok) {
+      console.warn(`Сервер повернув статус ${response.status} для ${url}`);
+    }
+  } catch (error) {
+    console.error('Помилка синхронізації вподобань:', error);
+  }
+}
+
+async function fetchRecipeDetails(recipeId) {
+  const safeId = String(recipeId);
+
+  const cachedSession = sessionStorage.getItem(`recipe_${safeId}`);
+  if (cachedSession) {
+    try {
+      const parsed = JSON.parse(cachedSession);
+      const normalized = normalizeRecipeFromDb(parsed, safeId);
+      if (normalized) return normalized;
+    } catch (_) {}
+  }
+
+  const cachedLocal = readRecipesCache()[safeId];
+  if (cachedLocal) {
+    return normalizeRecipeFromDb(cachedLocal, safeId);
+  }
+
+  try {
+    const res = await fetch(`${API_URL}/recipes/${encodeURIComponent(safeId)}`);
+    if (res.ok) {
+      const recipe = await res.json();
+      sessionStorage.setItem(`recipe_${safeId}`, JSON.stringify(recipe));
+      const normalized = normalizeRecipeFromDb(recipe, safeId);
+      if (normalized) {
+        saveRecipeToCache(safeId, normalized);
+        return normalized;
+      }
+    }
+  } catch (err) {
+    console.error(`Помилка завантаження рецепта ${safeId}:`, err);
+  }
+  return null;
+}
+
+function fillFavoriteCard(card, recipeId, recipe) {
+  const safeId = String(recipeId);
+  const data = recipe || readRecipesCache()[safeId] || {};
+
+  card.style.display = '';
+  card.id = `favorite-card-${safeId}`;
+  card.dataset.recipeId = safeId;
+
+  const btn = card.querySelector('.likepopular3');
+  if (btn) {
+    btn.id = `favorite-recipe-${safeId}`;
+    btn.dataset.recipeId = safeId;
+  }
+
+  const imgEl = card.querySelector('.likeImg');
+  if (imgEl) {
+    imgEl.dataset.recipeId = safeId;
+    imgEl.src = filledHeart;
+  }
+
+  const linkEl = card.querySelector('a[href]');
+  if (linkEl) {
+    linkEl.href = `${ASSET_PREFIX}recipe.html?id=${encodeURIComponent(safeId)}`;
+  }
+
+  const titleEl =
+    card.querySelector('.likehtmldivdish1text') ||
+    card.querySelector('.likehtmldivdishtitle') ||
+    card.querySelector('h1, h2, h3');
+
+  const descEl =
+    card.querySelector('.likehtmldivdish1desc') ||
+    card.querySelector('.likehtmldivdishdesc') ||
+    card.querySelector('.recipesmaindishestext') ||
+    card.querySelector('.recipe-description') ||
+    Array.from(card.querySelectorAll('p')).find(
+      (p) => !p.closest('.likehtmldivdishinfo') && !p.closest('.likehtmldivdishinfo2')
+    );
+
+  const dishImg =
+    card.querySelector('.likehtmldivdishimg1') ||
+    card.querySelector('.photodish') ||
+    card.querySelector('img:not(.likeImg)');
+
+  const infoPs = card.querySelectorAll('.likehtmldivdishinfo p');
+  const info2Ps = card.querySelectorAll('.likehtmldivdishinfo2 p');
+
+  const titleText = data.title || data.name || 'Боул із куркою та кіноа';
+  const descriptionText =
+    data.description ??
+    data.short_description ??
+    data.text ??
+    data.summary ??
+    'Легка, корисна та ситна страва, яка чудово....';
+  const imageSrc = data.image || data.image_url || data.photo || 'img/Боул із куркою та кіноа.png';
+
+  if (titleEl) {
+    titleEl.textContent = titleText;
+  }
+  if (descEl) {
+    descEl.textContent = descriptionText;
+  }
+  if (dishImg) {
+    dishImg.src = imageSrc;
+    dishImg.alt = titleText;
+  }
+
+  if (infoPs[0] && (data.category || data.meal_type)) {
+    infoPs[0].textContent = data.category || data.meal_type;
+  }
+  if (infoPs[1]) {
+    infoPs[1].textContent = data.cooking_time || data.time || '35 хв';
+  }
+  if (info2Ps[0]) {
+    const kcal = data.calories || data.kcal || '420';
+    info2Ps[0].textContent = String(kcal).includes('ккал') ? String(kcal) : `${kcal} ккал`;
+  }
+  if (info2Ps[1]) {
+    if (data.carbs) {
+      info2Ps[1].textContent = `${data.carbs}г вуглеводів`;
+    } else {
+      const bu = data.bread_units || '1,5';
+      info2Ps[1].textContent = String(bu).includes('ХО') ? String(bu) : `${bu} ХО`;
+    }
+  }
+}
+
+async function hydrateFavoritesPage(prefetchedMap = null) {
+  const container = document.querySelector('.likehtmldivdishes');
+  if (!container) return;
+
+  if (!favoriteCardTemplate && container.firstElementChild) {
+    favoriteCardTemplate = container.firstElementChild.cloneNode(true);
+  }
+  if (!favoriteCardTemplate) return;
+
+  container.classList.toggle('has-scroll', favorites.length > 4);
+
+  if (favorites.length === 0) {
+    container.innerHTML = '<p>У вас поки немає вподобаних рецептів.</p>';
+    return;
+  }
+
+  const localCache = readRecipesCache();
+  const recipesMap = prefetchedMap || new Map();
+
+  favorites.forEach((id) => {
+    if (!recipesMap.has(id) && localCache[id]) {
+      recipesMap.set(id, normalizeRecipeFromDb(localCache[id], id));
+    }
+  });
+
+  await Promise.all(
+    favorites.map(async (id) => {
+      if (!recipesMap.has(id)) {
+        const details = await fetchRecipeDetails(id);
+        if (details) recipesMap.set(id, details);
+      }
+    })
+  );
+
+  container.innerHTML = '';
+  favorites.forEach((recipeId) => {
+    const card = favoriteCardTemplate.cloneNode(true);
+    fillFavoriteCard(card, recipeId, recipesMap.get(recipeId));
+    container.appendChild(card);
+  });
+
+  refreshAllHeartsState();
+}
+
+// Єдиний делегований обробник кліків по сердечках та картках
+document.addEventListener('click', async function (event) {
+  const heartEl = event.target.closest(LIKE_SELECTOR);
+  if (heartEl) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const recipeId = getRecipeIdForHeart(heartEl);
+    if (!recipeId) return;
+
+    const alreadyLiked = favorites.includes(recipeId);
+    const nextLiked = !alreadyLiked;
+
+    if (alreadyLiked) {
+      saveFavorites(favorites.filter((id) => id !== recipeId));
+    } else {
+      saveFavorites([...favorites, recipeId]);
     }
 
+    updateAllHeartsForRecipe(recipeId, nextLiked);
+    syncFavoritesContainerState();
+
+    await syncFavoriteWithBackend(recipeId, nextLiked);
+    return;
+  }
+
+  const card = event.target.closest('.recipe-card, .likehtmldivdishes > div[data-recipe-id]');
+  if (card) {
+    if (
+      event.target.closest('.likepopular') ||
+      event.target.closest('.likeImg') ||
+      event.target.closest('.likepopular2') ||
+      event.target.closest('.likepopular3') ||
+      event.target.closest('[data-favorite-btn]')
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    const recipeId = card.dataset.recipeId;
+    await openRecipeFromBackend(recipeId);
+  }
 });
-    const inputs = document.querySelectorAll('.photo-input');
-    const uploadBox = document.getElementById('upload-box');
-    const recipeCards = document.querySelectorAll(".recipe-card");
 
-recipeCards.forEach(card => {
-    const recipeCards = document.querySelectorAll(".recipe-card");
+if (rememberBtn && checkboxImg) {
+  rememberBtn.addEventListener('click', function () {
+    if (checkboxImg.src.includes('Прапорець 2.png')) {
+      checkboxImg.src = `${ASSET_PREFIX}img/Прапорець.png`;
+    } else {
+      checkboxImg.src = `${ASSET_PREFIX}img/Прапорець 2.png`;
+    }
+  });
+}
 
-console.log("Карток знайдено:", recipeCards.length);
+document.addEventListener('DOMContentLoaded', async function () {
+  const container = document.querySelector('.likehtmldivdishes');
+  if (container && container.firstElementChild) {
+    favoriteCardTemplate = container.firstElementChild.cloneNode(true);
+  }
 
+  refreshAllHeartsState();
+  await hydrateFavoritesPage();
 
+  const backendMap = await loadFavoritesFromBackend();
+  if (backendMap) {
+    await hydrateFavoritesPage(backendMap);
+  }
 
-recipeCards.forEach(card => {
-    card.addEventListener("click", function (event) {
-        if (event.target.closest(".likepopular")) return;
-        const recipeId = this.dataset.recipeId;
-        console.log("ID картки:", recipeId);
-        window.location.href = `recipe.html?id=${recipeId}`;
+  // Фільтри категорій на сторінці вподобаних
+  const categoryButtons = document.querySelectorAll(
+    '.likehtmldivtitlebutton1, .likehtmldivtitlebutton2, .likehtmldivtitlebutton3, .likehtmldivtitlebutton4'
+  );
+  categoryButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      categoryButtons.forEach((btn) => btn.classList.remove('active-category'));
+      button.classList.add('active-category');
     });
-});
+  });
 
-    card.addEventListener("click", function (event) {
-        if (event.target.closest(".likepopular")) return;
-        const recipeId = this.dataset.recipeId;
-        window.location.href = `recipe.html?id=${recipeId}`;
+  // Сортування на сторінці вподобаних
+  const sortButton = document.querySelector('.likehtmldivtitlebutton5');
+  const sortDropdown = document.getElementById('sortDropdown');
+  const sortOptions = document.querySelectorAll('.sort-option');
+  const sortCurrentText = sortButton?.querySelector('.sort-current-text');
+
+  if (sortButton && sortDropdown) {
+    sortButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sortDropdown.classList.toggle('hidden1');
     });
-});
-    
+  }
 
-console.log("Карток знайдено:", recipeCards.length);
-
-recipeCards.forEach(card => {
-    card.addEventListener("click", function (event) {
-       event.preventDefault();
-        if (event.target.closest(".likepopular")) {
-            return;
-        }
-
-        const recipeId = this.dataset.recipeId;
-        console.log("ID картки:", recipeId);
-        console.log("НАТИСНУТО КАРТКУ:", recipeId);
-
-        window.location.href = `recipe.html?id=${recipeId}`;
+  sortOptions.forEach((option) => {
+    option.addEventListener('click', (e) => {
+      const selectedText = e.target.textContent.trim();
+      if (sortCurrentText) {
+        sortCurrentText.textContent = selectedText;
+      }
+      sortDropdown?.classList.add('hidden1');
+      console.log('Сортування:', selectedText);
     });
-});
+  });
 
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.sort-dropdown-container')) {
+      sortDropdown?.classList.add('hidden1');
+    }
+  });
 
-const STORAGE_KEY = 'diaShefFavorites';
-let favorites = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-likeImages.forEach(img => {
-    const recipeCard = img.closest('.recipe-card');
-    const recipeId = recipeCard.dataset.recipeId;
-    img.src = favorites.includes(recipeId)
-        ? filledHeart
-        : emptyHeart;
+  // Завантаження / очищення фото
+  const inputs = document.querySelectorAll('.photo-input');
+  const uploadBox = document.getElementById('upload-box');
+  const changeBox = document.getElementById('change-box');
+  const previewContainer = document.getElementById('preview-container');
+  const photoPreview = document.getElementById('photo-preview');
+  const removeBtn = document.getElementById('remove-btn');
 
-    img.addEventListener('click', () => {
-
-        if (favorites.includes(recipeId)) {
-            favorites = favorites.filter(id => id !== recipeId);
-        } else {
-            favorites.push(recipeId);
-        }
-
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-        img.src = favorites.includes(recipeId)
-            ? filledHeart
-            : emptyHeart;
-
-        console.log('Уподобані рецепти:', favorites);
+  if (removeBtn) {
+    removeBtn.addEventListener('click', function () {
+      inputs.forEach((input) => {
+        input.value = '';
+      });
+      if (photoPreview) photoPreview.src = '';
+      if (previewContainer) previewContainer.style.display = 'none';
+      if (uploadBox) uploadBox.style.display = 'inline-block';
+      if (changeBox) changeBox.style.display = 'none';
     });
+  }
+
+  // Пагінація сторінки рецептів (3 сторінки по 6 рецептів, ID +1 кожен раз: 1..18)
+  const PER_PAGE = 6;
+  const TOTAL_PAGES = 3;
+
+  const dishesContainer = document.querySelector('.recipesmaindishes');
+  const paginationBox = document.querySelector('.recipesmaindishesbutton');
+  if (!dishesContainer || !paginationBox) return;
+
+  const initialCards = Array.from(
+    dishesContainer.querySelectorAll('[class^="recipesmaindishes"]:not(.recipesmaindishesbutton)')
+  );
+  const templateCard = initialCards[0]?.cloneNode(true);
+  if (!templateCard) return;
+
+  let currentPage = 1;
+  let allRecipes = [];
+
+  function getFirstCardTemplate(id) {
+    const first = initialCards[0];
+    const infoTexts = Array.from(first?.querySelectorAll('.recipe-info p') || []).map((p) =>
+      p.textContent.trim()
+    );
+    return {
+      id: String(id),
+      title: first?.querySelector('h1')?.textContent?.trim() || 'Боул із куркою та кіноа',
+      description:
+        first?.querySelector('.recipesmaindishestext')?.textContent?.trim() ||
+        'Легка, корисна та ситна страва, яка чудово....',
+      image: first?.querySelector('.photodish')?.getAttribute('src') || 'img/Боул із куркою та кіноа.png',
+      cooking_time: infoTexts[0] || '35 хв',
+      calories: infoTexts[1] || '420 ккал',
+      bread_units: infoTexts[2] || '1,5 ХО',
+    };
+  }
+
+  async function fetchSingleRecipeById(id) {
+    try {
+      const res = await fetch(`${API_URL}/recipes/${encodeURIComponent(id)}`);
+      if (res.ok) {
+        const data = await res.json();
+        return normalizeRecipeFromDb(data, id);
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function loadAllRecipes() {
+    const targetCount = PER_PAGE * TOTAL_PAGES; // 18 рецептів
+    const byId = new Map();
+
+    // 1. Завантажуємо загальний список рецептів із БД
+    try {
+      const res = await fetch(`${API_URL}/recipes/`);
+      if (res.ok) {
+        const data = await res.json();
+        const raw = Array.isArray(data) ? data : (data.recipes ?? data.items ?? data.data ?? []);
+        raw.forEach((item, idx) => {
+          const id = String(item.id ?? item.recipe_id ?? idx + 1);
+          const normalized = normalizeRecipeFromDb(item, id);
+          if (normalized) {
+            byId.set(id, normalized);
+            saveRecipeToCache(id, normalized);
+          }
+        });
+      }
+    } catch (err) {
+      console.error('Не вдалося завантажити список рецептів з бекенду:', err);
+    }
+
+    // 2. Підтягуємо по ID (1..18) окремі записи з БД, якщо їх ще немає
+    const missingIds = [];
+    for (let i = 1; i <= targetCount; i++) {
+      const idStr = String(i);
+      if (!byId.has(idStr)) {
+        missingIds.push(idStr);
+      }
+    }
+
+    if (missingIds.length > 0) {
+      await Promise.all(
+        missingIds.map(async (idStr) => {
+          const single = await fetchSingleRecipeById(idStr);
+          if (single) {
+            byId.set(idStr, single);
+            saveRecipeToCache(idStr, single);
+          }
+        })
+      );
+    }
+
+    // 3. Збираємо 18 рецептів по порядку ID 1..18 (шаблон як у першій картці, якщо в БД ще порожньо)
+    const sequentialList = [];
+    for (let i = 1; i <= targetCount; i++) {
+      const idStr = String(i);
+      const fromDb = byId.get(idStr);
+      const fallback = getFirstCardTemplate(idStr);
+      const item = fromDb ? { ...fallback, ...fromDb, id: idStr } : fallback;
+      sequentialList.push(item);
+      saveRecipeToCache(idStr, item);
+    }
+
+    allRecipes = sequentialList;
+    renderPage(currentPage);
+  }
+
+  function buildCardElement(recipe, globalIndex) {
+    const card = templateCard.cloneNode(true);
+    const sequentialNumber = globalIndex + 1;
+    const recipeId = String(recipe.id ?? sequentialNumber);
+
+    card.className = `recipesmaindishes${sequentialNumber}`;
+    card.dataset.recipeId = recipeId;
+
+    const photo = card.querySelector('.photodish');
+    if (photo && recipe.image) {
+      photo.src = recipe.image;
+      photo.alt = recipe.title || '';
+    }
+
+    const titleEl = card.querySelector('h1');
+    if (titleEl && recipe.title) {
+      titleEl.textContent = recipe.title;
+    }
+
+    const descEl = card.querySelector('.recipesmaindishestext');
+    if (descEl) {
+      descEl.textContent = recipe.description || '';
+    }
+
+    const infoPs = card.querySelectorAll('.recipe-info p');
+    if (infoPs[0] && recipe.cooking_time) {
+      infoPs[0].innerHTML = `<img src="img/clock-3.png" alt="іконка">${recipe.cooking_time}`;
+    }
+    if (infoPs[1] && recipe.calories) {
+      infoPs[1].innerHTML = `<img src="img/flame.png" alt="іконка">${recipe.calories}`;
+    }
+    if (infoPs[2] && recipe.bread_units) {
+      infoPs[2].innerHTML = `<img src="img/wheat.png" alt="іконка">${recipe.bread_units}`;
+    }
+
+    const likeImg = card.querySelector('.likeImg');
+    if (likeImg) {
+      likeImg.dataset.recipeId = recipeId;
+    }
+
+    const openLink = card.querySelector('a.openrecipe');
+    if (openLink) {
+      openLink.href = `recipe.html?id=${encodeURIComponent(recipeId)}`;
+    }
+
+    return card;
+  }
+
+  function renderPage(page) {
+    const totalPages = Math.max(1, Math.ceil(allRecipes.length / PER_PAGE));
+    currentPage = Math.min(Math.max(1, page), totalPages);
+
+    const startIdx = (currentPage - 1) * PER_PAGE;
+    const pageItems = allRecipes.slice(startIdx, startIdx + PER_PAGE);
+
+    Array.from(dishesContainer.children).forEach((child) => {
+      if (child !== paginationBox) {
+        child.remove();
+      }
+    });
+
+    pageItems.forEach((recipe, idx) => {
+      const cardEl = buildCardElement(recipe, startIdx + idx);
+      dishesContainer.insertBefore(cardEl, paginationBox);
+    });
+
+    const pageBtns = paginationBox.querySelectorAll(
+      '.recipesmaindishesbutton1, .recipesmaindishesbutton2, .recipesmaindishesbutton3'
+    );
+    pageBtns.forEach((btn, idx) => {
+      btn.classList.toggle('active-page', idx + 1 === currentPage);
+    });
+
+    refreshAllHeartsState();
+  }
+
+  const btnPage1 = paginationBox.querySelector('.recipesmaindishesbutton1');
+  const btnPage2 = paginationBox.querySelector('.recipesmaindishesbutton2');
+  const btnPage3 = paginationBox.querySelector('.recipesmaindishesbutton3');
+  const btnPrev = paginationBox.querySelector('.chevronleft');
+  const btnNext = paginationBox.querySelector('.chevronright');
+
+  btnPage1?.addEventListener('click', () => renderPage(1));
+  btnPage2?.addEventListener('click', () => renderPage(2));
+  btnPage3?.addEventListener('click', () => renderPage(3));
+
+  btnPrev?.addEventListener('click', () => {
+    if (currentPage > 1) renderPage(currentPage - 1);
+  });
+
+  btnNext?.addEventListener('click', () => {
+    const totalPages = Math.max(1, Math.ceil(allRecipes.length / PER_PAGE));
+    if (currentPage < totalPages) renderPage(currentPage + 1);
+  });
+
+  loadAllRecipes();
 });
-
-
- 

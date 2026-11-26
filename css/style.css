@@ -466,6 +466,8 @@ body {
 }
 .filter-recipes {
     padding: 35px;
+    position: sticky;
+    z-index: 5;
     display: flex;
     gap: 10px;
     align-items: flex-start;
@@ -779,6 +781,7 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);           
     box-sizing: border-box;  
 }
+
 .photodish {
     position: absolute;
     top: 0;
@@ -979,6 +982,32 @@ body {
 .recipesmaindishesbutton3:hover{
     background-color: #cadd95;
     color: #665D4C;
+}
+.recipesmaindishes7,
+.recipesmaindishes8,
+.recipesmaindishes9,
+.recipesmaindishes10,
+.recipesmaindishes11,
+.recipesmaindishes12,
+.recipesmaindishes13,
+.recipesmaindishes14,
+.recipesmaindishes15,
+.recipesmaindishes16,
+.recipesmaindishes17,
+.recipesmaindishes18 {
+    padding: 35px;
+    display: flex;
+    margin-top: 16px;
+    margin-left: 540px;
+    flex-direction: column-reverse;
+    border-radius: 41.5px;
+    position: relative;
+    width: 1172px;
+    flex-direction: column;
+    height: 253px;
+    background-color: #FCFAF2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
 }
 
 .likehtml{
@@ -3690,4 +3719,63 @@ body {
     width: 322px;
     height: 270px;
     border-radius: 40px;
+}
+.likehtmldiv {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.likehtmldivdishes {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 14px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.likehtmldivdishes > div {
+  flex: 0 0 auto;
+}
+
+/* Всегда видна аккуратная полоса прокрутки, когда элементов больше 4 */
+.likehtmldivdishes.has-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #6f8f5c #e6efe2;
+}
+
+.likehtmldivdishes.has-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.likehtmldivdishes.has-scroll::-webkit-scrollbar-track {
+  background: #e6efe2;
+  border-radius: 999px;
+}
+
+.likehtmldivdishes.has-scroll::-webkit-scrollbar-thumb {
+  background: #6f8f5c;
+  border-radius: 999px;
+}
+
+.likehtmldivdishes.has-scroll::-webkit-scrollbar-thumb:hover {
+  background: #587547;
+}
+.likehtmldivdishes > div {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.likehtmldivdishes .likepopular3,
+.likehtmldivdishes .likeImg {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
 }
