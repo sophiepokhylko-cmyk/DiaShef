@@ -45,7 +45,7 @@ function resolveAssetPath(path) {
   return `${ASSET_PREFIX}${clean.replace(/^\.?\//, '')}`;
 }
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -87,11 +87,19 @@ function readRecipesCache() {
 
 function saveRecipeToCache(recipeId, recipe) {
   if (!recipeId || !recipe) return;
-  const id = String(recipeId);
-  if (id === '1') return;
+  const id = String(recipeId).trim();
+  if (!id || id === '1') return;
   const cache = readRecipesCache();
   cache[id] = { ...(cache[id] || {}), ...recipe, id };
   localStorage.setItem(RECIPES_CACHE_KEY, JSON.stringify(cache));
+}
+
+function extractRecipePayload(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  if (Array.isArray(raw)) return raw[0] || null;
+  if (raw.recipe && typeof raw.recipe === 'object') return raw.recipe;
+  if (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data)) return raw.data;
+  return raw;
 }
 
 function formatPrepTime(val) {
@@ -102,74 +110,171 @@ function formatPrepTime(val) {
   return `${str} хв`;
 }
 
+function getFixedFirstRecipe() {
+  return {
+    id: '1',
+    title: 'Боул із куркою та кіноа',
+    description: limitCardDescription('Легка, корисна та ситна страва, яка чудово....'),
+    image: 'img/Боул із куркою та кіноа.png',
+    prep_time: 35,
+    cooking_time: '35 хв',
+    calories: '420 ккал',
+    calories_num: 420,
+    bread_units: '1,5 ХО',
+    category: 'Основні страви',
+    meal_type: 'Обід',
+    is_low_calorie: false,
+    is_gluten_free: true,
+    is_lactose_free: true,
+    is_vegetarian: false,
+    _isFixedFirst: true,
+  };
+}
+
 function normalizeRecipeFromDb(rawItem, fallbackId = null) {
-  if (!rawItem || typeof rawItem !== 'object') return null;
+  const item = extractRecipePayload(rawItem);
+  if (!item || typeof item !== 'object') return null;
 
   const id = String(
-    rawItem.id ?? rawItem.recipe_id ?? rawItem.recipeId ?? fallbackId ?? ''
+    item.id ?? item.recipe_id ?? item.recipeId ?? fallbackId ?? ''
   ).trim();
   if (!id) return null;
 
+  if (id === '1') {
+    return getFixedFirstRecipe();
+  }
+
   const title =
-    rawItem.title ??
-    rawItem.name ??
-    rawItem.dish_name ??
-    rawItem.recipe_title ??
-    'Боул із куркою та кіноа';
+    item.title ??
+    item.name ??
+    item.dish_name ??
+    item.recipe_title ??
+    `Рецепт #${id}`;
 
   const description =
-    rawItem.description ??
-    rawItem.short_description ??
-    rawItem.text ??
-    rawItem.summary ??
-    rawItem.content ??
-    'Легка, корисна та ситна страва, яка чудово....';
+    item.description ??
+    item.short_description ??
+    item.text ??
+    item.summary ??
+    item.content ??
+    '';
 
   const image =
-    rawItem.image ??
-    rawItem.image_url ??
-    rawItem.photo ??
-    rawItem.img ??
-    'img/Боул із куркою та кіноа.png';
+    item.photo ??
+    item.image ??
+    item.image_url ??
+    item.photo_url ??
+    item.img ??
+    'img/Фото страви.png';
 
   const prepTimeNum = Number(
-    String(rawItem.prep_time ?? rawItem.cooking_time ?? rawItem.time ?? rawItem.cook_time ?? '').replace(
+    String(item.prep_time ?? item.cooking_time ?? item.time ?? item.cook_time ?? '').replace(
       /[^\d.]/g,
       ''
     )
   );
   const cooking_time = formatPrepTime(
-    rawItem.prep_time ?? rawItem.cooking_time ?? rawItem.time ?? rawItem.cook_time
+    item.prep_time ?? item.cooking_time ?? item.time ?? item.cook_time
   );
 
-  const caloriesNum = Number(String(rawItem.calories ?? rawItem.kcal ?? '').replace(/[^\d.]/g, ''));
-  const calories = rawItem.calories ?? rawItem.kcal ?? '420 ккал';
+  const caloriesNum = Number(String(item.calories ?? item.kcal ?? '').replace(/[^\d.]/g, ''));
+  const calories =
+    item.calories !== undefined && item.calories !== null && String(item.calories).trim() !== ''
+      ? String(item.calories).includes('ккал')
+        ? String(item.calories)
+        : `${item.calories} ккал`
+      : '';
 
-  const bread_units = rawItem.bread_units ?? rawItem.carbs ?? rawItem.xe ?? '1,5 ХО';
+  const bread_units =
+    item.bread_units !== undefined && item.bread_units !== null && String(item.bread_units).trim() !== ''
+      ? String(item.bread_units).includes('ХО') || String(item.bread_units).includes('вуглеводів')
+        ? String(item.bread_units)
+        : `${item.bread_units} ХО`
+      : '';
 
   return {
-    ...rawItem,
+    ...item,
     id,
     title: String(title),
     description: String(description),
     image: String(image),
-    prep_time: Number.isFinite(prepTimeNum) ? prepTimeNum : rawItem.prep_time,
+    prep_time: Number.isFinite(prepTimeNum) ? prepTimeNum : item.prep_time,
     cooking_time,
-    calories: String(calories).includes('ккал') ? String(calories) : `${calories} ккал`,
+    calories,
     calories_num: Number.isFinite(caloriesNum) ? caloriesNum : null,
-    bread_units:
-      String(bread_units).includes('ХО') || String(bread_units).includes('вуглеводів')
-        ? String(bread_units)
-        : `${bread_units} ХО`,
-    category: rawItem.category ?? '',
-    meal_type: rawItem.meal_type ?? '',
-    difficulty: rawItem.difficulty ?? '',
-    servings: rawItem.servings ?? 1,
-    is_low_calorie: normalizeBool(rawItem.is_low_calorie),
-    is_gluten_free: normalizeBool(rawItem.is_gluten_free),
-    is_lactose_free: normalizeBool(rawItem.is_lactose_free),
-    is_vegetarian: normalizeBool(rawItem.is_vegetarian),
+    bread_units,
+    category: item.category ?? '',
+    meal_type: item.meal_type ?? '',
+    difficulty: item.difficulty ?? '',
+    servings: item.servings ?? 1,
+    is_low_calorie: normalizeBool(item.is_low_calorie),
+    is_gluten_free: normalizeBool(item.is_gluten_free),
+    is_lactose_free: normalizeBool(item.is_lactose_free),
+    is_vegetarian: normalizeBool(item.is_vegetarian),
   };
+}
+
+function hasCompleteRecipeDetails(recipe) {
+  if (!recipe || typeof recipe !== 'object') return false;
+  return Boolean(
+    String(recipe.title || '').trim() &&
+      (recipe.description !== undefined ||
+        recipe.ingredients !== undefined ||
+        recipe.steps !== undefined)
+  );
+}
+
+async function fetchRecipeByIdFromBackend(recipeId, { forceRefresh = false } = {}) {
+  const safeId = String(recipeId ?? '').trim();
+  if (!safeId) return null;
+
+  if (safeId === '1') {
+    return getFixedFirstRecipe();
+  }
+
+  if (!forceRefresh) {
+    const cachedSession = sessionStorage.getItem(`recipe_${safeId}`);
+    if (cachedSession) {
+      try {
+        const parsed = JSON.parse(cachedSession);
+        const normalized = normalizeRecipeFromDb(parsed, safeId);
+        if (normalized) return normalized;
+      } catch (_) {}
+    }
+
+    const cachedLocal = readRecipesCache()[safeId];
+    if (cachedLocal) {
+      return normalizeRecipeFromDb(cachedLocal, safeId);
+    }
+  }
+
+  try {
+    const res = await fetchWithTimeout(
+      `${API_URL}/recipes/${encodeURIComponent(safeId)}`,
+      {},
+      5000
+    );
+    if (!res.ok) return null;
+
+    const raw = await res.json();
+    const payload = extractRecipePayload(raw);
+    if (!payload || typeof payload !== 'object') return null;
+
+    const merged = { ...payload, id: safeId };
+    sessionStorage.setItem(`recipe_${safeId}`, JSON.stringify(merged));
+
+    const normalized = normalizeRecipeFromDb(merged, safeId);
+    if (normalized) {
+      saveRecipeToCache(safeId, normalized);
+      return normalized;
+    }
+  } catch (err) {
+    if (err?.name !== 'AbortError') {
+      console.error(`Помилка завантаження рецепта #${safeId} з бекенду:`, err);
+    }
+  }
+
+  return null;
 }
 
 function getRecipeIdForHeart(el) {
@@ -250,7 +355,7 @@ async function loadFavoritesFromBackend() {
     const res = await fetchWithTimeout(
       `${API_URL}/users/${encodeURIComponent(userId)}/favorites`,
       {},
-      6000
+      5000
     );
     if (!res.ok) return null;
 
@@ -258,25 +363,37 @@ async function loadFavoritesFromBackend() {
     const rawList = Array.isArray(data) ? data : (data.favorites ?? data.items ?? []);
     const ids = [];
     const recipesMap = new Map();
+    const cached = readRecipesCache();
 
-    rawList.forEach((item) => {
+    for (const item of rawList) {
       const rawId =
         typeof item === 'object' && item !== null
           ? (item.recipe_id ?? item.recipeId ?? item.id ?? '')
           : item;
       const id = String(rawId ?? '').trim();
+      if (!id) continue;
 
-      if (id) {
-        ids.push(id);
-        if (typeof item === 'object' && item !== null) {
-          const normalized = normalizeRecipeFromDb(item, id);
-          if (normalized) {
-            recipesMap.set(id, normalized);
-            saveRecipeToCache(id, normalized);
-          }
+      ids.push(id);
+      if (typeof item === 'object' && item !== null) {
+        const normalized = normalizeRecipeFromDb(item, id);
+        if (normalized) {
+          recipesMap.set(id, normalized);
+          saveRecipeToCache(id, normalized);
         }
+      } else if (id === '1') {
+        recipesMap.set(id, getFixedFirstRecipe());
+      } else if (cached[id]) {
+        recipesMap.set(id, normalizeRecipeFromDb(cached[id], id));
       }
-    });
+    }
+
+    const missingIds = ids.filter((id) => !recipesMap.has(id));
+    if (missingIds.length > 0) {
+      await runWithConcurrency(missingIds, 6, async (id) => {
+        const details = await fetchRecipeByIdFromBackend(id);
+        if (details) recipesMap.set(id, details);
+      });
+    }
 
     saveFavorites(ids);
     refreshAllHeartsState();
@@ -291,26 +408,19 @@ async function loadFavoritesFromBackend() {
 
 async function openRecipeFromBackend(recipeId) {
   if (!recipeId) return;
-
-  const cachedSession = sessionStorage.getItem(`recipe_${recipeId}`);
-  const cachedLocal = readRecipesCache()[String(recipeId)];
-  if (!cachedSession && !cachedLocal) {
-    try {
-      const response = await fetchWithTimeout(
-        `${API_URL}/recipes/${encodeURIComponent(recipeId)}`,
-        {},
-        3500
-      );
-      if (response.ok) {
-        const recipeData = await response.json();
-        sessionStorage.setItem(`recipe_${recipeId}`, JSON.stringify(recipeData));
-        const normalized = normalizeRecipeFromDb(recipeData, recipeId);
-        if (normalized) saveRecipeToCache(recipeId, normalized);
-      }
-    } catch (_) {}
+  const safeId = String(recipeId).trim();
+  if (safeId === '1') {
+    window.location.href = `${ASSET_PREFIX}recipes/recipe1.html`;
+    return;
   }
 
-  window.location.href = `${ASSET_PREFIX}recipe.html?id=${encodeURIComponent(recipeId)}`;
+  const targetUrl = `${ASSET_PREFIX}recipe.html?id=${encodeURIComponent(safeId)}`;
+  if (!sessionStorage.getItem(`recipe_${safeId}`)) {
+    try {
+      await fetchRecipeByIdFromBackend(safeId);
+    } catch (_) {}
+  }
+  window.location.href = targetUrl;
 }
 
 async function syncFavoriteWithBackend(recipeId, isFavorite) {
@@ -334,49 +444,12 @@ async function syncFavoriteWithBackend(recipeId, isFavorite) {
   }
 }
 
-async function fetchRecipeDetails(recipeId) {
-  const safeId = String(recipeId);
-
-  const cachedSession = sessionStorage.getItem(`recipe_${safeId}`);
-  if (cachedSession) {
-    try {
-      const parsed = JSON.parse(cachedSession);
-      const normalized = normalizeRecipeFromDb(parsed, safeId);
-      if (normalized) return normalized;
-    } catch (_) {}
-  }
-
-  const cachedLocal = readRecipesCache()[safeId];
-  if (cachedLocal) {
-    return normalizeRecipeFromDb(cachedLocal, safeId);
-  }
-
-  try {
-    const res = await fetchWithTimeout(
-      `${API_URL}/recipes/${encodeURIComponent(safeId)}`,
-      {},
-      6000
-    );
-    if (res.ok) {
-      const recipe = await res.json();
-      sessionStorage.setItem(`recipe_${safeId}`, JSON.stringify(recipe));
-      const normalized = normalizeRecipeFromDb(recipe, safeId);
-      if (normalized) {
-        saveRecipeToCache(safeId, normalized);
-        return normalized;
-      }
-    }
-  } catch (err) {
-    if (err?.name !== 'AbortError') {
-      console.error(`Помилка завантаження рецепта ${safeId}:`, err);
-    }
-  }
-  return null;
-}
-
 function fillFavoriteCard(card, recipeId, recipe) {
   const safeId = String(recipeId);
-  const data = recipe || readRecipesCache()[safeId] || {};
+  const data =
+    safeId === '1'
+      ? getFixedFirstRecipe()
+      : recipe || readRecipesCache()[safeId] || {};
 
   card.style.display = '';
   card.id = `favorite-card-${safeId}`;
@@ -396,7 +469,10 @@ function fillFavoriteCard(card, recipeId, recipe) {
 
   const linkEl = card.querySelector('a[href]');
   if (linkEl) {
-    linkEl.href = `${ASSET_PREFIX}recipe.html?id=${encodeURIComponent(safeId)}`;
+    linkEl.href =
+      safeId === '1'
+        ? `${ASSET_PREFIX}recipes/recipe1.html`
+        : `${ASSET_PREFIX}recipe.html?id=${encodeURIComponent(safeId)}`;
   }
 
   const titleEl =
@@ -421,17 +497,18 @@ function fillFavoriteCard(card, recipeId, recipe) {
   const infoPs = card.querySelectorAll('.likehtmldivdishinfo p');
   const info2Ps = card.querySelectorAll('.likehtmldivdishinfo2 p');
 
-  const titleText = data.title || data.name || 'Боул із куркою та кіноа';
+  const titleText = data.title || data.name || `Рецепт #${safeId}`;
   const descriptionText = limitCardDescription(
     data.description ??
       data.short_description ??
       data.text ??
       data.summary ??
-      'Легка, корисна та ситна страва, яка чудово....'
+      ''
   );
-  const imageSrc = resolveAssetPath(
-    data.image || data.image_url || data.photo || 'img/Боул із куркою та кіноа.png'
-  );
+  const imageSrc =
+    safeId === '1'
+      ? `${ASSET_PREFIX}img/Боул із куркою та кіноа.png`
+      : resolveAssetPath(data.photo || data.image || data.image_url || 'img/Фото страви.png');
 
   if (titleEl) {
     titleEl.textContent = titleText;
@@ -451,16 +528,18 @@ function fillFavoriteCard(card, recipeId, recipe) {
     const timeText = formatPrepTime(data.prep_time ?? data.cooking_time ?? data.time);
     if (timeText) infoPs[1].textContent = timeText;
   }
-  if (info2Ps[0]) {
-    const kcal = data.calories || data.kcal || '420';
-    info2Ps[0].textContent = String(kcal).includes('ккал') ? String(kcal) : `${kcal} ккал`;
+  if (info2Ps[0] && data.calories) {
+    info2Ps[0].textContent = String(data.calories).includes('ккал')
+      ? String(data.calories)
+      : `${data.calories} ккал`;
   }
   if (info2Ps[1]) {
     if (data.carbs) {
       info2Ps[1].textContent = `${data.carbs}г вуглеводів`;
-    } else {
-      const bu = data.bread_units || '1,5';
-      info2Ps[1].textContent = String(bu).includes('ХО') ? String(bu) : `${bu} ХО`;
+    } else if (data.bread_units) {
+      info2Ps[1].textContent = String(data.bread_units).includes('ХО')
+        ? String(data.bread_units)
+        : `${data.bread_units} ХО`;
     }
   }
 }
@@ -481,22 +560,18 @@ async function hydrateFavoritesPage(prefetchedMap = null) {
     return;
   }
 
-  const localCache = readRecipesCache();
+  const cached = readRecipesCache();
   const recipesMap = prefetchedMap || new Map();
 
   favorites.forEach((id) => {
-    if (!recipesMap.has(id) && localCache[id]) {
-      recipesMap.set(id, normalizeRecipeFromDb(localCache[id], id));
+    if (!recipesMap.has(id)) {
+      if (id === '1') {
+        recipesMap.set(id, getFixedFirstRecipe());
+      } else if (cached[id]) {
+        recipesMap.set(id, normalizeRecipeFromDb(cached[id], id));
+      }
     }
   });
-
-  const missingFavIds = favorites.filter((id) => !recipesMap.has(id));
-  if (missingFavIds.length > 0) {
-    await runWithConcurrency(missingFavIds, 4, async (id) => {
-      const details = await fetchRecipeDetails(id);
-      if (details) recipesMap.set(id, details);
-    });
-  }
 
   const frag = document.createDocumentFragment();
   favorites.forEach((recipeId) => {
@@ -505,8 +580,20 @@ async function hydrateFavoritesPage(prefetchedMap = null) {
     frag.appendChild(card);
   });
   container.replaceChildren(frag);
-
   refreshAllHeartsState();
+
+  const missingFavIds = favorites.filter((id) => !recipesMap.has(id));
+  if (missingFavIds.length > 0) {
+    await runWithConcurrency(missingFavIds, 6, async (id) => {
+      const details = await fetchRecipeByIdFromBackend(id);
+      if (details) {
+        recipesMap.set(id, details);
+        const card = container.querySelector(`[data-recipe-id="${id}"]`);
+        if (card) fillFavoriteCard(card, id, details);
+      }
+    });
+    refreshAllHeartsState();
+  }
 }
 
 document.addEventListener('click', async function (event) {
@@ -562,17 +649,31 @@ if (rememberBtn && checkboxImg) {
   });
 }
 
-document.addEventListener('DOMContentLoaded', async function () {
+function syncSearchInputs(sourceInput) {
+  const value = sourceInput.value;
+  document.querySelectorAll('input[type="search"]').forEach((input) => {
+    if (input !== sourceInput && input.value !== value) {
+      input.value = value;
+    }
+  });
+}
+
+function getSearchQueryFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  return (params.get('search') ?? params.get('q') ?? '').trim();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
   const container = document.querySelector('.likehtmldivdishes');
   if (container && container.firstElementChild) {
     favoriteCardTemplate = container.firstElementChild.cloneNode(true);
   }
 
   refreshAllHeartsState();
-  await hydrateFavoritesPage();
-
-  loadFavoritesFromBackend().then((backendMap) => {
-    if (backendMap) hydrateFavoritesPage(backendMap);
+  hydrateFavoritesPage().then(() => {
+    loadFavoritesFromBackend().then((backendMap) => {
+      if (backendMap) hydrateFavoritesPage(backendMap);
+    });
   });
 
   const categoryButtons = document.querySelectorAll(
@@ -636,7 +737,29 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   const dishesContainer = document.querySelector('.recipesmaindishes');
   const paginationBox = document.querySelector('.recipesmaindishesbutton');
-  if (!dishesContainer || !paginationBox) return;
+
+  const initialSearchFromUrl = getSearchQueryFromUrl();
+  if (initialSearchFromUrl) {
+    document.querySelectorAll('input[type="search"]').forEach((input) => {
+      input.value = initialSearchFromUrl;
+    });
+  }
+
+  if (!dishesContainer || !paginationBox) {
+    document.querySelectorAll('input[type="search"]').forEach((input) => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const q = input.value.trim();
+          const targetUrl = q
+            ? `${ASSET_PREFIX}recipes.html?search=${encodeURIComponent(q)}`
+            : `${ASSET_PREFIX}recipes.html`;
+          window.location.href = targetUrl;
+        }
+      });
+    });
+    return;
+  }
 
   const initialCards = Array.from(
     dishesContainer.querySelectorAll('[class^="recipesmaindishes"]:not(.recipesmaindishesbutton)')
@@ -645,35 +768,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   if (!templateCard) return;
 
   let currentPage = 1;
-  let allRecipes = [];
-
-  function getDefaultFirstRecipe() {
-    const first = initialCards[0];
-    const infoTexts = Array.from(first?.querySelectorAll('.recipe-info p') || []).map((p) =>
-      p.textContent.trim()
-    );
-    return {
-      id: '1',
-      title: first?.querySelector('h1')?.textContent?.trim() || 'Боул із куркою та кіноа',
-      description: limitCardDescription(
-        first?.querySelector('.recipesmaindishestext')?.textContent?.trim() ||
-          'Легка, корисна та ситна страва, яка чудово....'
-      ),
-      image: first?.querySelector('.photodish')?.getAttribute('src') || 'img/Боул із куркою та кіноа.png',
-      prep_time: 35,
-      cooking_time: infoTexts[0] || '35 хв',
-      calories: infoTexts[1] || '420 ккал',
-      calories_num: 420,
-      bread_units: infoTexts[2] || '1,5 ХО',
-      category: 'Основні страви',
-      meal_type: 'Обід',
-      is_low_calorie: false,
-      is_gluten_free: true,
-      is_lactose_free: true,
-      is_vegetarian: false,
-      _isFixedFirst: true,
-    };
-  }
+  let allRecipes = [getFixedFirstRecipe()];
 
   function getSelectedFilterLabels(selector) {
     const box = document.querySelector(selector);
@@ -746,18 +841,24 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   function matchesSearch(recipe, query) {
     if (!query) return true;
+    const tokens = query.split(/\s+/).filter(Boolean);
     const hay = [
       recipe.title,
       recipe.description,
-      recipe.ingredients,
-      recipe.steps,
+      typeof recipe.ingredients === 'string'
+        ? recipe.ingredients
+        : JSON.stringify(recipe.ingredients ?? ''),
+      typeof recipe.steps === 'string'
+        ? recipe.steps
+        : JSON.stringify(recipe.steps ?? ''),
       recipe.category,
       recipe.meal_type,
       recipe.difficulty,
     ]
       .map((v) => String(v ?? '').toLowerCase())
       .join(' ');
-    return hay.includes(query);
+
+    return tokens.every((token) => hay.includes(token));
   }
 
   function getFilteredRecipes() {
@@ -777,69 +878,71 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
   }
 
+  async function enrichIncompleteRecipes(list) {
+    const targets = list.filter((r) => String(r.id) !== '1' && !hasCompleteRecipeDetails(r));
+    if (!targets.length) return list;
+
+    const enrichedById = new Map();
+    await runWithConcurrency(targets, 6, async (rec) => {
+      const fresh = await fetchRecipeByIdFromBackend(rec.id, { forceRefresh: true });
+      if (fresh) enrichedById.set(String(rec.id), { ...rec, ...fresh });
+    });
+
+    return list.map((rec) => enrichedById.get(String(rec.id)) || rec);
+  }
+
   function buildOrderedRecipes(rawItems) {
-    const defaultFirst = getDefaultFirstRecipe();
-    const cachedMap = readRecipesCache();
-
-    const normalizedList = (Array.isArray(rawItems) ? rawItems : [])
-      .map((item, idx) => {
-        const fallbackId = item?.id ?? item?.recipe_id ?? (idx + 1);
-        return normalizeRecipeFromDb(item, fallbackId);
-      })
-      .filter(Boolean);
-
+    const fixedFirst = getFixedFirstRecipe();
     const otherRecipes = [];
     const seenIds = new Set(['1']);
 
-    Object.values(cachedMap).forEach((rec) => {
-      const norm = normalizeRecipeFromDb(rec, rec?.id);
-      if (norm && norm.id !== '1' && !seenIds.has(String(norm.id))) {
+    (Array.isArray(rawItems) ? rawItems : []).forEach((item, idx) => {
+      const fallbackId = item?.id ?? item?.recipe_id ?? (idx + 1);
+      const norm = normalizeRecipeFromDb(item, fallbackId);
+      if (norm && String(norm.id) !== '1' && !seenIds.has(String(norm.id))) {
         seenIds.add(String(norm.id));
         otherRecipes.push(norm);
       }
     });
 
-    normalizedList.forEach((rec) => {
-      const rid = String(rec.id);
-      if (rid !== '1') {
-        const existingIdx = otherRecipes.findIndex((r) => String(r.id) === rid);
-        if (existingIdx >= 0) {
-          otherRecipes[existingIdx] = rec;
-        } else {
-          seenIds.add(rid);
-          otherRecipes.push(rec);
-        }
+    return [fixedFirst, ...otherRecipes];
+  }
+
+  function persistRecipesCache(list) {
+    const freshCache = {};
+    list.forEach((rec) => {
+      if (String(rec.id) !== '1') {
+        freshCache[String(rec.id)] = rec;
       }
     });
-
-    return [defaultFirst, ...otherRecipes];
+    localStorage.setItem(RECIPES_CACHE_KEY, JSON.stringify(freshCache));
   }
 
   async function loadAllRecipes() {
     const cachedMap = readRecipesCache();
-    const initialList = Object.values(cachedMap);
-
-    allRecipes = buildOrderedRecipes(initialList);
-    renderPage(currentPage);
+    const cachedList = Object.values(cachedMap).filter((r) => String(r?.id) !== '1');
+    if (cachedList.length > 0) {
+      allRecipes = buildOrderedRecipes(cachedList);
+      renderPage(currentPage);
+    } else {
+      renderPage(currentPage);
+    }
 
     try {
-      const res = await fetchWithTimeout(`${API_URL}/recipes/`, {}, 6500);
-      if (res.ok) {
-        const data = await res.json();
-        const raw = Array.isArray(data) ? data : (data.recipes ?? data.items ?? data.data ?? []);
+      const res = await fetchWithTimeout(`${API_URL}/recipes/`, {}, 5000);
+      if (!res.ok) return;
 
-        const freshCache = {};
-        raw.forEach((item, idx) => {
-          const id = String(item?.id ?? item?.recipe_id ?? (idx + 1));
-          if (id === '1') return;
-          const normalized = normalizeRecipeFromDb(item, id);
-          if (normalized) {
-            freshCache[id] = normalized;
-          }
-        });
+      const data = await res.json();
+      const raw = Array.isArray(data) ? data : (data.recipes ?? data.items ?? data.data ?? []);
 
-        localStorage.setItem(RECIPES_CACHE_KEY, JSON.stringify(freshCache));
-        allRecipes = buildOrderedRecipes(raw);
+      allRecipes = buildOrderedRecipes(raw);
+      persistRecipesCache(allRecipes);
+      renderPage(currentPage);
+
+      const enriched = await enrichIncompleteRecipes(allRecipes);
+      if (enriched !== allRecipes) {
+        allRecipes = enriched;
+        persistRecipesCache(allRecipes);
         renderPage(currentPage);
       }
     } catch (err) {
@@ -860,8 +963,12 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     const photo = card.querySelector('.photodish');
     if (photo && recipe.image) {
-      photo.src = isFixedFirst ? `${ASSET_PREFIX}img/Боул із куркою та кіноа.png` : resolveAssetPath(recipe.image);
+      photo.src = isFixedFirst
+        ? `${ASSET_PREFIX}img/Боул із куркою та кіноа.png`
+        : resolveAssetPath(recipe.image);
       photo.alt = recipe.title || '';
+      photo.loading = globalIndex < PER_PAGE ? 'eager' : 'lazy';
+      photo.decoding = 'async';
     }
 
     const titleEl = card.querySelector('h1');
@@ -912,9 +1019,17 @@ document.addEventListener('DOMContentLoaded', async function () {
     const pageItems = filteredList.slice(startIdx, startIdx + PER_PAGE);
 
     const frag = document.createDocumentFragment();
-    pageItems.forEach((recipe, idx) => {
-      frag.appendChild(buildCardElement(recipe, startIdx + idx));
-    });
+
+    if (pageItems.length === 0) {
+      const emptyMsg = document.createElement('p');
+      emptyMsg.className = 'no-recipes-found';
+      emptyMsg.textContent = 'За вашим запитом рецептів не знайдено.';
+      frag.appendChild(emptyMsg);
+    } else {
+      pageItems.forEach((recipe, idx) => {
+        frag.appendChild(buildCardElement(recipe, startIdx + idx));
+      });
+    }
 
     Array.from(dishesContainer.children).forEach((child) => {
       if (child !== paginationBox) {
@@ -949,7 +1064,17 @@ document.addEventListener('DOMContentLoaded', async function () {
   });
 
   document.querySelectorAll('input[type="search"]').forEach((input) => {
-    input.addEventListener('input', () => renderPage(1));
+    input.addEventListener('input', () => {
+      syncSearchInputs(input);
+      renderPage(1);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        syncSearchInputs(input);
+        renderPage(1);
+      }
+    });
   });
 
   document.querySelector('.filtersclear')?.addEventListener('click', (e) => {

@@ -47,29 +47,21 @@
             <h1>Улюблені страви</h1>
           </div>
           <div class="likehtmldivtitlebuttons" style="position: relative;">
-            <button class="likehtmldivtitlebutton1 active-category">Усі страви</button>
-            <button class="likehtmldivtitlebutton2 ">Сніданки</button>
-            <button class="likehtmldivtitlebutton3 ">Обіди</button>
-            <button class="likehtmldivtitlebutton4 ">Вечері</button>
-            <div class="sort-dropdown-container" style="position: relative; display: inline-block;">
-                <button class="likehtmldivtitlebutton5" type="button">
-                    <img src="img/list-filter.png" alt="">
-                    <span class="sort-current-text">Спочатку нові</span>
-                    <img src="img/chevron-down.png" alt="">
-                </button>
-
-                <div id="sortDropdown" class="sort-dropdown-menu hidden1">
-                    <button type="button" class="sort-option">Спочатку нові</button>
-                    <button type="button" class="sort-option">Спочатку старіші</button>
-                    <button type="button" class="sort-option">За популярністю</button>
-                </div>
-            </div>
+            <button class="likehtmldivtitlebutton1 active-category" data-category="all">Усі страви</button>
+            <button class="likehtmldivtitlebutton2 " data-category="breakfast">Сніданки</button>
+            <button class="likehtmldivtitlebutton3 " data-category="lunch">Обіди</button>
+            <button class="likehtmldivtitlebutton4 " data-category="dinner">Вечері</button>
+            <button class="likehtmldivtitlebutton5" type="button">
+                <img src="img/list-filter.png" alt="">
+                <span class="sort-current-text">Спочатку нові</span>
+                <img src="img/chevron-down.png" alt="">
+            </button>
           </div>
           <div class="likehtmldivdishes">
 
 
-            <div class="likehtmldivdish1">
-              <button class="likepopular3"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="1" alt="Вподобати" /></button>
+            <div class="likehtmldivdish1" data-added-order="1" data-recipe-id="1">
+              <button class="likepopular3" type="button" data-favorite-btn data-recipe-id="1"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="1" alt="Вподобати" /></button>
               <a href="#recipe"><img class="likehtmldivdishimg1" src="img/Фото страви.png" alt=""></a>
               <p class="likehtmldivdish1text">Салат із куркою та авокадо</p>
               <div class="likehtmldivdishinfo">
@@ -96,8 +88,8 @@
             </div>
 
 
-            <div class="likehtmldivdish2">
-              <button class="likepopular3"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="2" alt="Вподобати" /></button>
+            <div class="likehtmldivdish2" data-added-order="2" data-recipe-id="2">
+              <button class="likepopular3" type="button" data-favorite-btn data-recipe-id="2"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="2" alt="Вподобати" /></button>
               <a href="#recipe"><img class="likehtmldivdishimg1" src="img/Фото страви.png" alt=""></a>
               <p class="likehtmldivdish1text">Салат із куркою та авокадо</p>
               <div class="likehtmldivdishinfo">
@@ -124,8 +116,8 @@
             </div>
 
 
-            <div class="likehtmldivdish3">
-              <button class="likepopular3"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="3" alt="Вподобати" /></button>
+            <div class="likehtmldivdish3" data-added-order="3" data-recipe-id="3">
+              <button class="likepopular3" type="button" data-favorite-btn data-recipe-id="3"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="3" alt="Вподобати" /></button>
               <a href="#recipe"><img class="likehtmldivdishimg1" src="img/Фото страви.png" alt=""></a>
               <p class="likehtmldivdish1text">Салат із куркою та авокадо</p>
               <div class="likehtmldivdishinfo">
@@ -152,8 +144,8 @@
             </div>
 
 
-            <div class="likehtmldivdish4">
-              <button class="likepopular3"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="4" alt="Вподобати" /></button>
+            <div class="likehtmldivdish4" data-added-order="4" data-recipe-id="4">
+              <button class="likepopular3" type="button" data-favorite-btn data-recipe-id="4"><img src="img/уподобане 1.png" class="likeImg" data-recipe-id="4" alt="Вподобати" /></button>
               <a href="#recipe"><img class="likehtmldivdishimg1" src="img/Фото страви.png" alt=""></a>
               <p class="likehtmldivdish1text">Салат із куркою та авокадо</p>
               <div class="likehtmldivdishinfo">
@@ -182,47 +174,316 @@
         </div>
     </header>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const categoryButtons = document.querySelectorAll(
-    '.likehtmldivtitlebutton1, .likehtmldivtitlebutton2, .likehtmldivtitlebutton3, .likehtmldivtitlebutton4'
+(() => {
+  const FAVORITES_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+  const FAVORITES_STORAGE_KEY = 'diaShefFavorites';
+  const MAX_LIKE_TEXT_LEN = 23;
+
+  let currentCategoryKey = 'all';
+  let currentSortKey = 'newest';
+  const recipeMetaById = new Map();
+
+  function truncateTwentyThree(value, maxLen = MAX_LIKE_TEXT_LEN) {
+    const clean = String(value ?? '').trim();
+    if (clean.length <= maxLen) return clean;
+    if (maxLen <= 3) return clean.slice(0, maxLen);
+    return `${clean.slice(0, maxLen - 3).trimEnd()}...`;
+  }
+
+  function resolveRecipeImage(src) {
+    if (!src || !String(src).trim()) return 'img/Фото страви.png';
+    const clean = String(src).trim();
+    if (/^(https?:\/\/|data:|blob:)/i.test(clean)) return clean;
+    return clean.replace(/^(\.\.\/|\.\/)/, '');
+  }
+
+  function readFavoritesIds() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) || '[]');
+      return Array.isArray(raw) ? raw.map(String) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writeFavoritesIds(ids) {
+    const unique = [...new Set(ids.map(String).filter(Boolean))];
+    localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(unique));
+    return unique;
+  }
+
+  async function removeFavoriteOnBackend(recipeId) {
+    const userId = localStorage.getItem('userId') || localStorage.getItem('user_id');
+    if (!userId || userId === 'demo-user' || !recipeId) return;
+    try {
+      await fetch(
+        `${FAVORITES_API_URL}/users/${encodeURIComponent(userId)}/favorites/${encodeURIComponent(recipeId)}`,
+        { method: 'DELETE' }
+      );
+    } catch (_) {}
+  }
+
+  function detectCategoryKey(card, meta = null) {
+    const rawMeal = String(
+      meta?.meal_type ||
+        meta?.category ||
+        card.querySelector('.likehtmldivdishinfo p')?.textContent ||
+        ''
+    )
+      .trim()
+      .toLowerCase();
+
+    if (rawMeal.includes('снідан') || rawMeal.includes('breakfast')) return 'breakfast';
+    if (rawMeal.includes('обід') || rawMeal.includes('lunch')) return 'lunch';
+    if (rawMeal.includes('вечер') || rawMeal.includes('dinner')) return 'dinner';
+    return 'other';
+  }
+
+  function getOrderIndex(card, fallbackIdx = 0) {
+    const attr = Number(card.dataset.addedOrder ?? NaN);
+    return Number.isFinite(attr) ? attr : fallbackIdx;
+  }
+
+  function getCardRecipeId(card) {
+    const likeImg = card.querySelector('.likeImg');
+    return String(
+      card.dataset.recipeId ||
+        likeImg?.dataset.recipeId ||
+        card.querySelector('[data-recipe-id]')?.dataset.recipeId ||
+        ''
+    ).trim();
+  }
+
+  async function fetchRecipeDetailsById(id) {
+    const safeId = String(id ?? '').trim();
+    if (!safeId) return null;
+
+    if (safeId === '1') {
+      return {
+        title: 'Боул із куркою та кіноа',
+        image: 'img/Боул із куркою та кіноа.png',
+        meal_type: 'Обід',
+      };
+    }
+
+    try {
+      const cachedSession = sessionStorage.getItem(`recipe_${safeId}`);
+      if (cachedSession) {
+        const parsed = JSON.parse(cachedSession);
+        const item = parsed?.recipe && typeof parsed.recipe === 'object' ? parsed.recipe : parsed;
+        if (item && typeof item === 'object') return item;
+      }
+    } catch (_) {}
+
+    try {
+      const cachedLocal = JSON.parse(localStorage.getItem('diaShefRecipesById') || '{}');
+      if (cachedLocal[safeId]) {
+        return cachedLocal[safeId];
+      }
+    } catch (_) {}
+
+    try {
+      const res = await fetch(`${FAVORITES_API_URL}/recipes/${encodeURIComponent(safeId)}`);
+      if (!res.ok) return null;
+      const raw = await res.json();
+      const item = raw?.recipe && typeof raw.recipe === 'object' ? raw.recipe : raw;
+      if (!item || typeof item !== 'object') return null;
+
+      sessionStorage.setItem(`recipe_${safeId}`, JSON.stringify(item));
+      return item;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function filterAndSortFavoriteCards() {
+    const container = document.querySelector('.likehtmldivdishes');
+    if (!container) return;
+
+    const cards = Array.from(container.children).filter(
+      (el) => el.tagName === 'DIV' && !el.classList.contains('empty-favorites-filter-msg')
+    );
+
+    cards.forEach((card, idx) => {
+      if (!card.dataset.addedOrder) {
+        card.dataset.addedOrder = String(idx + 1);
+      }
+    });
+
+    const sorted = [...cards].sort((a, b) => {
+      const aOrder = getOrderIndex(a);
+      const bOrder = getOrderIndex(b);
+      return currentSortKey === 'oldest' ? aOrder - bOrder : bOrder - aOrder;
+    });
+
+    sorted.forEach((card) => {
+      const cardId = getCardRecipeId(card);
+      const meta = recipeMetaById.get(cardId) || null;
+      const catKey = detectCategoryKey(card, meta);
+      const isVisible = currentCategoryKey === 'all' || catKey === currentCategoryKey;
+      card.style.display = isVisible ? '' : 'none';
+      container.appendChild(card);
+    });
+
+    let emptyMsg = container.querySelector('.empty-favorites-filter-msg');
+    const hasAnyVisible = sorted.some((card) => card.style.display !== 'none');
+
+    if (cards.length === 0) {
+      if (!emptyMsg) {
+        emptyMsg = document.createElement('p');
+        emptyMsg.className = 'empty-favorites-filter-msg';
+        container.appendChild(emptyMsg);
+      }
+      emptyMsg.textContent = 'У вас поки немає вподобаних рецептів.';
+    } else if (!hasAnyVisible) {
+      if (!emptyMsg) {
+        emptyMsg = document.createElement('p');
+        emptyMsg.className = 'empty-favorites-filter-msg';
+        container.appendChild(emptyMsg);
+      }
+      emptyMsg.textContent = 'У цій категорії поки немає улюблених страв.';
+    } else if (emptyMsg) {
+      emptyMsg.remove();
+    }
+  }
+
+  async function applyTwentyThreeCharLimitAndRecipeImages() {
+    const container = document.querySelector('.likehtmldivdishes');
+    if (!container) return;
+
+    const cards = Array.from(container.children).filter(
+      (el) => el.tagName === 'DIV' && !el.classList.contains('empty-favorites-filter-msg')
+    );
+
+    for (const card of cards) {
+      const cardId = getCardRecipeId(card);
+      const dishImg =
+        card.querySelector('.likehtmldivdishimg1') ||
+        card.querySelector('img:not(.likeImg):not(.vectorleaf):not(.vectorleafclock)');
+
+      const recipeData = cardId ? await fetchRecipeDetailsById(cardId) : null;
+      if (cardId && recipeData) {
+        recipeMetaById.set(cardId, recipeData);
+      }
+
+      if (dishImg && recipeData?.image) {
+        dishImg.src = resolveRecipeImage(recipeData.image);
+      }
+
+      const mealP = card.querySelector('.likehtmldivdishinfo p');
+      if (mealP && (recipeData?.meal_type || recipeData?.category)) {
+        mealP.textContent = recipeData.meal_type || recipeData.category;
+      }
+
+      card.querySelectorAll('p').forEach((p) => {
+        const text = p.textContent.trim();
+        if (!text) return;
+        p.textContent = truncateTwentyThree(text, MAX_LIKE_TEXT_LEN);
+        if (dishImg && recipeData?.title && !dishImg.alt) {
+          dishImg.alt = recipeData.title;
+        }
+      });
+    }
+
+    filterAndSortFavoriteCards();
+  }
+
+  document.addEventListener(
+    'click',
+    async (e) => {
+      const favTrigger = e.target.closest('.likepopular3, .likeImg, [data-favorite-btn]');
+      if (!favTrigger) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
+      const card = favTrigger.closest('.likehtmldivdishes > div');
+      const recipeId = String(
+        favTrigger.dataset.recipeId ||
+          favTrigger.querySelector?.('.likeImg')?.dataset.recipeId ||
+          (card ? getCardRecipeId(card) : '')
+      ).trim();
+
+      const currentIds = readFavoritesIds();
+      const updatedIds = currentIds.filter((id) => id !== recipeId);
+      writeFavoritesIds(updatedIds);
+
+      const img =
+        favTrigger.tagName === 'IMG'
+          ? favTrigger
+          : favTrigger.querySelector('img') || card?.querySelector('.likeImg');
+      if (img) {
+        img.src = 'img/уподобане 1.png';
+      }
+
+      if (card) {
+        card.remove();
+        filterAndSortFavoriteCards();
+      }
+
+      if (typeof window.refreshAllHeartsState === 'function') {
+        window.refreshAllHeartsState();
+      }
+
+      await removeFavoriteOnBackend(recipeId);
+    },
+    true
   );
 
-  categoryButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      categoryButtons.forEach(btn => btn.classList.remove('active-category'));
-      button.classList.add('active-category');
-    });
-  });
-});
   document.addEventListener('DOMContentLoaded', () => {
-    const sortButton = document.querySelector('.likehtmldivtitlebutton5');
-    const sortDropdown = document.getElementById('sortDropdown');
-    const sortOptions = document.querySelectorAll('.sort-option');
-    const sortCurrentText = sortButton.querySelector('.sort-current-text');
-    if (sortButton && sortDropdown) {
-        sortButton.addEventListener('click', (e) => {
-            e.stopPropagation();
-            sortDropdown.classList.toggle('hidden1');
-        });
-    }
-    sortOptions.forEach(option => {
-        option.addEventListener('click', (e) => {
-            const selectedText = e.target.textContent.trim();
-            if (sortCurrentText) {
-                sortCurrentText.textContent = selectedText;
-            }
-            sortDropdown.classList.add('hidden1');
-            console.log('Сортування:', selectedText);
-        });
-    });
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.sort-dropdown-container')) {
-            if (sortDropdown) {
-                sortDropdown.classList.add('hidden1');
-            }
+    const categoryButtons = document.querySelectorAll(
+      '.likehtmldivtitlebutton1, .likehtmldivtitlebutton2, .likehtmldivtitlebutton3, .likehtmldivtitlebutton4'
+    );
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        categoryButtons.forEach((btn) => btn.classList.remove('active-category'));
+        button.classList.add('active-category');
+
+        const label = button.textContent.trim().toLowerCase();
+        if (button.dataset.category) {
+          currentCategoryKey = button.dataset.category;
+        } else if (label.includes('снідан')) {
+          currentCategoryKey = 'breakfast';
+        } else if (label.includes('обід')) {
+          currentCategoryKey = 'lunch';
+        } else if (label.includes('вечер')) {
+          currentCategoryKey = 'dinner';
+        } else {
+          currentCategoryKey = 'all';
         }
+
+        filterAndSortFavoriteCards();
+      });
     });
-});
+
+    const sortButton = document.querySelector('.likehtmldivtitlebutton5');
+    const sortCurrentText = sortButton?.querySelector('.sort-current-text');
+
+    if (sortButton) {
+      sortButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
+        if (currentSortKey === 'newest') {
+          currentSortKey = 'oldest';
+          if (sortCurrentText) sortCurrentText.textContent = 'Старіші';
+        } else {
+          currentSortKey = 'newest';
+          if (sortCurrentText) sortCurrentText.textContent = 'Спочатку нові';
+        }
+
+        filterAndSortFavoriteCards();
+      }, true);
+    }
+
+    setTimeout(() => {
+      applyTwentyThreeCharLimitAndRecipeImages();
+    }, 120);
+  });
+})();
 </script>
 <script src="js/script.js"></script>
 </body>

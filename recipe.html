@@ -222,6 +222,334 @@
         </div>
       </div>
     </header>
+    <script>
+      window.addEventListener('scroll', function () {
+        const header = document.querySelector('.top');
+        if (!header) return;
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      const INGREDIENT_IMAGE_MAP = [
+        { keywords: ['куряч', 'курк', 'філе', 'курица', 'курин'], img: 'img/куряче філе.png' },
+        { keywords: ['кіноа', 'киноа'], img: 'img/Кіноа.png' },
+        { keywords: ['помідор', 'чері', 'черри', 'томат'], img: 'img/Помідори чері.png' },
+        { keywords: ['огірок', 'огірк', 'огурец', 'огурц'], img: 'img/Огірок.png' },
+        { keywords: ['авокадо'], img: 'img/Авокадо.png' },
+        { keywords: ['салат', 'мікс', 'листя', 'рукола', 'шпинат'], img: 'img/Салат.png' },
+        { keywords: ['оливков', 'олія', 'масло'], img: 'img/Оливкова олія.png' },
+        { keywords: ['лимон'], img: 'img/Лимонний сік.png' },
+        { keywords: ['сіль', 'перець', 'спец', 'приправ'], img: 'img/Сіль, перець, спеції.png' },
+      ];
+
+      function matchIngredientImage(nameText) {
+        const lower = String(nameText || '').toLowerCase();
+        if (!lower) return '';
+        for (const entry of INGREDIENT_IMAGE_MAP) {
+          if (entry.keywords.some((kw) => lower.includes(kw))) {
+            return entry.img;
+          }
+        }
+        return '';
+      }
+
+      function resolveAsset(path) {
+        if (!path) return '';
+        const clean = String(path).trim();
+        if (/^(https?:\/\/|data:|blob:)/i.test(clean)) {
+          return clean;
+        }
+        return clean.replace(/^(\.\.\/|\.\/)/, '');
+      }
+
+      function extractRecipe(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        if (Array.isArray(raw)) return raw[0] || null;
+        if (raw.recipe && typeof raw.recipe === 'object') return raw.recipe;
+        if (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data)) return raw.data;
+        return raw;
+      }
+
+      function parseListField(val, { splitByComma = false } = {}) {
+        if (Array.isArray(val)) return val;
+        if (typeof val === 'string' && val.trim()) {
+          try {
+            const parsed = JSON.parse(val);
+            if (Array.isArray(parsed)) return parsed;
+          } catch (_) {}
+          const pattern = splitByComma ? /\r?\n|;|,/ : /\r?\n|;|,/;
+          return val
+            .split(pattern)
+            .map((s) => s.trim())
+            .filter(Boolean);
+        }
+        return null;
+      }
+
+      function renderDbRecipe(recipe, recipeId) {
+        if (!recipe || typeof recipe !== 'object') return;
+
+        const isDefaultFirstRecipe = String(recipeId) === '1';
+
+        const title =
+          recipe.title ??
+          recipe.name ??
+          `Рецепт #${recipeId}`;
+
+        const description =
+          recipe.description ??
+          recipe.short_description ??
+          '';
+
+        const imageSrc =
+          resolveAsset(
+            recipe.photo ??
+              recipe.image ??
+              recipe.image_url ??
+              recipe.photo_url
+          ) || 'img/Боул із куркою та кіноа.png';
+
+        document.title = `${title} — DiaShef`;
+
+        const mainImg = document.querySelector('.recipe1htmldivimg');
+        if (mainImg) {
+          mainImg.src = imageSrc;
+          mainImg.alt = title;
+          mainImg.style.width = '900px';
+          mainImg.style.height = '650px';
+          mainImg.style.objectFit = 'cover';
+        }
+
+        const h1 = document.querySelector('.recipe1htmlcontent h1');
+        if (h1) h1.textContent = title;
+
+        const descP = document.querySelector('.recipe1htmlp');
+        if (descP) descP.textContent = description;
+
+        const iconBlocks = document.querySelectorAll('.recipe1htmlicons > div');
+        const prepTimeVal = recipe.prep_time ?? recipe.cooking_time ?? recipe.time;
+        if (iconBlocks[0]?.querySelector('p') && prepTimeVal !== undefined && prepTimeVal !== null && prepTimeVal !== '') {
+          iconBlocks[0].querySelector('p').textContent = String(prepTimeVal).includes('хв')
+            ? String(prepTimeVal)
+            : `${prepTimeVal} хв`;
+        }
+
+        const diffVal = recipe.difficulty;
+        if (iconBlocks[1]?.querySelector('p') && diffVal !== undefined && diffVal !== null && String(diffVal).trim() !== '') {
+          iconBlocks[1].querySelector('p').textContent = String(diffVal);
+        }
+
+        const servingsVal = recipe.servings;
+        if (iconBlocks[2]?.querySelector('p') && servingsVal !== undefined && servingsVal !== null && servingsVal !== '') {
+          const numServings = Number(servingsVal);
+          if (String(servingsVal).includes('порц')) {
+            iconBlocks[2].querySelector('p').textContent = String(servingsVal);
+          } else if (Number.isFinite(numServings)) {
+            iconBlocks[2].querySelector('p').textContent = `${numServings} ${numServings === 1 ? 'порція' : 'порції'}`;
+          } else {
+            iconBlocks[2].querySelector('p').textContent = `${servingsVal} порції`;
+          }
+        }
+
+        const infoBlocks = document.querySelectorAll('.recipe1htmldishinfo > div');
+        const kcalVal = recipe.calories;
+        if (infoBlocks[0]?.querySelector('.recipe1htmldishinfop1') && kcalVal !== undefined && kcalVal !== null && kcalVal !== '') {
+          infoBlocks[0].querySelector('.recipe1htmldishinfop1').textContent = String(kcalVal);
+        }
+
+        const carbsVal = recipe.carbs;
+        if (infoBlocks[1]?.querySelector('.recipe1htmldishinfop1') && carbsVal !== undefined && carbsVal !== null && carbsVal !== '') {
+          infoBlocks[1].querySelector('.recipe1htmldishinfop1').textContent = String(carbsVal).includes('г')
+            ? String(carbsVal)
+            : `${carbsVal}г`;
+        }
+
+        const protVal = recipe.proteins;
+        if (infoBlocks[2]?.querySelector('.recipe1htmldishinfop1') && protVal !== undefined && protVal !== null && protVal !== '') {
+          infoBlocks[2].querySelector('.recipe1htmldishinfop1').textContent = String(protVal).includes('г')
+            ? String(protVal)
+            : `${protVal}г`;
+        }
+
+        const fatsVal = recipe.fats;
+        if (infoBlocks[3]?.querySelector('.recipe1htmldishinfop1') && fatsVal !== undefined && fatsVal !== null && fatsVal !== '') {
+          infoBlocks[3].querySelector('.recipe1htmldishinfop1').textContent = String(fatsVal).includes('г')
+            ? String(fatsVal)
+            : `${fatsVal}г`;
+        }
+
+        const twoCols = document.querySelector('.recipe1htmldiv2');
+        if (twoCols) {
+          twoCols.style.display = 'flex';
+          twoCols.style.justifyContent = 'space-between';
+          twoCols.style.alignItems = 'flex-start';
+          twoCols.style.gap = '48px';
+        }
+
+        const leftCol = document.querySelector('.recipe1htmldiv2left');
+        const rightCol = document.querySelector('.recipe1htmldiv2right');
+        if (leftCol) leftCol.style.flex = '1 1 0';
+        if (rightCol) rightCol.style.flex = '1 1 0';
+
+        const recBlock = leftCol?.querySelector('.recipe1htmldiv2leftrec');
+        if (!isDefaultFirstRecipe && recBlock) {
+          recBlock.remove();
+        }
+
+        const ingredientsList = parseListField(recipe.ingredients, { splitByComma: true });
+        if (leftCol && ingredientsList && ingredientsList.length > 0) {
+          leftCol
+            .querySelectorAll('.recipe1htmldiv2leftingridients, .recipe1htmldiv2left > hr')
+            .forEach((el) => el.remove());
+
+          const currentRecBlock = leftCol.querySelector('.recipe1htmldiv2leftrec');
+
+          ingredientsList.forEach((ing, idx) => {
+            const ingName =
+              typeof ing === 'string'
+                ? ing
+                : (ing?.name || ing?.title || ing?.ingredient || `Інгредієнт ${idx + 1}`);
+            const ingAmount =
+              typeof ing === 'object' && ing !== null
+                ? (ing.amount || ing.quantity || ing.weight || '')
+                : '';
+            const explicitImg =
+              typeof ing === 'object' && ing !== null ? resolveAsset(ing.photo || ing.image || ing.img) : '';
+            const ingImg = explicitImg || matchIngredientImage(ingName);
+
+            const row = document.createElement('div');
+            row.className = 'recipe1htmldiv2leftingridients';
+            row.style.display = 'flex';
+            row.style.alignItems = 'center';
+            row.style.marginBottom = idx < ingredientsList.length - 1 ? '30px' : '0';
+            row.innerHTML = `
+              ${ingImg ? `<img src="${ingImg}" alt="" />` : ''}
+              <p>${ingName}</p>
+              <p class="recipe1htmldiv2leftingridientsp2">${ingAmount}</p>
+            `;
+            const hr = document.createElement('hr');
+
+            if (currentRecBlock) {
+              leftCol.insertBefore(row, currentRecBlock);
+              leftCol.insertBefore(hr, currentRecBlock);
+            } else {
+              leftCol.appendChild(row);
+              leftCol.appendChild(hr);
+            }
+          });
+        }
+
+        const stepsList = parseListField(recipe.steps, { splitByComma: true });
+        const stepsContainer = document.querySelector('.recipe1htmldiv2righttext');
+        if (stepsContainer && stepsList && stepsList.length > 0) {
+          stepsContainer.innerHTML = '';
+
+          const limitedSteps = stepsList.slice(0, 10);
+
+          limitedSteps.forEach((step, idx) => {
+            const stepNum = idx + 1;
+            const stepText =
+              typeof step === 'string'
+                ? step
+                : (step?.description || step?.text || step?.instruction || step?.title || '');
+            const stepImg =
+              typeof step === 'object' && step !== null && (step.photo || step.image || step.img)
+                ? resolveAsset(step.photo || step.image || step.img)
+                : '';
+
+            const stepBlock = document.createElement('div');
+            stepBlock.className = 'recipe-step-item';
+            stepBlock.style.marginBottom = idx < limitedSteps.length - 1 ? '70px' : '0';
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'recipe1htmldiv2righttext2';
+            headerDiv.style.display = 'flex';
+            headerDiv.style.alignItems = 'center';
+            headerDiv.style.gap = '14px';
+            headerDiv.innerHTML = `
+              <p class="recipe1htmlnumber">${stepNum}</p>
+              <p class="recipe1htmlrighttitle2">Крок ${stepNum}</p>
+            `;
+
+            const bodyRow = document.createElement('div');
+            bodyRow.style.display = 'flex';
+            bodyRow.style.alignItems = 'flex-start';
+            bodyRow.style.justifyContent = 'space-between';
+            bodyRow.style.gap = '24px';
+            bodyRow.style.marginTop = '14px';
+
+            const textP = document.createElement('p');
+            textP.className = 'recipe1htmlrighttitle2text';
+            textP.style.flex = '1 1 auto';
+            textP.style.margin = '0';
+            textP.textContent = stepText;
+
+            bodyRow.appendChild(textP);
+
+            if (stepImg) {
+              const imgEl = document.createElement('img');
+              imgEl.className = 'recipephotoo';
+              imgEl.src = stepImg;
+              imgEl.alt = '';
+              bodyRow.appendChild(imgEl);
+            }
+
+            stepBlock.appendChild(headerDiv);
+            stepBlock.appendChild(bodyRow);
+            stepsContainer.appendChild(stepBlock);
+          });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        const rawId = String(params.get('id') || '1').trim();
+        const numericId = Number(rawId);
+
+        if (rawId === '1' || numericId === 1) return;
+
+        if (!Number.isFinite(numericId) || numericId < 2) return;
+
+        const API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+        let cached = null;
+
+        try {
+          const s = sessionStorage.getItem(`recipe_${rawId}`);
+          if (s) cached = extractRecipe(JSON.parse(s));
+        } catch (_) {}
+
+        if (!cached) {
+          try {
+            const map = JSON.parse(localStorage.getItem('diaShefRecipesById') || '{}');
+            if (map[rawId]) cached = extractRecipe(map[rawId]);
+          } catch (_) {}
+        }
+
+        if (cached) {
+          renderDbRecipe(cached, rawId);
+        }
+
+        try {
+          const res = await fetch(`${API_URL}/recipes/${encodeURIComponent(rawId)}`, {
+            cache: 'no-store',
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const fresh = extractRecipe(json);
+            if (fresh && typeof fresh === 'object') {
+              const merged = { ...(cached || {}), ...fresh };
+              sessionStorage.setItem(`recipe_${rawId}`, JSON.stringify(merged));
+              renderDbRecipe(merged, rawId);
+            }
+          }
+        } catch (err) {
+          console.error(`Помилка завантаження рецепта #${rawId} з БД:`, err);
+        }
+      });
+    </script>
     <script src="js/script.js"></script>
   </body>
 </html>
