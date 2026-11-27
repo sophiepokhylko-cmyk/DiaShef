@@ -38,7 +38,7 @@
             </button>
             <p>Я погоджуюсь з умовами використання та політикою конфіденційності</p>
           </div>
-          <a href="../account.html" class="register">Зареєструватися →</a>
+          <a href="#" class="register">Зареєструватися →</a>
           <div class="signlogdivOR">
             <hr>
             <p>Або</p>
@@ -50,7 +50,7 @@
     <script src="../js/script.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        const REGISTER_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+        const API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
         const ACCOUNT_PAGE_URL = '../account.html';
         const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -59,25 +59,31 @@
         const emailInput = document.querySelector('.gmail input');
         const passwordInput = document.getElementById('passwordInput');
         const confirmPasswordInput = document.getElementById('confirmPasswordInput');
-
         const toggleBtn1 = document.getElementById('toggleBtn1');
         const toggleBtn2 = document.getElementById('toggleBtn2');
-
         const rememberBtn = document.getElementById('remember-btn');
         const checkboxImg = document.getElementById('checkbox-img');
 
         let isAccepted = false;
 
+        function normalizeEmail(value) {
+          return String(value || '').trim().toLowerCase();
+        }
+
         function isValidEmail(value) {
           return EMAIL_REGEX.test(String(value || '').trim());
+        }
+
+        function isEmailInLocalDb(email) {
+          const target = normalizeEmail(email);
+          const dbUsers = window.DiaShefAuth?.readUsersDb?.() || [];
+          return dbUsers.some((u) => normalizeEmail(u?.email) === target);
         }
 
         if (rememberBtn) {
           rememberBtn.addEventListener('click', () => {
             isAccepted = !isAccepted;
-            if (checkboxImg) {
-              checkboxImg.style.opacity = isAccepted ? '1' : '0.4';
-            }
+            if (checkboxImg) checkboxImg.style.opacity = isAccepted ? '1' : '0.4';
           });
         }
 
@@ -93,15 +99,32 @@
           });
         }
 
-        async function persistAccountToBackend(accountData) {
+        
+        async function checkEmailExistsOnServer(email) {
+          const target = normalizeEmail(email);
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 7000);
+            const res = await fetch(`${API_URL}/users`, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) return false;
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : (data.users ?? data.items ?? data.data ?? []);
+            return list.some((u) => normalizeEmail(u?.email) === target);
+          } catch (_) {
+            return false;
+          }
+        }
+
+        async function registerOnServer(accountData) {
           const endpoints = ['/auth/register', '/register', '/users'];
           for (const path of endpoints) {
             try {
               const controller = new AbortController();
-              const timer = setTimeout(() => controller.abort(), 4500);
-              const res = await fetch(`${REGISTER_API_URL}${path}`, {
+              const timer = setTimeout(() => controller.abort(), 8000);
+              const res = await fetch(`${API_URL}${path}`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
                   email: accountData.email,
                   password: accountData.password,
@@ -111,26 +134,41 @@
               });
               clearTimeout(timer);
 
+              const rawText = await res.text().catch(() => '');
+              let body = {};
+              try { body = rawText ? JSON.parse(rawText) : {}; } catch (_) {}
+              const fullMsg = `${JSON.stringify(body)} ${rawText}`.toLowerCase();
+
+              if (
+                res.status === 409 ||
+                fullMsg.includes('exist') ||
+                fullMsg.includes('already') ||
+                fullMsg.includes('duplicate') ||
+                fullMsg.includes('unique') ||
+                fullMsg.includes('зареєстр') ||
+                fullMsg.includes('існує')
+              ) {
+                return { status: 'EXISTS' };
+              }
+
               if (res.ok) {
-                const payload = await res.json().catch(() => ({}));
-                const serverId =
-                  payload?.id ??
-                  payload?.user?.id ??
-                  payload?.user_id ??
-                  payload?.data?.id ??
-                  accountData.id;
-                return { ...accountData, id: String(serverId) };
+                const userObj = body?.user || body?.data || body || {};
+                const serverId = userObj?.id ?? userObj?._id ?? userObj?.user_id ?? body?.id ?? accountData.id;
+                return {
+                  status: 'OK',
+                  account: { ...accountData, id: String(serverId) },
+                };
               }
             } catch (_) {}
           }
-          return accountData;
+          return { status: 'LOCAL_ONLY', account: accountData };
         }
 
-        function finishAuthAndGoToAccount(accountPayload) {
-          const savedLocal = window.DiaShefAuth?.saveUserToDb
-            ? window.DiaShefAuth.saveUserToDb(accountPayload)
-            : accountPayload;
-          window.DiaShefAuth?.writeAccountSession(savedLocal);
+        function saveAndRedirect(account) {
+          const saved = window.DiaShefAuth?.saveUserToDb
+            ? window.DiaShefAuth.saveUserToDb(account)
+            : account;
+          window.DiaShefAuth?.writeAccountSession?.(saved);
           window.location.href = ACCOUNT_PAGE_URL;
         }
 
@@ -169,17 +207,42 @@
             }
             if (!isValid) return;
 
-            registerButton.style.pointerEvents = 'none';
-            const baseAccount = {
-              id: `user-${Date.now()}`,
-              email,
-              password,
-              provider: 'email',
-              remember: true,
-            };
+            if (isEmailInLocalDb(email)) {
+              showError(emailInput, 'Ця електронна пошта вже зайнята. Перейдіть на сторінку входу.');
+              return;
+            }
 
-            const finalAccount = await persistAccountToBackend(baseAccount);
-            finishAuthAndGoToAccount(finalAccount);
+            registerButton.style.pointerEvents = 'none';
+            const prevText = registerButton.textContent;
+            registerButton.textContent = 'Перевірка...';
+
+            try {
+
+              const existsOnServer = await checkEmailExistsOnServer(email);
+              if (existsOnServer) {
+                showError(emailInput, 'Ця електронна пошта вже зайнята. Перейдіть на сторінку входу.');
+                return;
+              }
+
+              const newAccount = {
+                id: `user-${Date.now()}`,
+                email,
+                password,
+                provider: 'email',
+                remember: true,
+              };
+
+              const regRes = await registerOnServer(newAccount);
+              if (regRes.status === 'EXISTS') {
+                showError(emailInput, 'Ця електронна пошта вже зайнята. Перейдіть на сторінку входу.');
+                return;
+              }
+
+              saveAndRedirect(regRes.account);
+            } finally {
+              registerButton.style.pointerEvents = 'auto';
+              registerButton.textContent = prevText;
+            }
           });
         }
 
@@ -192,54 +255,60 @@
             let googleEmail = isValidEmail(typedEmail) ? typedEmail : '';
 
             if (!googleEmail) {
-              const promptEmail = window.prompt(
-                'Введіть вашу Google електронну пошту для входу:',
-                'user@gmail.com'
-              );
+              const promptEmail = window.prompt('Введіть вашу Google електронну пошту для реєстрації:', '');
               if (promptEmail === null) return;
               googleEmail = String(promptEmail).trim();
             }
 
             if (!isValidEmail(googleEmail)) {
-              showError(
-                googleButton,
-                'Введіть коректну електронну пошту Google (наприклад, name@gmail.com)'
-              );
+              showError(googleButton, 'Введіть коректну електронну пошту Google');
+              return;
+            }
+
+            if (isEmailInLocalDb(googleEmail)) {
+              showError(googleButton, 'Ця пошта Google вже зайнята. Увійдіть в акаунт.');
               return;
             }
 
             googleButton.disabled = true;
-            const existingUsers = window.DiaShefAuth?.readUsersDb?.() || [];
-            const foundUser = existingUsers.find(
-              (u) => String(u.email).trim().toLowerCase() === googleEmail.toLowerCase()
-            );
+            try {
+              const existsOnServer = await checkEmailExistsOnServer(googleEmail);
+              if (existsOnServer) {
+                showError(googleButton, 'Ця пошта Google вже зайнята. Увійдіть в акаунт.');
+                return;
+              }
 
-            const googleAccount = await persistAccountToBackend({
-              id: foundUser?.id || `google-${Date.now()}`,
-              email: googleEmail,
-              password: foundUser?.password || 'google_oauth_user',
-              provider: 'google',
-              remember: true,
-            });
+              const newAccount = {
+                id: `google-${Date.now()}`,
+                email: googleEmail,
+                password: 'google_oauth_user',
+                provider: 'google',
+                remember: true,
+              };
 
-            finishAuthAndGoToAccount(googleAccount);
+              const regRes = await registerOnServer(newAccount);
+              if (regRes.status === 'EXISTS') {
+                showError(googleButton, 'Ця пошта Google вже зайнята. Увійдіть в акаунт.');
+                return;
+              }
+
+              saveAndRedirect(regRes.account);
+            } finally {
+              googleButton.disabled = false;
+            }
           });
         }
 
         function showError(element, message) {
           if (!element) return;
-
           const errorDiv = document.createElement('div');
           errorDiv.className = 'error-message';
           errorDiv.style.color = '#ff4d4d';
           errorDiv.style.fontSize = '12px';
           errorDiv.style.marginTop = '4px';
           errorDiv.textContent = message;
-
           const parentContainer = element.closest('.gmail, .password, .password2, .signlpgdivaccept, .google');
-          if (parentContainer) {
-            parentContainer.insertAdjacentElement('afterend', errorDiv);
-          }
+          if (parentContainer) parentContainer.insertAdjacentElement('afterend', errorDiv);
         }
 
         function removeErrors() {
@@ -247,5 +316,6 @@
         }
       });
     </script>
+    <script src="../js/script.js"></script>
   </body>
 </html>

@@ -1383,3 +1383,47 @@ document.addEventListener('DOMContentLoaded', function () {
   applyUrlFiltersToRecipesPage();
   loadAllRecipes();
 });
+function saveUserToDb(user) {
+  if (!user || !user.email) return user;
+  const emailLower = String(user.email).trim().toLowerCase();
+  const db = readUsersDb();
+  const existingIdx = db.findIndex((u) => String(u.email).trim().toLowerCase() === emailLower);
+  const prevUser = existingIdx >= 0 ? db[existingIdx] : {};
+  const nextPassword =
+    user.password !== undefined && String(user.password) !== ''
+      ? String(user.password)
+      : String(prevUser.password ?? '');
+
+  const normalizedUser = {
+    ...prevUser,
+    ...user,
+    id: String(
+      user.id ||
+        prevUser.id ||
+        `user-${btoa(unescape(encodeURIComponent(emailLower))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || Date.now()}`
+    ),
+    email: String(user.email).trim(),
+    password: nextPassword,
+    remember: user.remember !== undefined ? Boolean(user.remember) : Boolean(prevUser.remember),
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (existingIdx >= 0) {
+    db[existingIdx] = normalizedUser;
+  } else {
+    db.push(normalizedUser);
+  }
+  localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
+  return normalizedUser;
+}
+function isUserRegisteredOrLoggedIn() {
+  try {
+    const session = readAccountSession();
+    if (session && (session.email || session.id)) return true;
+
+    const userId = localStorage.getItem('userId') || localStorage.getItem('user_id');
+    return Boolean(userId && userId !== 'demo-user');
+  } catch (_) {
+    return false;
+  }
+}
