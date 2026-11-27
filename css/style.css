@@ -724,6 +724,7 @@ body {
 .apply-btn:active {
     transform: scale(0.98);
 }
+
 .recipesmaindishes1 {
     padding: 35px;
     display: flex;
@@ -3974,4 +3975,21 @@ body {
     padding-right: 16px;
     padding-bottom: 12px;
   }
+}
+.recipesmaindishes .recipe-card-item[data-card-index]:not([data-card-index="1"]) {
+    margin-top: 16px;
+}
+
+[class^="recipesmaindishes"].recipe-card-item {
+    padding: 35px;
+    display: flex;
+    margin-left: 540px;
+    border-radius: 41.5px;
+    position: relative;
+    width: 1172px;
+    flex-direction: column;
+    height: 253px;
+    background-color: #FCFAF2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
 }

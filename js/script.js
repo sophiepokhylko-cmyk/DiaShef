@@ -354,16 +354,6 @@ function normalizeRecipeFromDb(rawItem, fallbackId = null) {
   };
 }
 
-function hasCompleteRecipeDetails(recipe) {
-  if (!recipe || typeof recipe !== 'object') return false;
-  return Boolean(
-    String(recipe.title || '').trim() &&
-      (recipe.description !== undefined ||
-        recipe.ingredients !== undefined ||
-        recipe.steps !== undefined)
-  );
-}
-
 async function fetchRecipeByIdFromBackend(recipeId, { forceRefresh = false } = {}) {
   const safeId = String(recipeId ?? '').trim();
   if (!safeId) return null;
@@ -1150,19 +1140,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  async function enrichIncompleteRecipes(list) {
-    const targets = list.filter((r) => String(r.id) !== '1' && !hasCompleteRecipeDetails(r));
-    if (!targets.length) return list;
-
-    const enrichedById = new Map();
-    await runWithConcurrency(targets, 6, async (rec) => {
-      const fresh = await fetchRecipeByIdFromBackend(rec.id, { forceRefresh: true });
-      if (fresh) enrichedById.set(String(rec.id), { ...rec, ...fresh });
-    });
-
-    return list.map((rec) => enrichedById.get(String(rec.id)) || rec);
-  }
-
   function buildOrderedRecipes(rawItems) {
     const fixedFirst = getFixedFirstRecipe();
     const otherRecipes = [];
@@ -1210,13 +1187,6 @@ document.addEventListener('DOMContentLoaded', function () {
       allRecipes = buildOrderedRecipes(raw);
       persistRecipesCache(allRecipes);
       renderPage(currentPage);
-
-      const enriched = await enrichIncompleteRecipes(allRecipes);
-      if (enriched !== allRecipes) {
-        allRecipes = enriched;
-        persistRecipesCache(allRecipes);
-        renderPage(currentPage);
-      }
     } catch (err) {
       if (err?.name !== 'AbortError') {
         console.error('Не вдалося завантажити список рецептів з бекенду:', err);
@@ -1224,13 +1194,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  function buildCardElement(recipe, globalIndex) {
+  function buildCardElement(recipe, globalIndex, slotIndex = 0) {
     const card = templateCard.cloneNode(true);
     const sequentialNumber = globalIndex + 1;
     const recipeId = String(recipe.id ?? sequentialNumber);
     const isFixedFirst = Boolean(recipe._isFixedFirst || recipeId === '1');
 
-    card.className = `recipesmaindishes${sequentialNumber}`;
+    const visualSlot = (slotIndex % CARDS_PER_PAGE) + 1;
+    card.className = `recipesmaindishes${visualSlot}`;
     card.dataset.recipeId = recipeId;
 
     const photo = card.querySelector('.photodish');
@@ -1299,7 +1270,7 @@ document.addEventListener('DOMContentLoaded', function () {
       frag.appendChild(emptyMsg);
     } else {
       pageItems.forEach((recipe, idx) => {
-        frag.appendChild(buildCardElement(recipe, startIdx + idx));
+        frag.appendChild(buildCardElement(recipe, startIdx + idx, idx));
       });
     }
 
@@ -1310,13 +1281,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     dishesContainer.insertBefore(frag, paginationBox);
 
-    const pageBtns = paginationBox.querySelectorAll(
-      '.recipesmaindishesbutton1, .recipesmaindishesbutton2, .recipesmaindishesbutton3'
+    const pageBtns = Array.from(
+      paginationBox.querySelectorAll(
+        '.recipesmaindishesbutton1, .recipesmaindishesbutton2, .recipesmaindishesbutton3'
+      )
     );
+    const pagesPerGroup = pageBtns.length || 3;
+    const groupIndex = Math.floor((currentPage - 1) / pagesPerGroup);
+    const startPage = groupIndex * pagesPerGroup + 1;
+
     pageBtns.forEach((btn, idx) => {
-      const pageNum = idx + 1;
-      btn.style.display = pageNum <= totalPages ? '' : 'none';
-      btn.classList.toggle('active-page', pageNum === currentPage);
+      const pageNum = startPage + idx;
+      if (pageNum <= totalPages) {
+        btn.style.display = '';
+        btn.textContent = String(pageNum);
+        btn.dataset.page = String(pageNum);
+        btn.classList.toggle('active-page', pageNum === currentPage);
+      } else {
+        btn.style.display = 'none';
+        delete btn.dataset.page;
+        btn.classList.remove('active-page');
+      }
     });
 
     if (paginationBox.style) {
@@ -1360,15 +1345,19 @@ document.addEventListener('DOMContentLoaded', function () {
     renderPage(1);
   });
 
-  const btnPage1 = paginationBox.querySelector('.recipesmaindishesbutton1');
-  const btnPage2 = paginationBox.querySelector('.recipesmaindishesbutton2');
-  const btnPage3 = paginationBox.querySelector('.recipesmaindishesbutton3');
   const btnPrev = paginationBox.querySelector('.chevronleft');
   const btnNext = paginationBox.querySelector('.chevronright');
 
-  btnPage1?.addEventListener('click', () => renderPage(1));
-  btnPage2?.addEventListener('click', () => renderPage(2));
-  btnPage3?.addEventListener('click', () => renderPage(3));
+  paginationBox
+    .querySelectorAll('.recipesmaindishesbutton1, .recipesmaindishesbutton2, .recipesmaindishesbutton3')
+    .forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetPage = Number(btn.dataset.page);
+        if (Number.isFinite(targetPage) && targetPage >= 1) {
+          renderPage(targetPage);
+        }
+      });
+    });
 
   btnPrev?.addEventListener('click', () => {
     if (currentPage > 1) renderPage(currentPage - 1);
@@ -1383,6 +1372,7 @@ document.addEventListener('DOMContentLoaded', function () {
   applyUrlFiltersToRecipesPage();
   loadAllRecipes();
 });
+
 function saveUserToDb(user) {
   if (!user || !user.email) return user;
   const emailLower = String(user.email).trim().toLowerCase();
@@ -1416,6 +1406,7 @@ function saveUserToDb(user) {
   localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
   return normalizedUser;
 }
+
 function isUserRegisteredOrLoggedIn() {
   try {
     const session = readAccountSession();
