@@ -89,35 +89,7 @@
   <h1 class="lowtext">Популярні рецепти</h1>
 
   <header class="low">
-    <div class="lowpopular">
-
-      <div class="recipe-card" data-recipe-id="1">
-        <img src="img/популярне1.png" alt="">
-        <button type="button" class="likepopular">
-          <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="1" alt="Вподобати" />
-        </button>
-      </div>
-
-      <div class="recipe-card" data-recipe-id="2">
-        <img src="img/популярне1.png" alt="">
-        <button type="button" class="likepopular">
-          <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="2" alt="Вподобати" />
-        </button>
-      </div>
-
-      <div class="recipe-card" data-recipe-id="3">
-        <img src="img/популярне1.png" alt="">
-        <button type="button" class="likepopular">
-          <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="3" alt="Вподобати" />
-        </button>
-      </div>
-
-      <div class="recipe-card" data-recipe-id="4">
-        <img src="img/популярне1.png" alt="">
-        <button type="button" class="likepopular">
-          <img src="img/уподобане 1.png" class="likeImg" data-recipe-id="4" alt="Вподобати" />
-        </button>
-      </div>
+    <div class="lowpopular likehtmldivdishes">
 
     </div>
   </header>
@@ -160,7 +132,299 @@
       © 2026 DiaShef. Усі права захищені.
     </div>
   </footer>
+<script>
+    (() => {
+      const POPULAR_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+      const FAV_IDS_KEY = 'diaShefFavorites';
+      const FAV_META_KEY = 'diaShefFavoritesMeta';
+      const RECIPES_CACHE_KEY = 'diaShefRecipesById';
+      const FALLBACK_IMG = 'img/Фото страви.png';
+      const HEART_EMPTY = 'img/уподобане 1.png';
+      const HEART_FILLED = 'img/уподобане заповнене.png';
 
+      function getDbImage(recipe, id) {
+        if (String(id) === '1') return 'img/Боул із куркою та кіноа.png';
+        const raw =
+          recipe?.photo ||
+          recipe?.image ||
+          recipe?.image_url ||
+          recipe?.photo_url ||
+          recipe?.img ||
+          '';
+        const clean = String(raw).trim();
+        if (!clean) return FALLBACK_IMG;
+        if (/^(https?:\/\/|data:|blob:)/i.test(clean)) return clean;
+        return clean.replace(/^(\.\.\/|\.\/)/, '');
+      }
+
+      function readFavIds() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(FAV_IDS_KEY) || '[]');
+          return Array.isArray(raw) ? raw.map(String) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function writeFavIds(ids) {
+        const unique = [...new Set(ids.map(String).filter(Boolean))];
+        localStorage.setItem(FAV_IDS_KEY, JSON.stringify(unique));
+        return unique;
+      }
+
+      function setHeartVisual(recipeId, isLiked) {
+        document
+          .querySelectorAll(`.low .popularbanner[data-recipe-id="${recipeId}"] .likepopular img`)
+          .forEach((img) => {
+            img.src = isLiked ? HEART_FILLED : HEART_EMPTY;
+            img.classList.toggle('is-liked', isLiked);
+          });
+      }
+
+      function addFavorite(recipeId) {
+        const id = String(recipeId ?? '').trim();
+        if (!id) return;
+
+        const ids = readFavIds();
+        if (!ids.includes(id)) {
+          ids.push(id);
+          writeFavIds(ids);
+        }
+
+        try {
+          const meta = JSON.parse(localStorage.getItem(FAV_META_KEY) || '{}');
+          const safeMeta = meta && typeof meta === 'object' ? meta : {};
+          const maxSeq = Object.values(safeMeta).reduce((max, item) => {
+            const seq =
+              typeof item === 'object' && item !== null
+                ? Number(item.seq ?? 0)
+                : Number(item ?? 0);
+            return Number.isFinite(seq) && seq > max ? seq : max;
+          }, 0);
+
+          if (!safeMeta[id]) {
+            safeMeta[id] = { addedAt: Date.now(), seq: maxSeq + 1 };
+            localStorage.setItem(FAV_META_KEY, JSON.stringify(safeMeta));
+          }
+        } catch (_) {}
+
+        try {
+          const card = document.querySelector(`.low .popularbanner[data-recipe-id="${id}"]`);
+          const cache = JSON.parse(localStorage.getItem(RECIPES_CACHE_KEY) || '{}');
+          const safeCache = cache && typeof cache === 'object' ? cache : {};
+          if (!safeCache[id] && card) {
+            safeCache[id] = {
+              id,
+              title:
+                card.querySelector('.likehtmldivdish1text')?.textContent?.trim() ||
+                `Рецепт #${id}`,
+              image:
+                card.querySelector('.likehtmldivdishimg1')?.getAttribute('src') || FALLBACK_IMG,
+              meal_type:
+                card.querySelector('.likehtmldivdishinfo p')?.textContent?.trim() || 'Обід',
+            };
+            localStorage.setItem(RECIPES_CACHE_KEY, JSON.stringify(safeCache));
+          }
+          if (safeCache[id]) {
+            sessionStorage.setItem(`recipe_${id}`, JSON.stringify(safeCache[id]));
+          }
+        } catch (_) {}
+
+        setHeartVisual(id, true);
+      }
+
+      function removeFavorite(recipeId) {
+        const id = String(recipeId ?? '').trim();
+        if (!id) return;
+
+        const updatedIds = readFavIds().filter((item) => item !== id);
+        writeFavIds(updatedIds);
+
+        try {
+          const meta = JSON.parse(localStorage.getItem(FAV_META_KEY) || '{}');
+          if (meta && typeof meta === 'object' && id in meta) {
+            delete meta[id];
+            localStorage.setItem(FAV_META_KEY, JSON.stringify(meta));
+          }
+        } catch (_) {}
+
+        setHeartVisual(id, false);
+      }
+
+      async function syncFavoriteBackend(recipeId, isLiked) {
+        const userId = localStorage.getItem('userId') || localStorage.getItem('user_id');
+        if (!userId || userId === 'demo-user' || !recipeId) return;
+        try {
+          await fetch(
+            `${POPULAR_API_URL}/users/${encodeURIComponent(userId)}/favorites/${encodeURIComponent(recipeId)}`,
+            { method: isLiked ? 'POST' : 'DELETE' }
+          );
+        } catch (_) {}
+      }
+
+      function buildPopularCard(recipe, idx) {
+        const id = String(recipe?.id ?? recipe?.recipe_id ?? idx + 1).trim();
+        const isFirst = id === '1';
+
+        const title = String(
+          isFirst
+            ? recipe?.title || recipe?.name || 'Боул із куркою та кіноа'
+            : recipe?.title || recipe?.name || `Рецепт #${id}`
+        ).trim();
+
+        const meal = String(recipe?.meal_type || recipe?.category || 'Обід').trim();
+
+        const rawTime =
+          recipe?.cooking_time ?? recipe?.prep_time ?? recipe?.time ?? (isFirst ? '35' : '20');
+        const time = String(rawTime).trim().replace(/^(\d+)$/, '$1 хв');
+
+        const rawKcal =
+          recipe?.calories ?? recipe?.kcal ?? (isFirst ? '420' : '295');
+        const kcal = String(rawKcal).trim().replace(/^(\d+)$/, '$1 ккал');
+
+        const rawCarbs =
+          recipe?.carbs ?? recipe?.carbohydrates ?? (isFirst ? '35' : '12');
+        const carbs = String(rawCarbs).trim().replace(/^(\d+(?:[.,]\d+)?)$/, '$1г вуглеводів');
+
+        const imgSrc = getDbImage(recipe, id);
+        const isFav = readFavIds().includes(id);
+
+        const card = document.createElement('div');
+        card.className = `likehtmldivdish${(idx % 4) + 1} popularbanner`;
+        card.dataset.recipeId = id;
+
+        card.innerHTML = `
+          <button class="likepopular" type="button" data-favorite-btn data-recipe-id="${id}" aria-label="Вподобати">
+            <img src="${isFav ? HEART_FILLED : HEART_EMPTY}" class="likeImg ${isFav ? 'is-liked' : ''}" data-recipe-id="${id}" alt="Вподобати" />
+          </button>
+          <a href="${isFirst ? 'recipes/recipe1.html' : `recipe.html?id=${encodeURIComponent(id)}`}">
+            <img class="likehtmldivdishimg1" src="${imgSrc}" alt="${title.replace(/"/g, '"')}">
+          </a>
+          <p class="likehtmldivdish1text">${title}</p>
+          <div class="likehtmldivdishinfo">
+            <div><img class="vectorleaf" src="img/VectorLeaf.png" alt=""><p>${meal}</p></div>
+            <div><img class="vectorleafclock" src="img/clock.png" alt=""><p>${time}</p></div>
+          </div>
+          <hr>
+          <div class="likehtmldivdishinfo2">
+            <div><img src="img/flame.png" alt=""><p>${kcal}</p></div>
+            <div><img src="img/wheat.png" alt=""><p>${carbs}</p></div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector('.likehtmldivdishimg1');
+        if (imgEl) {
+          imgEl.addEventListener(
+            'error',
+            () => {
+              imgEl.src = FALLBACK_IMG;
+            },
+            { once: true }
+          );
+        }
+
+        return card;
+      }
+
+      async function loadFourPopularRecipes() {
+        let list = [];
+        try {
+          const res = await fetch(`${POPULAR_API_URL}/recipes/`);
+          if (res.ok) {
+            const data = await res.json();
+            list = Array.isArray(data) ? data : (data.recipes ?? data.items ?? []);
+          }
+        } catch (_) {}
+
+        let first = list.find((r) => String(r?.id ?? r?.recipe_id) === '1');
+        if (!first) {
+          try {
+            const r1 = await fetch(`${POPULAR_API_URL}/recipes/1`);
+            if (r1.ok) {
+              const raw1 = await r1.json();
+              first = raw1?.recipe && typeof raw1.recipe === 'object' ? raw1.recipe : raw1;
+            }
+          } catch (_) {}
+        }
+
+        const fixedFirstDefault = {
+          id: 1,
+          title: 'Боул із куркою та кіноа',
+          meal_type: 'Обід',
+          cooking_time: '35 хв',
+          calories: '420 ккал',
+          carbs: '35г вуглеводів',
+        };
+
+        const mergedFirst = first
+          ? {
+              ...fixedFirstDefault,
+              ...first,
+              id: first.id ?? 1,
+              cooking_time:
+                first.cooking_time ?? first.prep_time ?? first.time ?? fixedFirstDefault.cooking_time,
+              calories: first.calories ?? first.kcal ?? fixedFirstDefault.calories,
+              carbs: first.carbs ?? first.carbohydrates ?? fixedFirstDefault.carbs,
+            }
+          : fixedFirstDefault;
+
+        const others = list.filter((r) => String(r?.id ?? r?.recipe_id) !== '1');
+        const result = [mergedFirst, ...others].slice(0, 4);
+
+        while (result.length < 4) {
+          const n = result.length + 1;
+          result.push({ id: n, title: `Рецепт #${n}`, image: FALLBACK_IMG });
+        }
+
+        return result;
+      }
+
+      document.addEventListener(
+        'click',
+        async (e) => {
+          const btn = e.target.closest('.low .likepopular, .low [data-favorite-btn]');
+          if (!btn) return;
+
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+
+          const card = btn.closest('.popularbanner');
+          const id = String(
+            btn.dataset.recipeId || card?.dataset.recipeId || ''
+          ).trim();
+          if (!id) return;
+
+          const isCurrentlyLiked = readFavIds().includes(id);
+          const nextLiked = !isCurrentlyLiked;
+
+          if (nextLiked) {
+            addFavorite(id);
+          } else {
+            removeFavorite(id);
+          }
+
+          await syncFavoriteBackend(id, nextLiked);
+        },
+        true
+      );
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const container = document.querySelector('.low .lowpopular');
+        if (!container) return;
+
+        const recipes = await loadFourPopularRecipes();
+        container.innerHTML = '';
+        recipes.forEach((recipe, idx) => container.appendChild(buildPopularCard(recipe, idx)));
+
+        const favSet = new Set(readFavIds());
+        document.querySelectorAll('.low .popularbanner').forEach((card) => {
+          const id = String(card.dataset.recipeId || '').trim();
+          setHeartVisual(id, favSet.has(id));
+        });
+      });
+    })();
+  </script>
   <script src="js/script.js"></script>
 </body>
 
