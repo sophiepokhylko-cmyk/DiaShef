@@ -80,6 +80,42 @@
           return dbUsers.some((u) => normalizeEmail(u?.email) === target);
         }
 
+        function generateSecurePassword(length = 16) {
+          const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+          const lower = 'abcdefghijkmnopqrstuvwxyz';
+          const digits = '23456789';
+          const symbols = '!@#$%^&*_-+=';
+          const allChars = upper + lower + digits + symbols;
+
+          const groups = [upper, lower, digits, symbols];
+          const chars = [];
+
+          const randomBytes = new Uint32Array(length + groups.length);
+          if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            window.crypto.getRandomValues(randomBytes);
+          } else {
+            for (let i = 0; i < randomBytes.length; i++) {
+              randomBytes[i] = Math.floor(Math.random() * 0xffffffff);
+            }
+          }
+
+          groups.forEach((group, idx) => {
+            chars.push(group[randomBytes[idx] % group.length]);
+          });
+
+          for (let i = 0; i < length - groups.length; i++) {
+            const byte = randomBytes[groups.length + i];
+            chars.push(allChars[byte % allChars.length]);
+          }
+
+          for (let i = chars.length - 1; i > 0; i--) {
+            const swapIdx = Math.floor(Math.random() * (i + 1));
+            [chars[i], chars[swapIdx]] = [chars[swapIdx], chars[i]];
+          }
+
+          return chars.join('');
+        }
+
         if (rememberBtn) {
           rememberBtn.addEventListener('click', () => {
             isAccepted = !isAccepted;
@@ -99,7 +135,6 @@
           });
         }
 
-        
         async function checkEmailExistsOnServer(email) {
           const target = normalizeEmail(email);
           try {
@@ -217,7 +252,6 @@
             registerButton.textContent = 'Перевірка...';
 
             try {
-
               const existsOnServer = await checkEmailExistsOnServer(email);
               if (existsOnServer) {
                 showError(emailInput, 'Ця електронна пошта вже зайнята. Перейдіть на сторінку входу.');
@@ -278,10 +312,12 @@
                 return;
               }
 
+              const generatedPassword = generateSecurePassword(16);
+
               const newAccount = {
                 id: `google-${Date.now()}`,
                 email: googleEmail,
-                password: 'google_oauth_user',
+                password: generatedPassword,
                 provider: 'google',
                 remember: true,
               };

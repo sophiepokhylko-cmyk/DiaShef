@@ -206,6 +206,7 @@
             removeErrors();
 
             const typedEmail = emailInput?.value.trim() || '';
+            const typedPassword = passwordInput?.value.trim() || '';
             let googleEmail = isValidEmail(typedEmail) ? typedEmail : '';
 
             if (!googleEmail) {
@@ -219,20 +220,49 @@
               return;
             }
 
+            let googlePassword = typedPassword;
+            if (!googlePassword) {
+              const promptPassword = window.prompt('Введіть пароль для входу в акаунт:', '');
+              if (promptPassword === null) return;
+              googlePassword = String(promptPassword).trim();
+            }
+
+            if (!googlePassword) {
+              showError(googleButton, 'Будь ласка, введіть пароль');
+              return;
+            }
+
             googleButton.disabled = true;
             try {
               const dbUsers = window.DiaShefAuth?.readUsersDb?.() || [];
               const localUser = dbUsers.find((u) => normalizeEmail(u?.email) === normalizeEmail(googleEmail));
 
               if (localUser) {
-                window.DiaShefAuth?.writeAccountSession?.(localUser);
+                if (localUser.password && localUser.password !== googlePassword) {
+                  showError(googleButton, 'Невірний пароль');
+                  return;
+                }
+                const persistedLocal = window.DiaShefAuth?.saveUserToDb
+                  ? window.DiaShefAuth.saveUserToDb({
+                      ...localUser,
+                      password: googlePassword || localUser.password,
+                      provider: 'google',
+                      remember: true,
+                    })
+                  : { ...localUser, password: googlePassword, provider: 'google', remember: true };
+
+                window.DiaShefAuth?.writeAccountSession?.(persistedLocal);
                 window.location.href = ACCOUNT_PAGE_URL;
                 return;
               }
 
-              const serverCheck = await verifyLoginOnServer(googleEmail, 'google_oauth_user');
+              const serverCheck = await verifyLoginOnServer(googleEmail, googlePassword);
               if (!serverCheck.found) {
                 showError(googleButton, 'Акаунт Google з цією поштою не знайдено. Спочатку зареєструйтеся.');
+                return;
+              }
+              if (!serverCheck.passwordOk) {
+                showError(googleButton, 'Невірний пароль');
                 return;
               }
 
@@ -240,11 +270,11 @@
                 ? window.DiaShefAuth.saveUserToDb({
                     id: serverCheck.user?.id,
                     email: googleEmail,
-                    password: 'google_oauth_user',
+                    password: googlePassword,
                     provider: 'google',
                     remember: true,
                   })
-                : { email: googleEmail, provider: 'google', remember: true };
+                : { email: googleEmail, password: googlePassword, provider: 'google', remember: true };
 
               window.DiaShefAuth?.writeAccountSession?.(persisted);
               window.location.href = ACCOUNT_PAGE_URL;
