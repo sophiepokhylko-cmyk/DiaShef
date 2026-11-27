@@ -696,7 +696,7 @@ async function hydrateFavoritesPage(prefetchedMap = null) {
   container.classList.toggle('has-scroll', favorites.length > 4);
 
   if (favorites.length === 0) {
-    container.innerHTML = '<p>У вас поки немає вподобаних рецептів.</p>';
+    container.innerHTML = '';
     return;
   }
 
