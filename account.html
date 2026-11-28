@@ -86,6 +86,7 @@
         </div>
     </header>
     <script src="js/script.js"></script>
+    <script src="js/script.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
         const ACCOUNT_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
@@ -95,37 +96,76 @@
         const changePasswordButton = document.querySelector('.changepasswordbutton');
         const logoutButton = document.querySelector('.logoutdivbutton');
 
-        let currentAccount = window.DiaShefAuth?.readAccountSession?.() || {
-          id: localStorage.getItem('userId') || 'local-default',
-          email: gmailDataEl?.textContent.trim() || 'maryana@gmail.com',
-          password: 'my_secure_password',
-          remember: true,
-        };
+        function resolveCurrentAccount() {
+          const session = window.DiaShefAuth?.readAccountSession?.();
+          const dbUsers = window.DiaShefAuth?.readUsersDb?.() || [];
 
+          if (session && session.email) {
+            const fromDb = dbUsers.find(
+              (u) => String(u.email).trim().toLowerCase() === String(session.email).trim().toLowerCase()
+            );
+            return {
+              ...fromDb,
+              ...session,
+              password: session.password || fromDb?.password || '',
+            };
+          }
+
+          return {
+            id: localStorage.getItem('userId') || 'local-default',
+            email: gmailDataEl?.textContent.trim() || 'maryana@gmail.com',
+            password: '',
+            remember: true,
+          };
+        }
+
+        let currentAccount = resolveCurrentAccount();
         let isEditing = false;
-        let realPassword = currentAccount.password || 'my_secure_password';
+        let realPassword = currentAccount.password || '';
 
         if (gmailDataEl && currentAccount.email) {
           gmailDataEl.textContent = currentAccount.email;
         }
 
+        if (currentAccount.email && window.DiaShefAuth?.saveUserToDb) {
+          currentAccount = window.DiaShefAuth.saveUserToDb(currentAccount);
+          realPassword = currentAccount.password || realPassword;
+        }
+
         async function syncAccountUpdate(updatedFields) {
+          const prevEmail = currentAccount.email;
           const nextAccount = {
             ...currentAccount,
             ...updatedFields,
             updatedAt: new Date().toISOString(),
           };
+
+          if (
+            prevEmail &&
+            nextAccount.email &&
+            prevEmail.trim().toLowerCase() !== nextAccount.email.trim().toLowerCase()
+          ) {
+            try {
+              const db = window.DiaShefAuth?.readUsersDb?.() || [];
+              const filtered = db.filter(
+                (u) => String(u.email).trim().toLowerCase() !== prevEmail.trim().toLowerCase()
+              );
+              localStorage.setItem('diaShefUsersDb', JSON.stringify(filtered));
+            } catch (_) {}
+          }
+
           const saved = window.DiaShefAuth?.saveUserToDb
             ? window.DiaShefAuth.saveUserToDb(nextAccount)
             : nextAccount;
-          currentAccount = saved;
-          realPassword = saved.password;
-          window.DiaShefAuth?.writeAccountSession(saved);
 
-          if (saved.id && saved.id !== 'demo-user') {
+          currentAccount = saved;
+          realPassword = saved.password || '';
+          window.DiaShefAuth?.writeAccountSession?.(saved);
+
+          if (saved.id && saved.id !== 'demo-user' && saved.id !== 'local-default') {
             try {
               const controller = new AbortController();
-              const timer = setTimeout(() => controller.abort(), 4500);
+              const timer = setTimeout(() => controller.abort(), 5000);
               await fetch(`${ACCOUNT_API_URL}/users/${encodeURIComponent(saved.id)}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
@@ -207,7 +247,7 @@
               passInput.type = passInput.type === 'password' ? 'text' : 'password';
             } else {
               if (passwordDataEl.textContent === '*************') {
-                passwordDataEl.textContent = realPassword;
+                passwordDataEl.textContent = realPassword || 'Пароль не задано';
               } else {
                 passwordDataEl.textContent = '*************';
               }
@@ -216,14 +256,15 @@
         });
 
         function performLogout() {
-          window.DiaShefAuth?.writeAccountSession(null);
+          if (currentAccount && currentAccount.email && window.DiaShefAuth?.saveUserToDb) {
+            window.DiaShefAuth.saveUserToDb(currentAccount);
+          }
+
+          window.DiaShefAuth?.writeAccountSession?.(null);
           localStorage.removeItem('diaShefUserAccount');
-          localStorage.removeItem('diaShefUsersDb');
           localStorage.removeItem('userId');
           localStorage.removeItem('user_id');
-          if (typeof applyLoginRedirectLinks === 'function') {
-            applyLoginRedirectLinks();
-          }
+
           window.location.href = 'index.html';
         }
 

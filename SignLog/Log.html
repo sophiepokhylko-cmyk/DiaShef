@@ -47,7 +47,7 @@
     <script src="../js/script.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        const LOGIN_API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
+        const API_URL = 'https://recipe-app-backend-6l3r.onrender.com';
         const ACCOUNT_PAGE_URL = '../account.html';
         const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -60,21 +60,18 @@
         const toggleBtn = document.getElementById('toggleBtn3');
         let isRememberChecked = false;
 
-        function isValidEmail(value) {
-          return EMAIL_REGEX.test(String(value || '').trim());
+        function normalizeEmail(value) {
+          return String(value || '').trim().toLowerCase();
         }
 
-        const existingSession = window.DiaShefAuth?.readAccountSession?.();
-        if (existingSession?.email && emailInput && !emailInput.value) {
-          emailInput.value = existingSession.email;
+        function isValidEmail(value) {
+          return EMAIL_REGEX.test(String(value || '').trim());
         }
 
         if (rememberBtn) {
           rememberBtn.addEventListener('click', () => {
             isRememberChecked = !isRememberChecked;
-            if (checkboxImg) {
-              checkboxImg.style.opacity = isRememberChecked ? '1' : '0.4';
-            }
+            if (checkboxImg) checkboxImg.style.opacity = isRememberChecked ? '1' : '0.4';
           });
         }
 
@@ -84,15 +81,15 @@
           });
         }
 
-        async function authenticateOnBackend(email, password) {
-          const endpoints = ['/auth/login', '/login'];
-          for (const path of endpoints) {
+        async function verifyLoginOnServer(email, password) {
+          const targetEmail = normalizeEmail(email);
+          for (const path of ['/auth/login', '/login']) {
             try {
               const controller = new AbortController();
-              const timer = setTimeout(() => controller.abort(), 4500);
-              const res = await fetch(`${LOGIN_API_URL}${path}`, {
+              const timer = setTimeout(() => controller.abort(), 7000);
+              const res = await fetch(`${API_URL}${path}`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({ email, password }),
                 signal: controller.signal,
               });
@@ -100,16 +97,41 @@
 
               if (res.ok) {
                 const payload = await res.json().catch(() => ({}));
-                const serverId =
-                  payload?.id ??
-                  payload?.user?.id ??
-                  payload?.user_id ??
-                  payload?.data?.id;
-                return { email, password, id: serverId ? String(serverId) : undefined };
+                const userObj = payload?.user || payload?.data || payload || {};
+                const serverId = userObj?.id ?? userObj?._id ?? userObj?.user_id ?? payload?.id;
+                return {
+                  found: true,
+                  passwordOk: true,
+                  user: { id: serverId ? String(serverId) : undefined, email, password },
+                };
               }
             } catch (_) {}
           }
-          return null;
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 7000);
+            const res = await fetch(`${API_URL}/users`, { signal: controller.signal });
+            clearTimeout(timer);
+            if (res.ok) {
+              const data = await res.json();
+              const list = Array.isArray(data) ? data : (data.users ?? data.items ?? data.data ?? []);
+              const serverUser = list.find((u) => normalizeEmail(u?.email) === targetEmail);
+              if (serverUser) {
+                const passwordOk = !serverUser.password || String(serverUser.password) === String(password);
+                return {
+                  found: true,
+                  passwordOk,
+                  user: {
+                    id: serverUser.id ? String(serverUser.id) : undefined,
+                    email: serverUser.email,
+                    password,
+                  },
+                };
+              }
+            }
+          } catch (_) {}
+
+          return { found: false, passwordOk: false };
         }
 
         if (loginButton) {
@@ -139,31 +161,42 @@
             }
             if (!isValid) return;
 
-            const dbUsers = window.DiaShefAuth?.readUsersDb?.() || [];
-            const matchedLocal = dbUsers.find(
-              (u) => String(u.email).trim().toLowerCase() === email.toLowerCase()
-            );
+            loginButton.style.pointerEvents = 'none';
+            const prevText = loginButton.textContent;
+            loginButton.textContent = 'Вхід...';
 
-            if (matchedLocal && matchedLocal.password && matchedLocal.password !== password) {
-              showError(passwordInput, 'Невірний пароль для цього акаунта');
-              return;
+            try {
+              const dbUsers = window.DiaShefAuth?.readUsersDb?.() || [];
+              const localUser = dbUsers.find((u) => normalizeEmail(u?.email) === normalizeEmail(email));
+              if (localUser) {
+                if (localUser.password && localUser.password !== password) {
+                  showError(passwordInput, 'Невірний пароль');
+                  return;
+                }
+                window.DiaShefAuth?.writeAccountSession?.(localUser);
+                window.location.href = ACCOUNT_PAGE_URL;
+                return;
+              }
+              const serverCheck = await verifyLoginOnServer(email, password);
+              if (!serverCheck.found) {
+                showError(emailInput, 'Акаунт із такою поштою не знайдено. Спочатку зареєструйтеся.');
+                return;
+              }
+              if (!serverCheck.passwordOk) {
+                showError(passwordInput, 'Невірний пароль');
+                return;
+              }
+
+              const persisted = window.DiaShefAuth?.saveUserToDb
+                ? window.DiaShefAuth.saveUserToDb({ ...serverCheck.user, remember: true })
+                : { ...serverCheck.user, remember: true };
+
+              window.DiaShefAuth?.writeAccountSession?.(persisted);
+              window.location.href = ACCOUNT_PAGE_URL;
+            } finally {
+              loginButton.style.pointerEvents = 'auto';
+              loginButton.textContent = prevText;
             }
-
-            const backendAuth = await authenticateOnBackend(email, password);
-            const accountPayload = {
-              id: backendAuth?.id || matchedLocal?.id,
-              email,
-              password,
-              provider: matchedLocal?.provider || 'email',
-              remember: true,
-            };
-
-            const persisted = window.DiaShefAuth?.saveUserToDb
-              ? window.DiaShefAuth.saveUserToDb(accountPayload)
-              : accountPayload;
-
-            window.DiaShefAuth?.writeAccountSession(persisted);
-            window.location.href = ACCOUNT_PAGE_URL;
           });
         }
 
@@ -173,60 +206,86 @@
             removeErrors();
 
             const typedEmail = emailInput?.value.trim() || '';
+            const typedPassword = passwordInput?.value.trim() || '';
             let googleEmail = isValidEmail(typedEmail) ? typedEmail : '';
 
             if (!googleEmail) {
-              const promptEmail = window.prompt(
-                'Введіть вашу Google електронну пошту для входу:',
-                'user@gmail.com'
-              );
+              const promptEmail = window.prompt('Введіть вашу Google електронну пошту для входу:', '');
               if (promptEmail === null) return;
               googleEmail = String(promptEmail).trim();
             }
 
             if (!isValidEmail(googleEmail)) {
-              showError(
-                googleButton,
-                'Введіть коректну електронну пошту Google (наприклад, name@gmail.com)'
-              );
+              showError(googleButton, 'Введіть коректну електронну пошту Google');
+              return;
+            }
+
+            let googlePassword = typedPassword;
+            if (!googlePassword) {
+              const promptPassword = window.prompt('Введіть пароль для входу в акаунт:', '');
+              if (promptPassword === null) return;
+              googlePassword = String(promptPassword).trim();
+            }
+
+            if (!googlePassword) {
+              showError(googleButton, 'Будь ласка, введіть пароль');
               return;
             }
 
             googleButton.disabled = true;
-            const dbUsers = window.DiaShefAuth?.readUsersDb?.() || [];
-            const matchedLocal = dbUsers.find(
-              (u) => String(u.email).trim().toLowerCase() === googleEmail.toLowerCase()
-            );
+            try {
+              const dbUsers = window.DiaShefAuth?.readUsersDb?.() || [];
+              const localUser = dbUsers.find((u) => normalizeEmail(u?.email) === normalizeEmail(googleEmail));
 
-            const backendAuth = await authenticateOnBackend(
-              googleEmail,
-              matchedLocal?.password || 'google_oauth_user'
-            );
+              if (localUser) {
+                if (localUser.password && localUser.password !== googlePassword) {
+                  showError(googleButton, 'Невірний пароль');
+                  return;
+                }
+                const persistedLocal = window.DiaShefAuth?.saveUserToDb
+                  ? window.DiaShefAuth.saveUserToDb({
+                      ...localUser,
+                      password: googlePassword || localUser.password,
+                      provider: 'google',
+                      remember: true,
+                    })
+                  : { ...localUser, password: googlePassword, provider: 'google', remember: true };
 
-            const persisted = window.DiaShefAuth?.saveUserToDb
-              ? window.DiaShefAuth.saveUserToDb({
-                  id: backendAuth?.id || matchedLocal?.id || `google-${Date.now()}`,
-                  email: googleEmail,
-                  password: matchedLocal?.password || 'google_oauth_user',
-                  provider: 'google',
-                  remember: true,
-                })
-              : {
-                  id: backendAuth?.id || matchedLocal?.id || `google-${Date.now()}`,
-                  email: googleEmail,
-                  password: matchedLocal?.password || 'google_oauth_user',
-                  provider: 'google',
-                  remember: true,
-                };
+                window.DiaShefAuth?.writeAccountSession?.(persistedLocal);
+                window.location.href = ACCOUNT_PAGE_URL;
+                return;
+              }
 
-            window.DiaShefAuth?.writeAccountSession(persisted);
-            window.location.href = ACCOUNT_PAGE_URL;
+              const serverCheck = await verifyLoginOnServer(googleEmail, googlePassword);
+              if (!serverCheck.found) {
+                showError(googleButton, 'Акаунт Google з цією поштою не знайдено. Спочатку зареєструйтеся.');
+                return;
+              }
+              if (!serverCheck.passwordOk) {
+                showError(googleButton, 'Невірний пароль');
+                return;
+              }
+
+              const persisted = window.DiaShefAuth?.saveUserToDb
+                ? window.DiaShefAuth.saveUserToDb({
+                    id: serverCheck.user?.id,
+                    email: googleEmail,
+                    password: googlePassword,
+                    provider: 'google',
+                    remember: true,
+                  })
+                : { email: googleEmail, password: googlePassword, provider: 'google', remember: true };
+
+              window.DiaShefAuth?.writeAccountSession?.(persisted);
+              window.location.href = ACCOUNT_PAGE_URL;
+            } finally {
+              googleButton.disabled = false;
+            }
           });
         }
 
         function showError(element, message) {
           if (!element) return;
-
           const errorDiv = document.createElement('div');
           errorDiv.className = 'error-message';
           errorDiv.style.color = '#ff4d4d';
@@ -245,5 +304,6 @@
         }
       });
     </script>
+    <script src="../js/script.js"></script>
   </body>
 </html>
