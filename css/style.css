@@ -3999,3 +3999,15 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.recipesmaindishes h1 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 48px; 
+}
+.recipe1htmldiv2leftingridients img,
+.recipephotoo {
+  object-fit: contain;
+  filter: blur(0.8px) contrast(0.95);
+  image-rendering: pixelated;
+}
