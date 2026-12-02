@@ -4063,3 +4063,16 @@ body {
 .likehtmldiv .likehtmldivtitlebuttons .sort-dropdown-container {
     margin-left: auto !important;
 }
+.recipesmain .recipesmaindishes .recipesmaindishestext {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    line-height: 1.35;
+    max-height: calc(1.35em * 2);
+    max-width: 100%;
+    word-break: break-word;
+    box-sizing: border-box;
+}
