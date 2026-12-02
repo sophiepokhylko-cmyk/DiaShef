@@ -4244,7 +4244,8 @@ body {
 }
 
 .recipesmaindishes .recipesmaindishesbutton {
-    align-self: flex-start;
-    margin-left: 300px;
+    align-self: center;
+    margin-left: 0;
+    margin-right: 0;
     margin-top: 23px;
 }
