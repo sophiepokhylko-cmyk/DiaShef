@@ -4053,3 +4053,13 @@ body {
 .recipesmain .recipesmaindishesbutton {
     margin-top: 0px;
 }
+.likehtmldiv .likehtmldivtitlebuttons {
+    display: flex !important;
+    width: 100% !important;
+    align-items: center !important;
+}
+
+.likehtmldiv .likehtmldivtitlebuttons .likehtmldivtitlebutton5,
+.likehtmldiv .likehtmldivtitlebuttons .sort-dropdown-container {
+    margin-left: auto !important;
+}
