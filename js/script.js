@@ -209,10 +209,8 @@ function getEffectiveLikesCount(recipe, recipeId) {
   return Math.max(0, base + (Number.isFinite(delta) ? delta : 0));
 }
 
-function limitCardDescription(text, maxLen = MAX_CARD_DESC_LENGTH) {
-  const clean = String(text ?? '').trim();
-  if (clean.length <= maxLen) return clean;
-  return `${clean.slice(0, maxLen - 3).trimEnd()}...`;
+function limitCardDescription(text) {
+  return String(text ?? '').trim();
 }
 
 function normalizeBool(val) {
