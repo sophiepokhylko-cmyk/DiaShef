@@ -4063,16 +4063,188 @@ body {
 .likehtmldiv .likehtmldivtitlebuttons .sort-dropdown-container {
     margin-left: auto !important;
 }
-.recipesmain .recipesmaindishes .recipesmaindishestext {
+.recipesmain {
+    align-content: flex-start;
+}
+
+.recipesmaindishes {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: 540px;
+    margin-right: 40px;
+    box-sizing: border-box;
+}
+
+.recipesmaindishes .recipe-card-item,
+.recipesmaindishes .recipesmaindishes1,
+.recipesmaindishes .recipesmaindishes2,
+.recipesmaindishes .recipesmaindishes3,
+.recipesmaindishes .recipesmaindishes4,
+.recipesmaindishes .recipesmaindishes5,
+.recipesmaindishes .recipesmaindishes6,
+.recipesmaindishes .recipesmaindishes7,
+.recipesmaindishes .recipesmaindishes8,
+.recipesmaindishes .recipesmaindishes9,
+.recipesmaindishes .recipesmaindishes10,
+.recipesmaindishes .recipesmaindishes11,
+.recipesmaindishes .recipesmaindishes12,
+.recipesmaindishes .recipesmaindishes13,
+.recipesmaindishes .recipesmaindishes14,
+.recipesmaindishes .recipesmaindishes15,
+.recipesmaindishes .recipesmaindishes16,
+.recipesmaindishes .recipesmaindishes17,
+.recipesmaindishes .recipesmaindishes18 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 253px;
+    height: auto;
+    padding: 28px 104px 28px 475px;
+    margin: 0 0 16px 0;
+    border-radius: 41.5px;
+    background-color: #FCFAF2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.recipesmaindishes .recipesmaindishes1,
+.recipesmaindishes .recipe-card-item:first-child {
+    margin-top: 50px;
+}
+
+.recipesmaindishes .photodish {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 440px;
+    height: 100%;
+    min-height: 253px;
+    object-fit: cover;
+    display: block;
+    border-radius: 41.5px;
+    margin: 0;
+}
+
+.recipesmaindishes h1 {
+    position: relative;
+    margin: 0;
+    padding: 0 16px 4px 0;
+    color: #5A3825;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: clamp(24px, 2.2vw, 38px);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recipesmaindishes .recipesmaindishestext {
+    position: relative;
+    margin: 6px 0 0 0;
+    padding: 0 12px 0 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    color: #665D4C;
+    font-family: "Lora", serif;
+    font-weight: 300;
+    font-size: clamp(16px, 1.35vw, 23px);
+    line-height: 1.35;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: normal;
-    line-height: 1.35;
-    max-height: calc(1.35em * 2);
-    max-width: 100%;
     word-break: break-word;
     box-sizing: border-box;
+}
+
+.recipesmaindishes .recipe-info {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 0 0;
+    padding: 0 12px 0 0;
+    width: auto;
+    max-width: 100%;
+}
+
+.recipesmaindishes .recipe-info > div {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    width: auto;
+}
+
+.recipesmaindishes .recipe-info p img {
+    margin-right: 0;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.recipesmaindishes .recipe-info p {
+    padding: 6px 14px;
+    width: auto;
+    min-height: 40px;
+    height: auto;
+    gap: 8px;
+    border-radius: 41.5px;
+    background-color: #F2F0DE;
+    color: #665D4C;
+    font-family: "Arimo", serif;
+    font-weight: 300;
+    font-size: clamp(15px, 1.15vw, 20px);
+    margin: 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.recipesmaindishes .likepopular2 {
+    cursor: pointer;
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    left: auto;
+    bottom: auto;
+    margin: 0;
+    background: none;
+    border: none;
+    z-index: 10;
+}
+
+.recipesmaindishes .openrecipe {
+    cursor: pointer;
+    position: absolute;
+    bottom: 24px;
+    right: 28px;
+    top: auto;
+    left: auto;
+    margin: 0;
+    background: none;
+    text-decoration: none;
+    border: none;
+    z-index: 10;
+}
+
+.recipesmaindishes .recipesmaindishesbutton {
+    align-self: flex-start;
+    margin-left: 300px;
+    margin-top: 23px;
 }

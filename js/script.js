@@ -311,7 +311,7 @@ function getFixedFirstRecipe() {
   return {
     id: '1',
     title: 'Боул із куркою та кіноа',
-    description: limitCardDescription('Легка, корисна та ситна страва, яка чудово....'),
+    description: limitCardDescription('Легка, корисна та ситна страва, яка чудово підійде для обіду. Поєднання ніжної курки, кіноа, свіжих овочів і авокадо — це ідеальний баланс смаку та користі'),
     image: 'img/Боул із куркою та кіноа.png',
     prep_time: 35,
     cooking_time: '35 хв',
@@ -350,7 +350,7 @@ function normalizeRecipeFromDb(rawItem, fallbackId = null) {
     item.text ??
     item.summary ??
     item.content ??
-    (id === '1' ? limitCardDescription('Легка, корисна та ситна страва, яка чудово....') : '');
+    (id === '1' ? limitCardDescription('Легка, корисна та ситна страва, яка чудово підійде для обіду. Поєднання ніжної курки, кіноа, свіжих овочів і авокадо — це ідеальний баланс смаку та користі') : '');
 
   const image =
     item.photo ??
