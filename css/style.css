@@ -4875,4 +4875,9 @@ footer {
         gap: 20px !important;
         width: 100% !important;
     }
+    .categories {
+    min-height: auto !important;
+    height: auto !important;
+    padding-bottom: 40px !important;
+    }
 }
