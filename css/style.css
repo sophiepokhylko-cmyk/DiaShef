@@ -4357,15 +4357,6 @@ footer {
         height: 64px;
         min-height: 64px;
     }
-        .low .lowpopular.likehtmldivdishes {
-        gap: 30px;
-    }
-
-    @media (max-width: 768px) {
-        .low .lowpopular.likehtmldivdishes {
-            gap: 30px;
-        }
-    }
 
     .SignLogdiv,
     .recipe1htmldiv,
@@ -4640,5 +4631,110 @@ footer {
         right: 12px;
         left: auto;
         margin: 0;
+    }
+}
+    .low .lowpopular.likehtmldivdishes {
+        gap: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .low .lowpopular.likehtmldivdishes {
+            gap: 30px;
+        }
+    }
+.recipesmain {
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+}
+
+.recipesmaindishes {
+    margin-left: 12px !important;
+    margin-right: 0 !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.recipesmaindishes [class^="recipesmaindishes"].recipe-card-item,
+.recipesmaindishes .recipesmaindishes1,
+.recipesmaindishes .recipesmaindishes2,
+.recipesmaindishes .recipesmaindishes3,
+.recipesmaindishes .recipesmaindishes4,
+.recipesmaindishes .recipesmaindishes5,
+.recipesmaindishes .recipesmaindishes6,
+.recipesmaindishes .recipesmaindishes7,
+.recipesmaindishes .recipesmaindishes8,
+.recipesmaindishes .recipesmaindishes9,
+.recipesmaindishes .recipesmaindishes10,
+.recipesmaindishes .recipesmaindishes11,
+.recipesmaindishes .recipesmaindishes12,
+.recipesmaindishes .recipesmaindishes13,
+.recipesmaindishes .recipesmaindishes14,
+.recipesmaindishes .recipesmaindishes15,
+.recipesmaindishes .recipesmaindishes16,
+.recipesmaindishes .recipesmaindishes17,
+.recipesmaindishes .recipesmaindishes18 {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 16px 64px 16px 190px !important;
+    box-sizing: border-box !important;
+}
+
+.recipesmaindishes h1 {
+    padding-right: 12px !important;
+}
+@media (max-width: 768px) {
+    .recipesmain {
+        padding-right: 12px !important;
+        padding-left: 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    .recipesmaindishes {
+        margin-left: 8px !important;
+        margin-right: 0 !important;
+        flex: 1 1 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .recipesmaindishes [class^="recipesmaindishes"].recipe-card-item,
+    .recipesmaindishes .recipesmaindishes1,
+    .recipesmaindishes .recipesmaindishes2,
+    .recipesmaindishes .recipesmaindishes3,
+    .recipesmaindishes .recipesmaindishes4,
+    .recipesmaindishes .recipesmaindishes5,
+    .recipesmaindishes .recipesmaindishes6,
+    .recipesmaindishes .recipesmaindishes7,
+    .recipesmaindishes .recipesmaindishes8,
+    .recipesmaindishes .recipesmaindishes9,
+    .recipesmaindishes .recipesmaindishes10,
+    .recipesmaindishes .recipesmaindishes11,
+    .recipesmaindishes .recipesmaindishes12,
+    .recipesmaindishes .recipesmaindishes13,
+    .recipesmaindishes .recipesmaindishes14,
+    .recipesmaindishes .recipesmaindishes15,
+    .recipesmaindishes .recipesmaindishes16,
+    .recipesmaindishes .recipesmaindishes17,
+    .recipesmaindishes .recipesmaindishes18 {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 14px 56px 14px 160px !important;
+        box-sizing: border-box !important;
+    }
+
+    .recipesmaindishes .photodish {
+        width: 145px !important;
+        height: 100% !important;
+    }
+
+    .recipesmaindishes h1 {
+        padding-right: 8px !important;
     }
 }
