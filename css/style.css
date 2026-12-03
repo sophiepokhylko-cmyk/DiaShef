@@ -4707,3 +4707,73 @@ footer {
         z-index: 10 !important;
     }
 }
+@media (max-width: 980px) {
+    .recipesmain {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    .filter-recipes {
+        width: 210px !important;
+        min-width: 190px !important;
+        margin-left: 0 !important;
+        padding: 14px !important;
+    }
+
+    .recipesmaindishes {
+        margin-left: 12px !important;
+        margin-right: 0 !important;
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+    }
+
+    .recipesmaindishes [class^="recipesmaindishes"].recipe-card-item,
+    .recipesmaindishes .recipesmaindishes1,
+    .recipesmaindishes .recipesmaindishes2,
+    .recipesmaindishes .recipesmaindishes3,
+    .recipesmaindishes .recipesmaindishes4,
+    .recipesmaindishes .recipesmaindishes5,
+    .recipesmaindishes .recipesmaindishes6,
+    .recipesmaindishes .recipesmaindishes7,
+    .recipesmaindishes .recipesmaindishes8,
+    .recipesmaindishes .recipesmaindishes9,
+    .recipesmaindishes .recipesmaindishes10,
+    .recipesmaindishes .recipesmaindishes11,
+    .recipesmaindishes .recipesmaindishes12,
+    .recipesmaindishes .recipesmaindishes13,
+    .recipesmaindishes .recipesmaindishes14,
+    .recipesmaindishes .recipesmaindishes15,
+    .recipesmaindishes .recipesmaindishes16,
+    .recipesmaindishes .recipesmaindishes17,
+    .recipesmaindishes .recipesmaindishes18 {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 170px !important;
+        padding: 14px 52px 14px 155px !important;
+        box-sizing: border-box !important;
+    }
+
+    .recipesmaindishes .photodish {
+        width: 140px !important;
+        min-height: 170px !important;
+        height: 100% !important;
+    }
+
+    .recipesmaindishes .likepopular2 {
+        top: 14px !important;
+        right: 12px !important;
+        left: auto !important;
+        margin: 0 !important;
+    }
+
+    .recipesmaindishes .openrecipe {
+        bottom: 14px !important;
+        right: 12px !important;
+        left: auto !important;
+        margin: 0 !important;
+    }
+}
