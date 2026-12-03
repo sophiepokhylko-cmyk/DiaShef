@@ -4061,117 +4061,413 @@ footer {
     }
 }
 
-html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
+/* ================= АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ (<= 768px) ================= */
+@media (max-width: 768px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
 
-.categories,
-.low,
-.recipesmain,
-.likehtml,
-.recipe1html,
-.SignLog,
-.SignLog1,
-.Accountheader,
-.tipsheader,
-.eatingwithdiabetesheader,
-.articles-page {
-    min-height: auto;
-    height: auto;
-    padding-bottom: 35px;
-    box-sizing: border-box;
-}
+    .top {
+        position: relative;
+        top: 12px;
+        left: 0;
+        right: 0;
+        width: calc(100% - 40px);
+        max-width: 100%;
+        margin: 0 auto 16px auto;
+        height: auto;
+        padding: 12px 14px;
+        border-radius: 24px;
+        flex-direction: column;
+        gap: 10px;
+    }
 
-.recipesmain {
-    padding-left: 20px;
-    padding-right: 20px;
-}
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 14px;
+        font-size: 16px;
+    }
 
-.filter-recipes {
-    position: static;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    margin: 0 0 20px 0;
-    padding: 20px;
-    border-radius: 24px;
-}
+    .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
 
-.recipesmaindishes {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-}
+    .search-box {
+        width: 100%;
+        min-width: 0;
+        height: 38px;
+    }
 
-.recipesmaindishes [class^="recipesmaindishes"].recipe-card-item,
-.recipesmaindishes .recipesmaindishes1,
-.recipesmaindishes .recipesmaindishes2,
-.recipesmaindishes .recipesmaindishes3,
-.recipesmaindishes .recipesmaindishes4,
-.recipesmaindishes .recipesmaindishes5,
-.recipesmaindishes .recipesmaindishes6,
-.recipesmaindishes .recipesmaindishes7,
-.recipesmaindishes .recipesmaindishes8,
-.recipesmaindishes .recipesmaindishes9,
-.recipesmaindishes .recipesmaindishes10,
-.recipesmaindishes .recipesmaindishes11,
-.recipesmaindishes .recipesmaindishes12,
-.recipesmaindishes .recipesmaindishes13,
-.recipesmaindishes .recipesmaindishes14,
-.recipesmaindishes .recipesmaindishes15,
-.recipesmaindishes .recipesmaindishes16,
-.recipesmaindishes .recipesmaindishes17,
-.recipesmaindishes .recipesmaindishes18 {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    height: auto;
-    min-height: 170px;
-    margin: 0 0 16px 0;
-    padding: 16px 56px 16px 170px;
-    border-radius: 24px;
-    box-sizing: border-box;
-}
+    .title,
+    .categories,
+    .low,
+    .recipesmain,
+    .likehtml,
+    .recipe1html,
+    .SignLog,
+    .SignLog1,
+    .Accountheader,
+    .tipsheader,
+    .eatingwithdiabetesheader,
+    .articles-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        padding: 20px 20px 35px 20px;
+        margin: 0;
+        flex-direction: column;
+        overflow-x: hidden;
+    }
 
-.recipesmaindishes .photodish {
-    width: 150px;
-    height: 100%;
-    min-height: 170px;
-    border-radius: 20px;
-}
+    .text-0 {
+        font-size: 38px;
+        line-height: 1.1;
+    }
 
-.recipesmaindishes .likepopular2 {
-    top: 16px;
-    right: 16px;
-    left: auto;
-    margin: 0;
-}
+    .text-1 {
+        font-size: 46px;
+        line-height: 1.1;
+        margin-top: 4px;
+    }
 
-.recipesmaindishes .openrecipe {
-    bottom: 16px;
-    right: 16px;
-    left: auto;
-    margin: 0;
-}
+    .main {
+        font-size: 16px;
+        max-width: 100%;
+        margin-top: 12px;
+    }
 
-.low .lowpopular.likehtmldivdishes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    width: 100%;
-    padding: 0;
-    margin-top: 20px;
-    overflow: hidden;
-}
+    .main-btn {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-top: 18px;
+    }
 
-.low .lowpopular .popularbanner {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    height: auto;
-    min-height: auto;
-    max-height: none;
-    padding: 14px;
+    .btn,
+    .btn-1,
+    .btn-2 {
+        width: 100%;
+        min-width: 0;
+        height: 46px;
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .categoriestext,
+    .lowtext {
+        font-size: 28px;
+        margin-bottom: 18px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .categories-container {
+        gap: 12px;
+        width: 100%;
+    }
+
+    .categories-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+    }
+
+    .category-card {
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+    }
+
+    .low .lowpopular.likehtmldivdishes {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+        margin-top: 16px;
+    }
+
+    .low .lowpopular .popularbanner {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        max-width: 369px;
+        height: auto;
+        min-height: auto;
+        max-height: none;
+        padding: 18px;
+        border-radius: 24px;
+    }
+
+    .low .lowpopular .popularbanner > a {
+        width: 100%;
+        max-width: 248px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        border-radius: 20px;
+    }
+
+    .low .lowpopular .likepopular,
+    .low .lowpopular .likepopular img,
+    .low .lowpopular .likepopular .likeImg {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+    }
+
+    .low .lowpopular .likepopular {
+        top: 14px;
+        right: 14px;
+    }
+
+    .low .lowpopular .likehtmldivdish1text {
+        font-size: 20px;
+        margin: 12px 0 8px;
+    }
+
+    .low .lowpopular .likehtmldivdishinfo,
+    .low .lowpopular .likehtmldivdishinfo2 {
+        font-size: 15px;
+        gap: 10px;
+    }
+
+    .search-box-recipes {
+        width: 100%;
+        margin: 0 0 16px 0;
+        height: 44px;
+    }
+
+    .filter-recipes {
+        width: 100%;
+        min-width: 0;
+        margin: 0 0 20px 0;
+        padding: 18px;
+        border-radius: 24px;
+    }
+
+    .apply-btn {
+        width: 100%;
+        height: 46px;
+        font-size: 18px;
+    }
+
+    .recipesmaindishes {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .recipesmaindishes .recipe-card-item,
+    .recipesmaindishes .recipesmaindishes1,
+    .recipesmaindishes .recipesmaindishes2,
+    .recipesmaindishes .recipesmaindishes3,
+    .recipesmaindishes .recipesmaindishes4,
+    .recipesmaindishes .recipesmaindishes5,
+    .recipesmaindishes .recipesmaindishes6,
+    .recipesmaindishes .recipesmaindishes7,
+    .recipesmaindishes .recipesmaindishes8,
+    .recipesmaindishes .recipesmaindishes9,
+    .recipesmaindishes .recipesmaindishes10,
+    .recipesmaindishes .recipesmaindishes11,
+    .recipesmaindishes .recipesmaindishes12,
+    .recipesmaindishes .recipesmaindishes13,
+    .recipesmaindishes .recipesmaindishes14,
+    .recipesmaindishes .recipesmaindishes15,
+    .recipesmaindishes .recipesmaindishes16,
+    .recipesmaindishes .recipesmaindishes17,
+    .recipesmaindishes .recipesmaindishes18 {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+        height: auto;
+        padding: 14px;
+        margin: 0 0 16px 0;
+        border-radius: 24px;
+        overflow: hidden;
+    }
+
+    .recipesmaindishes .photodish {
+        position: static;
+        width: 100%;
+        height: 170px;
+        min-height: 170px;
+        margin-bottom: 10px;
+        border-radius: 16px;
+    }
+
+    .recipesmaindishes h1 {
+        font-size: 20px;
+        white-space: normal;
+        padding-right: 44px;
+    }
+
+    .recipesmaindishes .recipesmaindishestext {
+        font-size: 14px;
+        -webkit-line-clamp: 3;
+    }
+
+    .recipesmaindishes .recipe-info {
+        margin: 10px 0 0 0;
+        gap: 6px;
+    }
+
+    .recipesmaindishes .recipe-info p {
+        font-size: 13px;
+        padding: 4px 10px;
+        min-height: 30px;
+    }
+
+    .recipesmaindishes .likepopular2 {
+        position: absolute;
+        top: 194px;
+        right: 12px;
+        left: auto;
+        bottom: auto;
+    }
+
+    .recipesmaindishes .openrecipe {
+        position: static;
+        margin-top: 10px;
+        align-self: flex-end;
+    }
+
+    .recipesmaindishes .recipesmaindishesbutton {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 0 12px;
+        height: 64px;
+        min-height: 64px;
+    }
+
+    .SignLogdiv,
+    .recipe1htmldiv,
+    .recipe1htmldiv2,
+    .likehtmldiv,
+    .accountheaderdiv1,
+    .accountheaderdiv2,
+    .tipsheaderdiv,
+    .eatingwithdiabetesdiv,
+    .articles-banner {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0 0 18px 0;
+        padding: 20px 16px;
+        border-radius: 24px;
+        flex-direction: column;
+    }
+
+    .signlogbutton {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .signlogbutton1,
+    .signlogbutton2 {
+        width: 100%;
+        height: 52px;
+        font-size: 18px;
+    }
+
+    .SignLogdiv h1,
+    .SignLog1 h1 {
+        font-size: 26px;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .SignLog1 p,
+    .signlogdivp,
+    .signlogdivp2 {
+        font-size: 15px;
+    }
+
+    .likehtmldivtitlebuttons,
+    .likehtmldivdishes {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .likehtmldivdish1,
+    .likehtmldivdish2,
+    .likehtmldivdish3,
+    .likehtmldivdish4,
+    .likehtmldivtitlebutton1,
+    .likehtmldivtitlebutton2,
+    .likehtmldivtitlebutton3,
+    .likehtmldivtitlebutton4,
+    .likehtmldivtitlebutton5,
+    .sort-dropdown-container {
+        width: 100%;
+        height: auto;
+        margin-left: 0;
+    }
+
+    .article-card {
+        flex-direction: column;
+    }
+
+    .article-card img {
+        width: 100%;
+        max-width: 100%;
+        height: 200px;
+    }
+
+    .articles-sectionh2 {
+        font-size: 28px;
+    }
+
+    .tipsheaderdivtitle,
+    .eatingwidthdiabetesdivtitle {
+        font-size: 32px;
+    }
+
+    .tipsheaderdivtitle hr,
+    .eatingwidthdiabetesdivtitle hr,
+    .eatingwidthdiabetesdivtitleimg {
+        display: none;
+    }
+
+    .tipsheaderdivtext {
+        font-size: 22px;
+        gap: 20px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 20px;
+        padding: 30px 20px;
+        margin-top: 0;
+        border-radius: 28px 28px 0 0;
+        text-align: center;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .footer-nav {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
 }
