@@ -4710,3 +4710,132 @@ footer {
         font-size: 15px !important;
     }
 }
+.articles-section {
+    width: 100% !important;
+    max-width: 1580px !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.articles-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 24px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 24px 0 0 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.articles-section-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 24px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.article-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+    padding: 20px 24px !important;
+    gap: 24px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.article-card img {
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+    height: 140px !important;
+    object-fit: cover !important;
+    border-radius: 22px !important;
+    flex-shrink: 0 !important;
+}
+@media (max-width: 768px) {
+    .articles-page {
+        padding: 16px 14px 36px 14px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .articles-section {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .articles-sectionh2 {
+        font-size: 28px !important;
+        margin-top: 24px !important;
+        text-align: center !important;
+    }
+
+    .articles-container,
+    .articles-section-column {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .article-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 16px !important;
+        gap: 12px !important;
+        border-radius: 24px !important;
+        margin: 0 !important;
+    }
+
+    .article-card img {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 175px !important;
+        object-fit: cover !important;
+        border-radius: 18px !important;
+    }
+
+    .article-card h3 {
+        font-size: 20px !important;
+        margin: 4px 0 0 0 !important;
+    }
+
+    .articlecardtext {
+        font-size: 15px !important;
+        margin: 6px 0 0 0 !important;
+    }
+
+    .article-card span {
+        font-size: 14px !important;
+        padding: 6px 14px !important;
+    }
+}
