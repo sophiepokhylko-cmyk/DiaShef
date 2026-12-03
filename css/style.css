@@ -4471,3 +4471,40 @@ footer {
         width: 100%;
     }
 }
+@media (max-width: 768px) {
+    .recipesmain {
+        align-items: flex-start;
+    }
+
+    .filter-recipes {
+        width: 280px;
+        max-width: 100%;
+        align-self: flex-start;
+        padding: 16px;
+        margin: 0 0 20px 0;
+    }
+
+    .filter-recipes .filterstext {
+        font-size: 26px;
+    }
+
+    .filter-recipes .utensilstext,
+    .filter-recipes .typeconsumefood h1,
+    .filter-recipes .cooktime h1,
+    .filter-recipes .calloriestitle h1,
+    .filter-recipes .dietlikes h1,
+    .filter-recipes .categoriesfoodcontainer p {
+        font-size: 17px;
+    }
+
+    .filter-recipes .categoriesfoodcontainer {
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .filter-recipes .apply-btn {
+        height: 44px;
+        font-size: 16px;
+        margin-top: 16px;
+    }
+}
