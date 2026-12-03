@@ -6626,3 +6626,457 @@ html, body {
     .footer-logo { margin-left: 0 !important; }
     .footer-nav { flex-direction: column !important; gap: 15px !important; width: 100% !important; }
 }
+html, body {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+.categories {
+    padding: 30px 30px 40px 30px !important;
+    min-height: auto !important;
+    box-sizing: border-box !important;
+}
+
+.categories-container,
+.categories-row {
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 16px !important;
+    box-sizing: border-box !important;
+}
+
+.category-card {
+    width: auto !important;
+    flex: 1 1 0 !important;
+    max-width: calc(33.333% - 11px) !important;
+    min-width: 0 !important;
+}
+
+.low {
+    padding: 30px 30px 40px 30px !important;
+    height: auto !important;
+    min-height: auto !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+}
+
+.low .lowpopular.likehtmldivdishes {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin-top: 24px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.low .lowpopular .popularbanner {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 360px !important;
+    max-height: none !important;
+    padding: 14px !important;
+    border-radius: 22px !important;
+    box-sizing: border-box !important;
+}
+
+.low .lowpopular .popularbanner > a {
+    height: 150px !important;
+    border-radius: 14px !important;
+}
+
+.low .lowpopular .likehtmldivdish1text {
+    font-size: 17px !important;
+    margin: 10px 0 6px !important;
+}
+
+.low .lowpopular .likehtmldivdishinfo,
+.low .lowpopular .likehtmldivdishinfo2 {
+    font-size: 13px !important;
+    gap: 8px !important;
+    margin: 4px 0 !important;
+    padding: 0 !important;
+}
+
+.recipesmain {
+    height: auto !important;
+    min-height: auto !important;
+    padding-right: 30px !important;
+    padding-bottom: 40px !important;
+    box-sizing: border-box !important;
+}
+
+.recipesmaindishes {
+    margin-right: 30px !important;
+    padding-right: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.recipesmaindishes [class^="recipesmaindishes"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-right: 56px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.recipesmaindishes .likepopular2 {
+    top: 20px !important;
+    right: 14px !important;
+    left: auto !important;
+    margin: 0 !important;
+}
+
+.recipesmaindishes .openrecipe {
+    bottom: 18px !important;
+    right: 14px !important;
+    left: auto !important;
+    margin: 0 !important;
+}
+@media (max-width: 768px) {
+    html, body {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .top {
+        top: 10px !important;
+        left: 30px !important;
+        right: 30px !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 60px !important;
+        padding: 10px 14px !important;
+        border-radius: 24px !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .nav-links {
+        display: none !important;
+    }
+
+    .nav-actions {
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .search-box {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 36px !important;
+    }
+
+    .title {
+        height: auto !important;
+        min-height: 460px !important;
+        padding: 110px 30px 35px 30px !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+    }
+
+    .curled-text {
+        display: none !important;
+    }
+
+    .text-0,
+    .text-1,
+    .main,
+    .main-btn {
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        margin: 0 !important;
+        height: auto !important;
+    }
+
+    .text-0 {
+        font-size: 36px !important;
+        line-height: 1.1 !important;
+    }
+
+    .text-1 {
+        font-size: 44px !important;
+        line-height: 1.1 !important;
+        margin-top: 4px !important;
+    }
+
+    .main {
+        font-size: 15px !important;
+        margin-top: 12px !important;
+    }
+
+    .main-btn {
+        flex-direction: column !important;
+        gap: 10px !important;
+        margin-top: 18px !important;
+    }
+
+    .btn, .btn-1, .btn-2 {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 46px !important;
+        font-size: 17px !important;
+        margin: 0 !important;
+    }
+
+    .categories {
+        min-height: auto !important;
+        height: auto !important;
+        padding: 25px 30px 35px 30px !important;
+        margin-top: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .categoriestext {
+        font-size: 28px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .categories-container {
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .categories-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .category-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: none !important;
+    }
+
+    .low {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 25px 30px 35px 30px !important;
+        margin-top: 0 !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+
+    .lowtext {
+        font-size: 28px !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+
+    .low .lowpopular.likehtmldivdishes {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin-top: 18px !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .low .lowpopular .popularbanner {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        padding: 10px !important;
+        border-radius: 18px !important;
+        box-sizing: border-box !important;
+    }
+
+    .low .lowpopular .popularbanner > a {
+        height: 110px !important;
+        border-radius: 12px !important;
+    }
+
+    .low .lowpopular .likepopular,
+    .low .lowpopular .likepopular img,
+    .low .lowpopular .likepopular .likeImg {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        top: 8px !important;
+        right: 8px !important;
+    }
+
+    .low .lowpopular .likehtmldivdish1text {
+        font-size: 15px !important;
+        margin: 8px 0 4px !important;
+    }
+
+    .low .lowpopular .likehtmldivdishinfo,
+    .low .lowpopular .likehtmldivdishinfo2 {
+        font-size: 12px !important;
+        gap: 6px !important;
+        margin: 4px 0 !important;
+        padding: 0 !important;
+    }
+
+    .low .lowpopular .likehtmldivdishinfo > div:first-child,
+    .low .lowpopular .likehtmldivdishinfo2 > div:first-child {
+        padding-right: 6px !important;
+    }
+
+    .recipesmain {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 20px 30px 35px 30px !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+    }
+
+    .search-box-recipes {
+        width: 100% !important;
+        margin: 0 0 15px 0 !important;
+        height: 42px !important;
+    }
+
+    .filter-recipes {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 0 20px 0 !important;
+        padding: 16px !important;
+        border-radius: 22px !important;
+    }
+
+    .recipesmaindishes {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .recipesmaindishes [class^="recipesmaindishes"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 0 14px 0 !important;
+        padding: 14px 46px 14px 14px !important;
+        border-radius: 22px !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+    }
+
+    .recipesmaindishes .photodish {
+        position: static !important;
+        width: 100% !important;
+        height: 170px !important;
+        min-height: 170px !important;
+        border-radius: 16px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .recipesmaindishes h1 {
+        margin: 0 !important;
+        font-size: 20px !important;
+        white-space: normal !important;
+    }
+
+    .recipesmaindishes .recipesmaindishestext {
+        margin: 6px 0 0 0 !important;
+        font-size: 14px !important;
+        -webkit-line-clamp: unset !important;
+    }
+
+    .recipesmaindishes .recipe-info {
+        margin: 10px 0 0 0 !important;
+        gap: 6px !important;
+    }
+
+    .recipesmaindishes .recipe-info p {
+        font-size: 13px !important;
+        padding: 4px 10px !important;
+        min-height: 30px !important;
+    }
+
+    .recipesmaindishes .likepopular2 {
+        top: 14px !important;
+        right: 12px !important;
+    }
+
+    .recipesmaindishes .openrecipe {
+        position: static !important;
+        margin-top: 10px !important;
+        align-self: flex-end !important;
+    }
+
+    .recipesmaindishes .recipesmaindishesbutton {
+        width: 100% !important;
+        margin: 10px 0 0 0 !important;
+        padding: 14px 18px !important;
+        height: auto !important;
+    }
+
+    .likehtml,
+    .recipe1html,
+    .SignLog,
+    .SignLog1,
+    .Accountheader,
+    .tipsheader,
+    .eatingwithdiabetesheader,
+    .articles-page {
+        min-width: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 25px 30px 35px 30px !important;
+        box-sizing: border-box !important;
+    }
+
+    .likehtmldiv,
+    .recipe1htmldiv,
+    .recipe1htmldiv2,
+    .SignLogdiv,
+    .accountheaderdiv1,
+    .accountheaderdiv2,
+    .tipsheaderdiv,
+    .eatingwithdiabetesdiv,
+    .articles-banner {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 0 18px 0 !important;
+        padding: 18px !important;
+        border-radius: 22px !important;
+        box-sizing: border-box !important;
+    }
+
+    .footer {
+        flex-direction: column !important;
+        gap: 20px !important;
+        padding: 30px 30px !important;
+        margin-top: 0 !important;
+        border-radius: 28px 28px 0 0 !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+    }
+
+    .footer-logo {
+        margin-left: 0 !important;
+        min-width: 0 !important;
+    }
+
+    .footer-nav {
+        flex-direction: column !important;
+        gap: 16px !important;
+        width: 100% !important;
+    }
+}
