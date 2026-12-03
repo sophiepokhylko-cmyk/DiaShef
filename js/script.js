@@ -84,6 +84,20 @@ function writeAccountSession(account) {
   syncHeaderLoginLinks();
 }
 
+function buildFallbackUserId(emailLower) {
+  try {
+    const bytes = new TextEncoder().encode(emailLower);
+    let bin = '';
+    bytes.forEach((b) => {
+      bin += String.fromCharCode(b);
+    });
+    const clean = btoa(bin).replace(/[^a-zA-Z0-9]/g, '').slice(0, 12);
+    return `user-${clean || Date.now()}`;
+  } catch (_) {
+    return `user-${Date.now()}`;
+  }
+}
+
 function saveUserToDb(user) {
   if (!user || !user.email) return user;
   const emailLower = String(user.email).trim().toLowerCase();
@@ -98,11 +112,7 @@ function saveUserToDb(user) {
   const normalizedUser = {
     ...prevUser,
     ...user,
-    id: String(
-      user.id ||
-        prevUser.id ||
-        `user-${btoa(unescape(encodeURIComponent(emailLower))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || Date.now()}`
-    ),
+    id: String(user.id || prevUser.id || buildFallbackUserId(emailLower)),
     email: String(user.email).trim(),
     password: nextPassword,
     remember: user.remember !== undefined ? Boolean(user.remember) : Boolean(prevUser.remember),
@@ -311,7 +321,9 @@ function getFixedFirstRecipe() {
   return {
     id: '1',
     title: 'Боул із куркою та кіноа',
-    description: limitCardDescription('Легка, корисна та ситна страва, яка чудово підійде для обіду. Поєднання ніжної курки, кіноа, свіжих овочів і авокадо — це ідеальний баланс смаку та користі'),
+    description: limitCardDescription(
+      'Легка, корисна та ситна страва, яка чудово підійде для обіду. Поєднання ніжної курки, кіноа, свіжих овочів і авокадо — це ідеальний баланс смаку та користі'
+    ),
     image: 'img/Боул із куркою та кіноа.png',
     prep_time: 35,
     cooking_time: '35 хв',
@@ -350,7 +362,11 @@ function normalizeRecipeFromDb(rawItem, fallbackId = null) {
     item.text ??
     item.summary ??
     item.content ??
-    (id === '1' ? limitCardDescription('Легка, корисна та ситна страва, яка чудово підійде для обіду. Поєднання ніжної курки, кіноа, свіжих овочів і авокадо — це ідеальний баланс смаку та користі') : '');
+    (id === '1'
+      ? limitCardDescription(
+          'Легка, корисна та ситна страва, яка чудово підійде для обіду. Поєднання ніжної курки, кіноа, свіжих овочів і авокадо — це ідеальний баланс смаку та користі'
+        )
+      : '');
 
   const image =
     item.photo ??
@@ -418,12 +434,11 @@ function buildPopularCardElement(recipe, idx) {
   const title = String(recipe?.title || (isFirst ? 'Боул із куркою та кіноа' : `Рецепт #${id}`)).trim();
   const meal = String(recipe?.meal_type || recipe?.category || 'Обід').trim();
   const time = formatPrepTime(recipe?.prep_time ?? recipe?.cooking_time ?? recipe?.time) || '20 хв';
-  const kcal =
-    recipe?.calories
-      ? String(recipe.calories).includes('ккал')
-        ? String(recipe.calories)
-        : `${recipe.calories} ккал`
-      : '295 ккал';
+  const kcal = recipe?.calories
+    ? String(recipe.calories).includes('ккал')
+      ? String(recipe.calories)
+      : `${recipe.calories} ккал`
+    : '295 ккал';
   const carbs =
     recipe?.carbs !== undefined && recipe?.carbs !== null && String(recipe.carbs).trim() !== ''
       ? String(recipe.carbs).includes('вуглеводів')
@@ -585,11 +600,7 @@ async function fetchRecipeByIdFromBackend(recipeId, { forceRefresh = false } = {
   }
 
   try {
-    const res = await fetchWithTimeout(
-      `${API_URL}/recipes/${encodeURIComponent(safeId)}`,
-      {},
-      5000
-    );
+    const res = await fetchWithTimeout(`${API_URL}/recipes/${encodeURIComponent(safeId)}`, {}, 5000);
     if (!res.ok) return null;
 
     const raw = await res.json();
@@ -688,11 +699,7 @@ async function loadFavoritesFromBackend() {
   if (!userId || userId === 'demo-user') return null;
 
   try {
-    const res = await fetchWithTimeout(
-      `${API_URL}/users/${encodeURIComponent(userId)}/favorites`,
-      {},
-      5000
-    );
+    const res = await fetchWithTimeout(`${API_URL}/users/${encodeURIComponent(userId)}/favorites`, {}, 5000);
     if (!res.ok) return null;
 
     const data = await res.json();
@@ -765,11 +772,7 @@ async function syncFavoriteWithBackend(recipeId, isFavorite) {
 
   const url = `${API_URL}/users/${encodeURIComponent(userId)}/favorites/${encodeURIComponent(recipeId)}`;
   try {
-    const response = await fetchWithTimeout(
-      url,
-      { method: isFavorite ? 'POST' : 'DELETE' },
-      5000
-    );
+    const response = await fetchWithTimeout(url, { method: isFavorite ? 'POST' : 'DELETE' }, 5000);
     if (!response.ok) {
       console.warn(`Сервер повернув статус ${response.status} для ${url}`);
     }
@@ -782,10 +785,7 @@ async function syncFavoriteWithBackend(recipeId, isFavorite) {
 
 function fillFavoriteCard(card, recipeId, recipe) {
   const safeId = String(recipeId);
-  const data =
-    safeId === '1'
-      ? getFixedFirstRecipe()
-      : recipe || readRecipesCache()[safeId] || {};
+  const data = safeId === '1' ? getFixedFirstRecipe() : recipe || readRecipesCache()[safeId] || {};
 
   card.style.display = '';
   card.id = `favorite-card-${safeId}`;
@@ -835,23 +835,15 @@ function fillFavoriteCard(card, recipeId, recipe) {
 
   const titleText = data.title || data.name || `Рецепт #${safeId}`;
   const descriptionText = limitCardDescription(
-    data.description ??
-      data.short_description ??
-      data.text ??
-      data.summary ??
-      ''
+    data.description ?? data.short_description ?? data.text ?? data.summary ?? ''
   );
   const imageSrc =
     safeId === '1'
       ? `${ASSET_PREFIX}img/Боул із куркою та кіноа.png`
       : resolveAssetPath(data.photo || data.image || data.image_url || 'img/Фото страви.png');
 
-  if (titleEl) {
-    titleEl.textContent = titleText;
-  }
-  if (descEl) {
-    descEl.textContent = descriptionText;
-  }
+  if (titleEl) titleEl.textContent = titleText;
+  if (descEl) descEl.textContent = descriptionText;
   if (dishImg) {
     dishImg.src = imageSrc;
     dishImg.alt = titleText;
@@ -981,6 +973,11 @@ function applyUrlFiltersToRecipesPage() {
 }
 
 document.addEventListener('click', async function (event) {
+  const sortDropdown = document.getElementById('sortDropdown');
+  if (sortDropdown && !event.target.closest('.sort-dropdown-container')) {
+    sortDropdown.classList.add('hidden1');
+  }
+
   const loginLink = event.target.closest('.top a.login, a.login');
   if (loginLink && isUserRegisteredOrLoggedIn()) {
     event.preventDefault();
@@ -1125,7 +1122,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (popularFooterBtn) {
     popularFooterBtn.addEventListener('click', function (e) {
       e.preventDefault();
-      window.scrollBy({ top: -300, left: 0, behavior: 'smooth' });
+      const popularSection = document.querySelector('.low');
+      if (popularSection) {
+        popularSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollBy({ top: -300, left: 0, behavior: 'smooth' });
+      }
     });
   }
 
@@ -1172,12 +1174,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       sortDropdown?.classList.add('hidden1');
     });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.sort-dropdown-container')) {
-      sortDropdown?.classList.add('hidden1');
-    }
   });
 
   const inputs = document.querySelectorAll('.photo-input');
@@ -1356,7 +1352,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const seenIds = new Set(['1']);
 
     (Array.isArray(rawItems) ? rawItems : []).forEach((item, idx) => {
-      const fallbackId = item?.id ?? item?.recipe_id ?? (idx + 1);
+      const fallbackId = item?.id ?? item?.recipe_id ?? idx + 1;
       const norm = normalizeRecipeFromDb(item, fallbackId);
       if (norm && String(norm.id) !== '1' && !seenIds.has(String(norm.id))) {
         seenIds.add(String(norm.id));
@@ -1476,7 +1472,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (pageItems.length === 0) {
       const emptyMsg = document.createElement('p');
       emptyMsg.className = 'no-recipes-found';
-      emptyMsg.textContent = '';
+      emptyMsg.textContent = 'Рецептів за вибраними параметрами не знайдено.';
       frag.appendChild(emptyMsg);
     } else {
       pageItems.forEach((recipe, idx) => {
@@ -1582,49 +1578,3 @@ document.addEventListener('DOMContentLoaded', function () {
   applyUrlFiltersToRecipesPage();
   loadAllRecipes();
 });
-
-function saveUserToDb(user) {
-  if (!user || !user.email) return user;
-  const emailLower = String(user.email).trim().toLowerCase();
-  const db = readUsersDb();
-  const existingIdx = db.findIndex((u) => String(u.email).trim().toLowerCase() === emailLower);
-  const prevUser = existingIdx >= 0 ? db[existingIdx] : {};
-  const nextPassword =
-    user.password !== undefined && String(user.password) !== ''
-      ? String(user.password)
-      : String(prevUser.password ?? '');
-
-  const normalizedUser = {
-    ...prevUser,
-    ...user,
-    id: String(
-      user.id ||
-        prevUser.id ||
-        `user-${btoa(unescape(encodeURIComponent(emailLower))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || Date.now()}`
-    ),
-    email: String(user.email).trim(),
-    password: nextPassword,
-    remember: user.remember !== undefined ? Boolean(user.remember) : Boolean(prevUser.remember),
-    updatedAt: new Date().toISOString(),
-  };
-
-  if (existingIdx >= 0) {
-    db[existingIdx] = normalizedUser;
-  } else {
-    db.push(normalizedUser);
-  }
-  localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
-  return normalizedUser;
-}
-
-function isUserRegisteredOrLoggedIn() {
-  try {
-    const session = readAccountSession();
-    if (session && (session.email || session.id)) return true;
-
-    const userId = localStorage.getItem('userId') || localStorage.getItem('user_id');
-    return Boolean(userId && userId !== 'demo-user');
-  } catch (_) {
-    return false;
-  }
-}
