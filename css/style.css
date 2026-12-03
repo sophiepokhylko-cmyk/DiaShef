@@ -5011,3 +5011,95 @@ footer {
         z-index: 10 !important;
     }
 }
+@media (max-width: 1100px) {
+    html,
+    body {
+        overflow-x: auto !important;
+        max-width: none !important;
+        width: auto !important;
+    }
+
+    .recipesmain {
+        width: 1120px !important;
+        min-width: 1120px !important;
+        padding: 20px 30px 60px 30px !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        overflow: visible !important;
+    }
+
+    .search-box-recipes {
+        width: 100% !important;
+        margin: 100px 0 16px 0 !important;
+    }
+
+    .filter-recipes {
+        width: 280px !important;
+        min-width: 280px !important;
+        flex-shrink: 0 !important;
+        margin: 0 24px 0 0 !important;
+    }
+
+    .recipesmaindishes {
+        flex: 0 0 750px !important;
+        width: 750px !important;
+        min-width: 750px !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+
+    .recipesmaindishes .recipe-card-item,
+    .recipesmaindishes [class^="recipesmaindishes"].recipe-card-item,
+    .recipesmaindishes > div:not(.recipesmaindishesbutton) {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        width: 750px !important;
+        min-width: 750px !important;
+        max-width: 750px !important;
+        min-height: 215px !important;
+        height: auto !important;
+        padding: 20px 84px 20px 260px !important;
+        margin: 0 0 16px 0 !important;
+        border-radius: 36px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    .recipesmaindishes .photodish {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 235px !important;
+        height: 100% !important;
+        min-height: 215px !important;
+        object-fit: cover !important;
+        border-radius: 36px !important;
+        margin: 0 !important;
+    }
+
+    .recipesmaindishes .likepopular2 {
+        position: absolute !important;
+        top: 20px !important;
+        right: 22px !important;
+        left: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        z-index: 10 !important;
+    }
+
+    .recipesmaindishes .openrecipe {
+        position: absolute !important;
+        bottom: 20px !important;
+        right: 22px !important;
+        top: auto !important;
+        left: auto !important;
+        margin: 0 !important;
+        z-index: 10 !important;
+    }
+}
