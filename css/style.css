@@ -4594,55 +4594,25 @@ footer {
     border-right: 2px solid #D4DCC9 !important;
     padding-right: 24px !important;
 }
-@media (max-width: 768px) {
-    .low .lowpopular .likehtmldivdishinfo2 {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 14px !important;
-        padding: 0 !important;
-        margin: 8px 0 0 0 !important;
-        font-size: 13px !important;
+@media (max-width: 960px) {
+    .low .lowpopular.likehtmldivdishes {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 20px 0 0 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
     }
 
-    .low .lowpopular .likehtmldivdishinfo2 > div {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 6px !important;
-        padding-left: 0 !important;
-        white-space: nowrap !important;
-    }
-
-    .low .lowpopular .likehtmldivdishinfo2 > div:first-child {
-        border-right: 2px solid #D4DCC9 !important;
-        padding-right: 14px !important;
-    }
-}
-@media (max-width: 960x) {
-    .low .lowpopular .likehtmldivdishinfo2 {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 14px !important;
-        padding: 0 !important;
-        margin: 8px 0 0 0 !important;
-        font-size: 13px !important;
-    }
-
-    .low .lowpopular .likehtmldivdishinfo2 > div {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 6px !important;
-        padding-left: 0 !important;
-        white-space: nowrap !important;
-    }
-
-    .low .lowpopular .likehtmldivdishinfo2 > div:first-child {
-        border-right: 2px solid #D4DCC9 !important;
-        padding-right: 14px !important;
+    .low .lowpopular .popularbanner {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
     }
 }
