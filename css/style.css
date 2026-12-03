@@ -4738,3 +4738,68 @@ footer {
         padding-right: 8px !important;
     }
 }
+.categories {
+    padding: 30px 24px 40px 24px !important;
+    min-height: auto !important;
+    box-sizing: border-box !important;
+}
+
+.categoriestext {
+    margin-left: 0 !important;
+}
+
+.low {
+    padding: 30px 24px 40px 24px !important;
+    min-height: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+}
+
+.lowtext {
+    margin-left: 0 !important;
+    text-align: left !important;
+}
+
+.recipesmain {
+    padding: 20px 24px 40px 24px !important;
+    min-height: auto !important;
+    box-sizing: border-box !important;
+}
+
+.recipesmaindishes {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin-left: 16px !important;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.recipesmaindishes [class^="recipesmaindishes"].recipe-card-item,
+.recipesmaindishes .recipesmaindishes1,
+.recipesmaindishes .recipesmaindishes2,
+.recipesmaindishes .recipesmaindishes3,
+.recipesmaindishes .recipesmaindishes4,
+.recipesmaindishes .recipesmaindishes5,
+.recipesmaindishes .recipesmaindishes6,
+.recipesmaindishes .recipesmaindishes7,
+.recipesmaindishes .recipesmaindishes8,
+.recipesmaindishes .recipesmaindishes9,
+.recipesmaindishes .recipesmaindishes10,
+.recipesmaindishes .recipesmaindishes11,
+.recipesmaindishes .recipesmaindishes12,
+.recipesmaindishes .recipesmaindishes13,
+.recipesmaindishes .recipesmaindishes14,
+.recipesmaindishes .recipesmaindishes15,
+.recipesmaindishes .recipesmaindishes16,
+.recipesmaindishes .recipesmaindishes17,
+.recipesmaindishes .recipesmaindishes18 {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 18px 68px 18px 190px !important;
+    box-sizing: border-box !important;
+}
