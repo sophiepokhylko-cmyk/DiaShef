@@ -4516,3 +4516,120 @@ footer {
     left: auto !important;
     margin: 0 !important;
 }
+@media (max-width: 768px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    section, header, footer, main,
+    .title, .categories, .low, .recipesmain,
+    .likehtml, .recipe1html, .SignLog, .SignLog1,
+    .Accountheader, .tipsheader, .eatingwithdiabetesheader, .articles-page {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding-right: 30px;
+        box-sizing: border-box;
+    }
+
+    .categories {
+        min-height: auto;
+        height: auto;
+        padding-bottom: 35px;
+    }
+
+    .categories-container,
+    .categories-row {
+        width: 100%;
+        max-width: 100%;
+        gap: 14px;
+        box-sizing: border-box;
+    }
+
+    .category-card {
+        flex: 1 1 0;
+        width: auto;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .low {
+        min-height: auto;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 35px;
+    }
+
+    .low .lowpopular.likehtmldivdishes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        margin: 20px 0 0 0;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    .low .lowpopular .popularbanner {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .recipesmain {
+        min-height: auto;
+        height: auto;
+        padding-bottom: 35px;
+    }
+
+    .recipesmaindishes {
+        margin-left: 12px;
+        margin-right: 0;
+        padding-right: 0;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .recipesmaindishes [class^="recipesmaindishes"] {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 170px;
+        padding: 14px 52px 14px 150px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .recipesmaindishes .photodish {
+        width: 136px;
+        height: 100%;
+        min-height: 170px;
+    }
+
+    .recipesmaindishes .likepopular2 {
+        top: 14px;
+        right: 12px;
+        left: auto;
+        margin: 0;
+    }
+
+    .recipesmaindishes .openrecipe {
+        bottom: 14px;
+        right: 12px;
+        left: auto;
+        margin: 0;
+    }
+}
