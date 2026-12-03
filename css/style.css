@@ -4594,7 +4594,7 @@ footer {
     border-right: 2px solid #D4DCC9 !important;
     padding-right: 24px !important;
 }
-@media (max-width: 960px) {
+@media (max-width: 768px) {
     .low .lowpopular.likehtmldivdishes {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -4614,5 +4614,99 @@ footer {
         height: auto !important;
         min-height: 0 !important;
         max-height: none !important;
+    }
+}
+@media (max-width: 768px) {
+    .eatingwithdiabetesheader {
+        padding: 16px 14px 36px 14px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .eatingwithdiabetesdiv {
+        margin-top: 12px !important;
+        padding: 24px 16px 32px 16px !important;
+        border-radius: 28px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .eatingwidthdiabetesdivtitle {
+        font-size: 28px !important;
+        line-height: 1.2 !important;
+        gap: 8px !important;
+    }
+
+    .eatingwidthdiabetesdivtext {
+        font-size: 18px !important;
+        margin-top: 18px !important;
+    }
+
+    .mainprincipestitle {
+        font-size: 24px !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-top: 22px !important;
+    }
+
+    .mainprincipe {
+        font-size: 17px !important;
+        gap: 12px !important;
+        margin-top: 12px !important;
+        align-items: flex-start !important;
+    }
+
+    .eatingwidthdiabetesdivgroup {
+        margin-top: 24px !important;
+        gap: 16px !important;
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+
+    .eatingwithdiabetesdiv1title,
+    .eatingwithdiabetesdiv2title,
+    .eatingwithdiabetesdiv3title {
+        font-size: 21px !important;
+        height: auto !important;
+        min-height: 64px !important;
+        padding: 12px 14px !important;
+        gap: 10px !important;
+    }
+
+    .eatingwidthdiabetesdiv1val {
+        font-size: 16px !important;
+        padding: 0 12px !important;
+        gap: 12px !important;
+        margin-top: 12px !important;
+    }
+
+    .eatingwidthdiabetesdiv1val img {
+        width: 48px !important;
+        height: 48px !important;
+        object-fit: contain !important;
+        flex-shrink: 0 !important;
+    }
+
+    .eatingwithdiabetesdiv3text {
+        padding: 14px 14px !important;
+        font-size: 16px !important;
+        gap: 8px !important;
+    }
+
+    .remembereatingwithdiabetes {
+        margin: 8px 12px 0 12px !important;
+        width: calc(100% - 24px) !important;
+        padding: 14px !important;
+        gap: 12px !important;
+    }
+
+    .remembereatingwithdiabetesbold {
+        font-size: 18px !important;
+    }
+
+    .remembereatingwithdiabetes div {
+        font-size: 15px !important;
     }
 }
