@@ -4454,3 +4454,88 @@ footer {
         width: 100%;
     }
 }
+/* ================= ФИКС ПОПУЛЯРНЫХ КАРТОЧЕК И ПАГИНАЦИИ ================= */
+
+/* 1. Карточки «Популярні»: 369x476, gap 50px */
+.low .lowpopular,
+.low .lowpopular.likehtmldivdishes {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 50px !important;
+    width: 100% !important;
+    max-width: 1750px !important;
+    margin: 40px auto 0 auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+.low .lowpopular .popularbanner,
+.low .lowpopular.likehtmldivdishes > div {
+    position: relative !important;
+    flex: 0 0 369px !important;
+    width: 369px !important;
+    min-width: 369px !important;
+    max-width: 369px !important;
+    height: 476px !important;
+    min-height: 476px !important;
+    max-height: 476px !important;
+    box-sizing: border-box !important;
+}
+
+/* 2. Контейнер нумерации страниц: 457x78 */
+.recipesmaindishes .recipesmaindishesbutton,
+.recipesmaindishesbutton {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 457px !important;
+    min-width: 457px !important;
+    max-width: 457px !important;
+    height: 78px !important;
+    min-height: 78px !important;
+    max-height: 78px !important;
+    margin: 23px auto 0 auto !important;
+    padding: 0 24px !important;
+    align-self: center !important;
+    background-color: #E0F4A8 !important;
+    border: none !important;
+    border-radius: 50px !important;
+    box-sizing: border-box !important;
+}
+
+/* 3. Кружок вокруг цифр при нажатии / фокусе / активном состоянии: 65x65 */
+.recipesmaindishesbutton button:active,
+.recipesmaindishesbutton button:focus,
+.recipesmaindishesbutton button.active-page,
+.recipesmaindishesbutton button.active,
+.recipesmaindishesbutton button[aria-current="page"],
+.recipesmaindishesbutton1:active,
+.recipesmaindishesbutton2:active,
+.recipesmaindishesbutton3:active,
+.recipesmaindishesbutton1:focus,
+.recipesmaindishesbutton2:focus,
+.recipesmaindishesbutton3:focus,
+.recipesmaindishesbutton1.active-page,
+.recipesmaindishesbutton2.active-page,
+.recipesmaindishesbutton3.active-page {
+    flex: 0 0 65px !important;
+    width: 65px !important;
+    min-width: 65px !important;
+    max-width: 65px !important;
+    height: 65px !important;
+    min-height: 65px !important;
+    max-height: 65px !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #6B7650 !important;
+    color: #ffffff !important;
+}
