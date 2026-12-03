@@ -4357,6 +4357,15 @@ footer {
         height: 64px;
         min-height: 64px;
     }
+        .low .lowpopular.likehtmldivdishes {
+        gap: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .low .lowpopular.likehtmldivdishes {
+            gap: 30px;
+        }
+    }
 
     .SignLogdiv,
     .recipe1htmldiv,
