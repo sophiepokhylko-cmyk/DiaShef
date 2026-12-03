@@ -4574,3 +4574,75 @@ footer {
     background-color: transparent !important;
     color: #665D4C !important;
 }
+.low .lowpopular .likehtmldivdishinfo2 {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
+}
+
+.low .lowpopular .likehtmldivdishinfo2 > div {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding-left: 0 !important;
+}
+
+.low .lowpopular .likehtmldivdishinfo2 > div:first-child {
+    border-right: 2px solid #D4DCC9 !important;
+    padding-right: 24px !important;
+}
+@media (max-width: 768px) {
+    .low .lowpopular .likehtmldivdishinfo2 {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 14px !important;
+        padding: 0 !important;
+        margin: 8px 0 0 0 !important;
+        font-size: 13px !important;
+    }
+
+    .low .lowpopular .likehtmldivdishinfo2 > div {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding-left: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    .low .lowpopular .likehtmldivdishinfo2 > div:first-child {
+        border-right: 2px solid #D4DCC9 !important;
+        padding-right: 14px !important;
+    }
+}
+@media (max-width: 960x) {
+    .low .lowpopular .likehtmldivdishinfo2 {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 14px !important;
+        padding: 0 !important;
+        margin: 8px 0 0 0 !important;
+        font-size: 13px !important;
+    }
+
+    .low .lowpopular .likehtmldivdishinfo2 > div {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding-left: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    .low .lowpopular .likehtmldivdishinfo2 > div:first-child {
+        border-right: 2px solid #D4DCC9 !important;
+        padding-right: 14px !important;
+    }
+}
