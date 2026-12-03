@@ -5481,3 +5481,46 @@ html, body {
     padding-right: 30px !important;
     box-sizing: border-box !important;
 }
+.categories {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+    min-height: auto !important;
+    box-sizing: border-box !important;
+}
+
+.categories-row {
+    gap: 20px !important;
+    width: 100% !important;
+}
+
+.category-card {
+    max-width: calc(33.333% - 14px) !important;
+    width: auto !important;
+}
+
+.low {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+    height: auto !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+}
+
+.low .lowpopular.likehtmldivdishes {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-top: 30px !important;
+}
+
+.low .lowpopular .popularbanner {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 12px !important;
+}
