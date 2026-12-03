@@ -351,12 +351,12 @@ footer {
 }
 
 .low .lowpopular.likehtmldivdishes {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
     justify-content: center;
     width: 100%;
-    max-width: 1580px;
+    max-width: 1750px;
     padding: 0;
     overflow: visible;
     box-sizing: border-box;
@@ -365,12 +365,13 @@ footer {
 .low .lowpopular .popularbanner {
     position: relative;
     box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
+    flex: 0 0 369px;
+    width: 369px;
+    min-width: 369px;
+    max-width: 369px;
     height: 476px;
     min-height: 476px;
-    max-height: none;
+    max-height: 476px;
     padding: 20px;
     border-radius: 28px;
     background: #ffffff;
@@ -384,21 +385,24 @@ footer {
 .low .lowpopular .popularbanner > a {
     position: relative;
     display: block;
-    width: 100%;
+    width: 248px;
     height: 248px;
-    border-radius: 18px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border-radius: 24px;
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 .low .lowpopular .likepopular {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 4;
-    width: 72px !important;
-    height: 72px !important;
-    min-width: 72px !important;
-    min-height: 72px !important;
+    top: 26px;
+    right: 54px;
+    z-index: 10;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -418,12 +422,13 @@ footer {
 
 .low .lowpopular .likepopular img,
 .low .lowpopular .likepopular .likeImg {
-    width: 72px !important;
-    height: 72px !important;
-    min-width: 72px !important;
-    min-height: 72px !important;
-    max-width: 72px !important;
-    max-height: 72px !important;
+    position: static;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
     object-fit: contain;
     display: block;
 }
@@ -432,7 +437,7 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 40px;
+    border-radius: 24px;
     display: block;
     padding: 0;
 }
@@ -947,16 +952,21 @@ footer {
     background-color: #E0F4A8;
     font-weight: 300;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     display: flex;
+    flex-direction: row;
     position: relative;
-    margin: 23px 0 0 0;
-    padding: 25px 32px;
+    margin: 23px auto 0 auto;
+    padding: 0 24px;
     border: none;
     border-radius: 50px;
-    width: 100%;
+    width: 457px;
+    min-width: 457px;
     height: 78px;
+    min-height: 78px;
     max-width: 457px;
+    box-sizing: border-box;
+    flex-shrink: 0;
     transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
@@ -965,12 +975,19 @@ footer {
     background: none;
     outline: none;
     border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
 }
 
 .recipesmaindishesbutton1,
 .recipesmaindishesbutton2,
 .recipesmaindishesbutton3 {
-    margin-top: -7px;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -986,9 +1003,22 @@ footer {
     color: #665D4C;
 }
 
-.recipesmaindishesbutton button.active-page {
-    background-color: #6B7650;
-    color: #ffffff;
+.recipesmaindishesbutton button:active,
+.recipesmaindishesbutton button:focus,
+.recipesmaindishesbutton button.active-page,
+.recipesmaindishesbutton button.active,
+.recipesmaindishesbutton button[aria-current="page"] {
+    width: 65px !important;
+    min-width: 65px !important;
+    max-width: 65px !important;
+    height: 65px !important;
+    min-height: 65px !important;
+    max-height: 65px !important;
+    flex: 0 0 65px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    background-color: #6B7650 !important;
+    color: #ffffff !important;
 }
 
 /* ================= ПОДВАЛ (FOOTER) ================= */
@@ -3925,7 +3955,6 @@ footer {
         margin-top: 24px;
     }
 
-    /* Категории: 3 в ряд, отступ 30px по краям — ничего не обрезается */
     .categories {
         padding: 35px 30px 50px 30px;
         margin-top: 0;
@@ -3949,7 +3978,6 @@ footer {
         max-width: calc(33.333% - 14px);
     }
 
-    /* Популярные рецепты: сетка 2x2, отступ 30px по краям — карточки не сплющены */
     .low {
         padding: 35px 30px 50px 30px;
         margin-top: 0;
@@ -3960,17 +3988,23 @@ footer {
     }
 
     .low .lowpopular.likehtmldivdishes {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 50px;
+        justify-content: center;
         margin-top: 28px;
     }
 
     .low .lowpopular .popularbanner {
-        height: auto;
-        min-height: 410px;
+        flex: 0 0 369px;
+        width: 369px;
+        min-width: 369px;
+        max-width: 369px;
+        height: 476px;
+        min-height: 476px;
+        max-height: 476px;
     }
 
-    /* Страница рецептов: узкий фильтр + карточки с отступом 30px справа */
     .search-box-recipes {
         margin-top: 120px;
         margin-left: 30px;
@@ -4044,7 +4078,6 @@ footer {
         right: 16px;
     }
 
-    /* Остальные страницы */
     .recipe1htmldiv,
     .recipe1htmldiv2 {
         padding: 35px;
@@ -4208,46 +4241,52 @@ footer {
     }
 
     .low .lowpopular.likehtmldivdishes {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 50px;
+        justify-content: center;
         width: 100%;
         margin-top: 16px;
     }
 
     .low .lowpopular .popularbanner {
-        min-height: 0;
-        padding: 10px;
-        border-radius: 18px;
+        flex: 0 0 369px;
+        width: 369px;
+        min-width: 369px;
+        max-width: 369px;
+        height: 476px;
+        min-height: 476px;
+        max-height: 476px;
+        padding: 20px;
+        border-radius: 28px;
     }
 
     .low .lowpopular .popularbanner > a {
-        height: 115px;
-        border-radius: 12px;
+        width: 248px;
+        height: 248px;
+        border-radius: 24px;
     }
 
     .low .lowpopular .likepopular,
     .low .lowpopular .likepopular img,
     .low .lowpopular .likepopular .likeImg {
-        width: 36px !important;
-        height: 36px !important;
-        min-width: 36px !important;
-        min-height: 36px !important;
-        max-width: 36px !important;
-        max-height: 36px !important;
-        top: 8px;
-        right: 8px;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
     }
 
     .low .lowpopular .likehtmldivdish1text {
-        font-size: 15px;
-        margin: 8px 0 4px;
+        font-size: 22px;
+        margin: 12px 0 8px;
     }
 
     .low .lowpopular .likehtmldivdishinfo,
     .low .lowpopular .likehtmldivdishinfo2 {
-        font-size: 12px;
-        gap: 6px;
+        font-size: 16px;
+        gap: 12px;
     }
 
     .search-box-recipes {
@@ -4342,8 +4381,11 @@ footer {
     }
 
     .recipesmaindishes .recipesmaindishesbutton {
-        padding: 12px 16px;
-        height: auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 457px;
+        padding: 0 16px;
+        height: 78px;
     }
 
     .SignLogdiv,
@@ -4453,89 +4495,4 @@ footer {
         gap: 15px;
         width: 100%;
     }
-}
-/* ================= ФИКС ПОПУЛЯРНЫХ КАРТОЧЕК И ПАГИНАЦИИ ================= */
-
-/* 1. Карточки «Популярні»: 369x476, gap 50px */
-.low .lowpopular,
-.low .lowpopular.likehtmldivdishes {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: stretch !important;
-    gap: 50px !important;
-    width: 100% !important;
-    max-width: 1750px !important;
-    margin: 40px auto 0 auto !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
-}
-
-.low .lowpopular .popularbanner,
-.low .lowpopular.likehtmldivdishes > div {
-    position: relative !important;
-    flex: 0 0 369px !important;
-    width: 369px !important;
-    min-width: 369px !important;
-    max-width: 369px !important;
-    height: 476px !important;
-    min-height: 476px !important;
-    max-height: 476px !important;
-    box-sizing: border-box !important;
-}
-
-/* 2. Контейнер нумерации страниц: 457x78 */
-.recipesmaindishes .recipesmaindishesbutton,
-.recipesmaindishesbutton {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 457px !important;
-    min-width: 457px !important;
-    max-width: 457px !important;
-    height: 78px !important;
-    min-height: 78px !important;
-    max-height: 78px !important;
-    margin: 23px auto 0 auto !important;
-    padding: 0 24px !important;
-    align-self: center !important;
-    background-color: #E0F4A8 !important;
-    border: none !important;
-    border-radius: 50px !important;
-    box-sizing: border-box !important;
-}
-
-/* 3. Кружок вокруг цифр при нажатии / фокусе / активном состоянии: 65x65 */
-.recipesmaindishesbutton button:active,
-.recipesmaindishesbutton button:focus,
-.recipesmaindishesbutton button.active-page,
-.recipesmaindishesbutton button.active,
-.recipesmaindishesbutton button[aria-current="page"],
-.recipesmaindishesbutton1:active,
-.recipesmaindishesbutton2:active,
-.recipesmaindishesbutton3:active,
-.recipesmaindishesbutton1:focus,
-.recipesmaindishesbutton2:focus,
-.recipesmaindishesbutton3:focus,
-.recipesmaindishesbutton1.active-page,
-.recipesmaindishesbutton2.active-page,
-.recipesmaindishesbutton3.active-page {
-    flex: 0 0 65px !important;
-    width: 65px !important;
-    min-width: 65px !important;
-    max-width: 65px !important;
-    height: 65px !important;
-    min-height: 65px !important;
-    max-height: 65px !important;
-    aspect-ratio: 1 / 1 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background-color: #6B7650 !important;
-    color: #ffffff !important;
 }
