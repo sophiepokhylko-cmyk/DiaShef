@@ -4552,3 +4552,25 @@ footer {
         max-height: none !important;
     }
 }
+.recipesmaindishesbutton button:focus,
+.recipesmaindishesbutton button:active {
+    background-color: transparent !important;
+    color: #665D4C !important;
+    outline: none !important;
+}
+
+.recipesmaindishesbutton button.active-page:first-child,
+.recipesmaindishesbutton button.active-page:last-child,
+.recipesmaindishesbutton .chevron-left.active-page,
+.recipesmaindishes .chevron-right.active-page,
+.recipesmaindishesbutton [class*="chevron"].active-page,
+.recipesmaindishesbutton [class*="prev"].active-page,
+.recipesmaindishesbutton [class*="next"].active-page {
+    background-color: transparent !important;
+    color: #665D4C !important;
+}
+
+.recipesmaindishesbutton button:not(.recipesmaindishesbutton1):not(.recipesmaindishesbutton2):not(.recipesmaindishesbutton3).active-page {
+    background-color: transparent !important;
+    color: #665D4C !important;
+}
